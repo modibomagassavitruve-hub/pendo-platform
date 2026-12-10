@@ -1,0 +1,5 @@
+symbol,name,isin,country,sector_fr,session_date,basis,price_source,close_xof,day_change_pct,volume,value_xof,market_cap_xof
+AAA,Alpha SA,CI0000000001,CI,Finance,2026-12-10,provisional,intraday,1000,2.5,100,,5000000
+BBB,Beta SA,,SN,Télécommunications,2026-12-10,provisional,intraday,2000,-1.0,50,,8000000
+AAA,Alpha SA,CI0000000001,CI,Finance,2026-12-10,provisional,intraday,1010,3.0,120,,5050000
+CCC,Gamma SA,,BJ,Industriels,2026-12-09,provisional,bfin,500,,,,
