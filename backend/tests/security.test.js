@@ -3,6 +3,11 @@
  * Couvre: authenticateToken, optionalAuth, getUserId, verifyCronSecret, rateLimit, CORS
  */
 
+// Secret de test partagé : doit être défini AVANT le chargement du
+// middleware, qui lit JWT_SECRET une seule fois au require (et génère un
+// secret aléatoire s'il est absent, ce qui rejetait les tokens signés ici).
+process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-only-jwt-secret-not-for-production';
+
 const {
   authenticateToken,
   optionalAuth,
@@ -15,7 +20,7 @@ const {
 
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'pendo-africa-jwt-2026-!@#$%';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // Helpers
 function mockReq(overrides = {}) {

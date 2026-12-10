@@ -176,7 +176,7 @@ describe('Validation Middleware Tests', () => {
       expect(res.json).toHaveBeenCalledWith(
         expect.objectContaining({
           details: expect.arrayContaining([
-            expect.stringContaining('6 caractères')
+            expect.stringContaining('8 caractères')
           ])
         })
       );
@@ -192,8 +192,8 @@ describe('Validation Middleware Tests', () => {
 
       sanitizeInput(req, res, next);
 
-      expect(req.body.name).toBe("Test''Name");
-      expect(req.body.notes).toBe("Some''notes");
+      expect(req.body.name).toBe("Test&#x27;Name");
+      expect(req.body.notes).toBe("Some&#x27;notes");
       expect(next).toHaveBeenCalled();
     });
 
