@@ -1,12 +1,23 @@
 /**
  * Tests pour le service de données de marché
  */
-const Database = require('better-sqlite3');
+// Chemin SQLite dormant : le backend de production (server-complete.js)
+// utilise PostgreSQL/Supabase et better-sqlite3 n'est plus dans les
+// dépendances. Ces suites sont donc ignorées tant que la dépendance n'est
+// pas réintroduite ou que les services ne sont pas migrés ; elles ne sont
+// pas supprimées pour garder la couverture si le chemin SQLite revient.
+let Database = null;
+try {
+  Database = require('better-sqlite3');
+} catch (e) {
+  Database = null;
+}
+const describeSqlite = Database ? describe : describe.skip;
 const MarketDataService = require('../services/marketDataService');
 const path = require('path');
 const fs = require('fs');
 
-describe('MarketDataService Tests', () => {
+describeSqlite('MarketDataService Tests', () => {
   let db;
   let service;
   const testDbPath = path.join(__dirname, 'test.db');
