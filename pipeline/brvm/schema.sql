@@ -1,5 +1,6 @@
--- Schéma PostgreSQL / Supabase équivalent du prototype BRVM (à appliquer plus tard,
--- aucun accès Supabase réel dans ce prototype local).
+-- Schéma PostgreSQL / Supabase du pipeline BRVM.
+-- Appliqué le 12 décembre 2026 dans le projet Supabase PENDO (SQL Editor),
+-- schéma brvm exposé dans l'API (Data API > Exposed schemas).
 -- Source : brvmdata.com — données de fin de séance datées, citation requise.
 
 create schema if not exists brvm;
@@ -43,11 +44,21 @@ create table if not exists brvm.gold_summaries (
     payload       jsonb not null
 );
 
--- RLS (à activer et vérifier dans Supabase avant toute lecture navigateur) :
--- alter table brvm.silver_quotes enable row level security;
--- alter table brvm.gold_summaries enable row level security;
--- create policy "lecture publique des cours datés"
---   on brvm.silver_quotes for select using (true);
--- create policy "lecture publique des agrégats"
---   on brvm.gold_summaries for select using (true);
--- Aucune policy d'écriture publique : l'ingestion passe par un rôle de service.
+-- RLS activée sur les trois tables (appliqué le 12 décembre 2026).
+-- Lecture publique uniquement sur silver/gold ; bronze non lisible en anon
+-- (vérifié de l'extérieur : silver/gold 200, bronze 401).
+-- Aucune policy d'écriture publique : l'ingestion passe par le rôle de
+-- service (clé service_role en secret, jamais côté client).
+alter table brvm.bronze_ingestions enable row level security;
+alter table brvm.silver_quotes enable row level security;
+alter table brvm.gold_summaries enable row level security;
+
+create policy "lecture publique des cours datés"
+  on brvm.silver_quotes for select using (true);
+create policy "lecture publique des agrégats"
+  on brvm.gold_summaries for select using (true);
+
+-- Grants (appliqués le 12 décembre 2026)
+grant usage on schema brvm to anon, authenticated, service_role;
+grant select on brvm.silver_quotes, brvm.gold_summaries to anon, authenticated;
+grant all on all tables in schema brvm to service_role;

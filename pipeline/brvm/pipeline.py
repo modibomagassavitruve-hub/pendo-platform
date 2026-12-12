@@ -10,7 +10,9 @@ Couches :
   silver : lignes nettoyées/typées/dédoublonnées dans SQLite + contrôles qualité
   gold   : agrégats JSON prêts pour une API de lecture, avec citation et dates
 
-Aucun secret, aucun accès Supabase : prototype 100 % local (stdlib uniquement).
+Aucun secret dans le code : l'ingestion Supabase optionnelle
+(--push-supabase) lit la clé de service dans l'environnement
+(SUPABASE_SERVICE_ROLE_KEY), jamais journalisée. Stdlib uniquement.
 """
 from __future__ import annotations
 
@@ -19,6 +21,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import sqlite3
 import sys
 import urllib.request
@@ -30,6 +33,8 @@ SOURCE_URL = "https://brvmdata.com/telechargements/actions-derniere-seance.csv"
 SOURCE_PAGE = "https://brvmdata.com/donnees/"
 ATTRIBUTION = "brvmdata.com — https://brvmdata.com/actions/"
 USER_AGENT = "pendo-brvm-pipeline-prototype/0.1 (portfolio, contact via brvmdata citation)"
+# URL publique du projet Supabase PENDO (pas un secret ; la clé, elle, vient de l'env)
+DEFAULT_SUPABASE_URL = "https://wocokkiumjyjiaahdkph.supabase.co"
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DATA_DIR = ROOT / "data"
@@ -382,7 +387,101 @@ def run(data_dir: Path, input_path: Path | None = None) -> dict:
         "quality_file": str(quality_path),
         "db_file": str(db_path),
         "gold": gold,
+        "silver": silver,
+        "bronze_metadata": metadata,
     }
+
+
+def build_supabase_payloads(metadata: dict, silver: list[dict], gold: dict) -> dict:
+    """Payloads PostgREST des 3 couches, alignés sur schema.sql (schéma brvm)."""
+    bronze = [{
+        "sha256": metadata["sha256"],
+        "source_url": metadata["source_url"],
+        "retrieved_at": metadata["retrieved_at"],
+        "bytes": metadata["bytes"],
+        "file": metadata["file"],
+    }]
+    silver_rows = [
+        {**r, "source": ATTRIBUTION}
+        for r in silver if r["symbol"] and r["session_date"]
+    ]
+    gold_rows = []
+    if gold["session_date"]:
+        gold_rows = [{
+            "session_date": gold["session_date"],
+            "retrieved_at": gold["retrieved_at"],
+            "payload": gold,
+        }]
+    return {"bronze_ingestions": bronze, "silver_quotes": silver_rows,
+            "gold_summaries": gold_rows}
+
+
+# table -> colonnes de conflit pour l'upsert PostgREST
+SUPABASE_ON_CONFLICT = {
+    "bronze_ingestions": "sha256",
+    "silver_quotes": "symbol,session_date",
+    "gold_summaries": "session_date",
+}
+
+
+def build_supabase_requests(base_url: str, service_key: str, payloads: dict) -> list[dict]:
+    """Construit les requêtes d'upsert (sans les envoyer) — testable hors réseau."""
+    base = base_url.rstrip("/")
+    requests = []
+    for table, on_conflict in SUPABASE_ON_CONFLICT.items():
+        rows = payloads.get(table) or []
+        if not rows:
+            continue
+        requests.append({
+            "table": table,
+            "url": f"{base}/rest/v1/{table}?on_conflict={on_conflict}",
+            "headers": {
+                "apikey": service_key,
+                "Authorization": f"Bearer {service_key}",
+                "Content-Profile": "brvm",
+                "Content-Type": "application/json",
+                "Prefer": "resolution=merge-duplicates",
+            },
+            "body": json.dumps(rows, ensure_ascii=False).encode("utf-8"),
+            "rows": len(rows),
+        })
+    return requests
+
+
+def push_supabase(result: dict, env: dict | None = None, opener=None) -> dict:
+    """Upsert bronze/silver/gold dans Supabase. Lève RuntimeError sans envoi
+    si les contrôles qualité échouent ou si la clé de service est absente.
+    La clé n'est jamais journalisée ni incluse dans les messages d'erreur."""
+    env = os.environ if env is None else env
+    if not result["quality"]["passed"]:
+        raise RuntimeError(
+            "contrôles qualité en échec, ingestion Supabase annulée: "
+            f"{result['quality']['errors']}")
+    service_key = (env.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
+    if not service_key:
+        raise RuntimeError(
+            "SUPABASE_SERVICE_ROLE_KEY absente de l'environnement : "
+            "aucune donnée envoyée à Supabase")
+    base_url = (env.get("SUPABASE_URL") or DEFAULT_SUPABASE_URL).strip()
+    payloads = build_supabase_payloads(
+        result["bronze_metadata"], result["silver"], result["gold"])
+    requests = build_supabase_requests(base_url, service_key, payloads)
+    opener = opener or urllib.request.urlopen
+    sent = {}
+    for req in requests:
+        http_request = urllib.request.Request(
+            req["url"], data=req["body"], headers=req["headers"], method="POST")
+        try:
+            with opener(http_request, timeout=30) as response:
+                status = response.status
+        except urllib.error.HTTPError as exc:
+            raise RuntimeError(
+                f"Supabase a refusé l'upsert {req['table']} (HTTP {exc.code})") from None
+        if status not in (200, 201, 204):
+            raise RuntimeError(
+                f"Supabase a refusé l'upsert {req['table']} (HTTP {status})")
+        sent[req["table"]] = req["rows"]
+    return sent
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -391,6 +490,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--input", type=Path, default=None,
                         help="fichier CSV local au lieu du téléchargement (tests/rejeu)")
+    parser.add_argument("--push-supabase", action="store_true",
+                        help="après un run local réussi (qualité OK), upsert "
+                             "bronze/silver/gold dans Supabase (clé de service "
+                             "lue dans SUPABASE_SERVICE_ROLE_KEY)")
     args = parser.parse_args(argv)
     result = run(args.data_dir, args.input)
     q = result["quality"]
@@ -405,6 +508,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  - {warning}")
     print(f"Gold: {result['gold_file']}")
     print(f"Source: {ATTRIBUTION} — données de fin de séance datées, pas du temps réel")
+    if args.push_supabase:
+        try:
+            sent = push_supabase(result)
+        except RuntimeError as exc:
+            print(f"Ingestion Supabase: ÉCHEC — {exc}", file=sys.stderr)
+            return 1
+        print(f"Ingestion Supabase: OK — lignes upsertées: {sent}")
     return 0 if q["passed"] else 1
 
 

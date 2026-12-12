@@ -1,8 +1,10 @@
 # Pipeline BRVM — PENDO
 
 Phase 2 du plan de consolidation PENDO. Pipeline d'ingestion BRVM
-(bronze/silver/gold), aucun secret dans le dépôt ; le schéma Supabase
-est préparé mais **non appliqué** à ce stade.
+(bronze/silver/gold), aucun secret dans le dépôt. Le schéma Supabase
+est **appliqué** depuis le 12 décembre 2026 (schéma `brvm` exposé dans
+l'API, RLS activée, lecture publique silver/gold, bronze non lisible
+en anon) et le pipeline peut y écrire avec `--push-supabase`.
 
 ## Source
 
@@ -36,9 +38,9 @@ gold    data/gold/brvm_gold_<séance>.json (+ table gold_summaries)
         citation de la source et dates dans la sortie
 ```
 
-`schema.sql` contient l'équivalent PostgreSQL/Supabase
+`schema.sql` reflète l'état PostgreSQL/Supabase **appliqué**
 (`brvm.bronze_ingestions`, `brvm.silver_quotes`, `brvm.gold_summaries`,
-clés, index, pistes RLS en commentaire), **non appliqué**.
+clés, index, RLS, policies de lecture publique silver/gold, grants).
 
 ## Commandes exactes
 
@@ -47,7 +49,34 @@ cd pipeline/brvm
 python3 -m unittest discover -s tests -v   # tests, échantillon figé, sans réseau
 python3 pipeline.py run                    # ingestion réelle du jour
 python3 pipeline.py run --input tests/fixtures/sample.csv   # rejeu local
+python3 pipeline.py run --push-supabase   # run + upsert Supabase (voir ci-dessous)
 ```
+
+## Ingestion Supabase (`--push-supabase`)
+
+Après un run local dont les contrôles qualité passent, le pipeline
+upsert les trois couches dans Supabase via PostgREST (idempotent :
+`bronze_ingestions` sur `sha256`, `silver_quotes` sur
+`symbol,session_date`, `gold_summaries` sur `session_date`). Si la
+qualité échoue ou si la clé est absente, **rien n'est envoyé** et le
+code de sortie est non nul.
+
+Variables d'environnement :
+
+- `SUPABASE_SERVICE_ROLE_KEY` (**obligatoire**, secrète) : clé
+  `service_role` du projet, à récupérer dans le dashboard Supabase,
+  **Settings > API**. Elle contourne la RLS : ne jamais la committer,
+  ne jamais l'exposer côté navigateur, ne jamais la coller dans un chat.
+- `SUPABASE_URL` (optionnelle) : défaut
+  `https://wocokkiumjyjiaahdkph.supabase.co` (URL publique du projet).
+
+Pour l'exécution planifiée dans GitHub Actions, créer le secret du
+dépôt `SUPABASE_SERVICE_ROLE_KEY` dans **Settings > Secrets and
+variables > Actions > New repository secret**, puis le passer en
+variable d'environnement du job. Le workflow planifié d'ingestion
+reste à déposer manuellement par Modibo dans
+`.github/workflows/` (l'app GitHub de Muse n'a pas la permission
+Workflows en écriture).
 
 Python 3.12, bibliothèque standard uniquement (sqlite3 inclus).
 Relancer `run` le même jour ne crée ni doublon bronze (hash) ni doublon
@@ -75,13 +104,12 @@ est non nul si un contrôle bloquant échoue.
 
 ## Prochaines étapes
 
-1. Appliquer `schema.sql` dans Supabase, activer et **vérifier la RLS**
-   avant toute lecture depuis le navigateur ; ingestion via un rôle de
-   service, jamais de clé d'écriture côté client.
-2. Planifier l'ingestion (GitHub Actions ou cron) après la clôture, avec
-   alerte si la séance ne change pas.
-3. Exposer le gold via l'API backend de `pendo-platform` (route datée et
+1. Créer le secret GitHub `SUPABASE_SERVICE_ROLE_KEY`, déposer
+   manuellement le workflow planifié d'ingestion (après la clôture,
+   avec alerte si la séance ne change pas), puis vérifier le premier
+   run et les lignes dans Supabase.
+2. Exposer le gold via l'API backend de `pendo-platform` (route datée et
    sourcée), puis brancher l'écran BRVM dessus en supprimant les prix
    codés en dur et en affichant date de séance + citation brvmdata.com.
-4. Ajouter l'historique par symbole pour les graphiques, avec les mêmes
+3. Ajouter l'historique par symbole pour les graphiques, avec les mêmes
    contrôles qualité.
