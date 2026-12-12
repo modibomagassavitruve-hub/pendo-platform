@@ -1,4 +1,5 @@
 """Tests du prototype BRVM — échantillon figé, aucune dépendance réseau."""
+import json
 import sys
 import unittest
 from datetime import date
@@ -76,6 +77,95 @@ class TestGold(unittest.TestCase):
         self.assertEqual(gold["top_losers"][0]["symbol"], "BBB")
         self.assertIn("brvmdata.com", gold["source"])
         self.assertIn("pas du temps réel", gold["data_nature"])
+
+
+class TestSupabasePush(unittest.TestCase):
+    """Construction des payloads/requêtes PostgREST — envoi HTTP mocké."""
+
+    def setUp(self):
+        rows = pipeline.parse_csv_bytes(FIXTURE.read_bytes())
+        self.silver, _ = pipeline.to_silver(rows)
+        q = pipeline.quality_checks(self.silver, run_date=date(2026, 12, 10))
+        self.gold = pipeline.build_gold(self.silver, q, "2026-12-10T18:00:00+00:00")
+        self.metadata = {
+            "sha256": "abc123", "source_url": pipeline.SOURCE_URL,
+            "retrieved_at": "2026-12-10T18:00:00+00:00", "bytes": 42,
+            "file": "actions-derniere-seance_2026-12-10_abc123.csv",
+        }
+        self.result = {"quality": q, "silver": self.silver,
+                       "gold": self.gold, "bronze_metadata": self.metadata}
+
+    def test_payloads(self):
+        payloads = pipeline.build_supabase_payloads(
+            self.metadata, self.silver, self.gold)
+        self.assertEqual(payloads["bronze_ingestions"][0]["sha256"], "abc123")
+        self.assertEqual(len(payloads["silver_quotes"]), 3)
+        self.assertIn("brvmdata.com", payloads["silver_quotes"][0]["source"])
+        self.assertEqual(payloads["gold_summaries"][0]["session_date"], "2026-12-10")
+        self.assertEqual(payloads["gold_summaries"][0]["payload"], self.gold)
+
+    def test_requests(self):
+        payloads = pipeline.build_supabase_payloads(
+            self.metadata, self.silver, self.gold)
+        requests = pipeline.build_supabase_requests(
+            "https://example.supabase.co/", "fake-key", payloads)
+        by_table = {r["table"]: r for r in requests}
+        self.assertEqual(
+            by_table["silver_quotes"]["url"],
+            "https://example.supabase.co/rest/v1/silver_quotes"
+            "?on_conflict=symbol,session_date")
+        self.assertIn("on_conflict=sha256", by_table["bronze_ingestions"]["url"])
+        self.assertIn("on_conflict=session_date", by_table["gold_summaries"]["url"])
+        headers = by_table["silver_quotes"]["headers"]
+        self.assertEqual(headers["apikey"], "fake-key")
+        self.assertEqual(headers["Authorization"], "Bearer fake-key")
+        self.assertEqual(headers["Content-Profile"], "brvm")
+        self.assertEqual(headers["Prefer"], "resolution=merge-duplicates")
+        body = json.loads(by_table["silver_quotes"]["body"])
+        self.assertEqual(len(body), 3)
+
+    def test_push_with_mocked_http(self):
+        captured = []
+
+        class FakeResponse:
+            status = 201
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def fake_opener(request, timeout=None):
+            captured.append(request)
+            return FakeResponse()
+
+        sent = pipeline.push_supabase(
+            self.result,
+            env={"SUPABASE_SERVICE_ROLE_KEY": "fake-key",
+                 "SUPABASE_URL": "https://example.supabase.co"},
+            opener=fake_opener)
+        self.assertEqual(sent, {"bronze_ingestions": 1, "silver_quotes": 3,
+                                "gold_summaries": 1})
+        self.assertEqual(len(captured), 3)
+        for request in captured:
+            self.assertEqual(request.get_method(), "POST")
+            self.assertEqual(request.headers["Content-profile"], "brvm")
+
+    def test_push_without_key_sends_nothing(self):
+        def forbidden_opener(request, timeout=None):
+            raise AssertionError("aucun envoi ne doit avoir lieu sans clé")
+
+        with self.assertRaises(RuntimeError) as ctx:
+            pipeline.push_supabase(self.result, env={}, opener=forbidden_opener)
+        self.assertIn("SUPABASE_SERVICE_ROLE_KEY", str(ctx.exception))
+
+    def test_push_blocked_when_quality_fails(self):
+        bad = dict(self.result, quality={"passed": False, "errors": ["boom"]})
+        with self.assertRaises(RuntimeError):
+            pipeline.push_supabase(
+                bad, env={"SUPABASE_SERVICE_ROLE_KEY": "fake-key"},
+                opener=lambda *a, **k: self.fail("aucun envoi si qualité KO"))
 
 
 if __name__ == "__main__":
