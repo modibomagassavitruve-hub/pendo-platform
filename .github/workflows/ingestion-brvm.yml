@@ -1,0 +1,24 @@
+name: Ingestion BRVM
+
+on:
+  schedule:
+    # Lun-ven 18h30 UTC (19h30 Paris l'hiver), après la clôture BRVM
+    - cron: '30 18 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  ingestion:
+    name: Ingestion BRVM vers Supabase
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pipeline/brvm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Lancer le pipeline et pousser vers Supabase
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python pipeline.py run --push-supabase
