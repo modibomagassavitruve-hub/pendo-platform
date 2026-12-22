@@ -5,6 +5,7 @@ import { X, Globe, Clock, Building2, ExternalLink, DollarSign, TrendingUp, Trend
 import { getExchange } from '../data/africanExchanges';
 import { translateMarketSector } from '../utils/contentTranslations';
 import StockChart from './StockChart';
+import BrvmQuotes from './BrvmQuotes';
 
 const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
   const { t, i18n } = useTranslation();
@@ -150,15 +151,19 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
 
         {/* Corps */}
         <div style={{ padding: '1.5rem' }}>
-          {/* Graphique — la pièce maîtresse */}
-          <div style={{ marginBottom: '1.5rem' }}>
-            <StockChart
-              marketId={exchangeId}
-              currentValue={marketData?.value}
-              change={marketData?.change}
-              positive={positive}
-            />
-          </div>
+          {/* BRVM : cours réels datés (Supabase). Autres bourses : graphique historique. */}
+          {exchangeId === 'brvm' ? (
+            <BrvmQuotes />
+          ) : (
+            <div style={{ marginBottom: '1.5rem' }}>
+              <StockChart
+                marketId={exchangeId}
+                currentValue={marketData?.value}
+                change={marketData?.change}
+                positive={positive}
+              />
+            </div>
+          )}
 
           {/* Stats principales */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', marginBottom: '1rem' }}>
