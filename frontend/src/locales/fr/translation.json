@@ -271,7 +271,13 @@
     "description": "Description",
     "noNewsAvailable": "Aucune actualité disponible",
     "multipleSources_one": "{{count}} source",
-    "multipleSources_other": "{{count}} sources"
+    "multipleSources_other": "{{count}} sources",
+    "sentiment": {
+      "positive": "Positif",
+      "negative": "Négatif",
+      "neutral": "Neutre",
+      "title": "Sentiment du marché (MarketAux)"
+    }
   },
   "forum": {
     "title": "Forum PENDO",
@@ -1335,5 +1341,11 @@
     "gdpPerCapita": "PIB / habitant",
     "population": "Population",
     "source": "Source : Banque mondiale · dernière année disponible ({{years}})"
+  },
+  "commodities": {
+    "title": "Matières premières",
+    "daily": "1 j",
+    "monthly": "1 mois",
+    "source": "Source : Alpha Vantage · pétrole et gaz quotidiens, autres matières premières mensuelles"
   }
 }

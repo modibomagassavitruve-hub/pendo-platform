@@ -261,7 +261,13 @@
     "noNewsAvailable": "لا توجد أخبار متاحة",
     "readFullArticle": "قراءة المقال الكامل على",
     "multipleSources_one": "مصدر واحد",
-    "multipleSources_other": "{{count}} مصادر"
+    "multipleSources_other": "{{count}} مصادر",
+    "sentiment": {
+      "positive": "إيجابي",
+      "negative": "سلبي",
+      "neutral": "محايد",
+      "title": "معنويات السوق (MarketAux)"
+    }
   },
   "forum": {
     "title": "منتدى النقاش",
@@ -1335,5 +1341,23 @@
     "gdpPerCapita": "الناتج للفرد",
     "population": "السكان",
     "source": "المصدر: البنك الدولي · آخر سنة متاحة ({{years}})"
+  },
+  "commodities": {
+    "title": "المواد الأولية",
+    "daily": "يوم",
+    "monthly": "شهر",
+    "source": "المصدر: Alpha Vantage · النفط والغاز يوميًا، وبقية المواد شهريًا",
+    "names": {
+      "BRENT": "نفط برنت",
+      "WTI": "نفط WTI",
+      "NATURAL_GAS": "الغاز الطبيعي",
+      "COPPER": "النحاس",
+      "ALUMINUM": "الألومنيوم",
+      "COFFEE": "البن",
+      "COTTON": "القطن",
+      "SUGAR": "السكر",
+      "WHEAT": "القمح",
+      "CORN": "الذرة"
+    }
   }
 }

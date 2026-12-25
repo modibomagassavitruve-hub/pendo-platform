@@ -4,6 +4,24 @@ import React, { useState, useEffect, memo } from 'react';
 import { Newspaper, Clock, TrendingUp, Globe, RefreshCw, X, ExternalLink, Layers } from 'lucide-react';
 import { SkeletonArticleGrid } from './ui/SkeletonLoader';
 import logger from '../utils/logger';
+
+// Pastille de sentiment (score MarketAux de -1 à +1), affichée seulement si l'article en a un
+const SentimentBadge = ({ value, t }) => {
+  if (value == null || isNaN(Number(value))) return null;
+  const v = Number(value);
+  const kind = v > 0.15 ? 'positive' : v < -0.15 ? 'negative' : 'neutral';
+  const styles = {
+    positive: { bg: 'rgba(45,90,61,0.12)', fg: 'var(--forest)', label: t('news.sentiment.positive', 'Positif') },
+    negative: { bg: 'rgba(193,84,47,0.12)', fg: 'var(--terracotta)', label: t('news.sentiment.negative', 'Négatif') },
+    neutral: { bg: 'rgba(26,20,16,0.06)', fg: 'var(--ink-mute)', label: t('news.sentiment.neutral', 'Neutre') },
+  }[kind];
+  return (
+    <span title={t('news.sentiment.title', 'Sentiment du marché (MarketAux)')}
+      style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', fontWeight: 700, padding: '0.1rem 0.45rem', borderRadius: '999px', background: styles.bg, color: styles.fg, marginLeft: '0.4rem', whiteSpace: 'nowrap' }}>
+      {styles.label}
+    </span>
+  );
+};
 import { translateMissingFields } from '../utils/gtxTranslate';
 
 const decodeHtmlEntities = (str) => {
@@ -467,6 +485,8 @@ const ArticleCard = ({ article, index, sourceUrl, sourceDomain, catBg, catColor,
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--ink-mute)', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {article.source || sourceDomain}
         </span>
+        <SentimentBadge value={article.sentiment} t={t} />
+        <span style={{ flex: 1 }} />
         {sourceUrl && (
           <a
             href={sourceUrl}
@@ -570,6 +590,7 @@ const ArticleModal = ({ article, onClose, getCategoryLabel, getCategoryStyle, ge
             </h2>
             <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--ink-mute)', marginTop: '0.35rem' }}>
               {article.source || sourceDomain}
+              <SentimentBadge value={article.sentiment} t={t} />
             </p>
           </div>
           <button

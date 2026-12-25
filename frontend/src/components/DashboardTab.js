@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import logger from '../utils/logger';
 import AfricanCurrencies from './AfricanCurrencies';
+import Commodities from './Commodities';
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -210,6 +211,24 @@ const LoginCTA = ({ onOpenLogin }) => {
 // ═══════════════════════════════════════════════════════════════════════════════
 // DashboardTab
 // ═══════════════════════════════════════════════════════════════════════════════
+// Enveloppe : la carte n'apparaît que si le composant affiche quelque chose
+const CommoditiesCard = () => {
+  const ref = React.useRef(null);
+  const [visible, setVisible] = React.useState(false);
+  React.useEffect(() => {
+    const el = ref.current; if (!el) return undefined;
+    const obs = new MutationObserver(() => setVisible(el.childElementCount > 0));
+    obs.observe(el, { childList: true });
+    setVisible(el.childElementCount > 0);
+    return () => obs.disconnect();
+  }, []);
+  return (
+    <div style={{ display: visible ? 'block' : 'none' }}>
+      <Card><div ref={ref}><Commodities /></div></Card>
+    </div>
+  );
+};
+
 const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLogin }) => {
   // Guard against null/undefined — useMarkets() can return null before first load
   const markets = Array.isArray(marketsProp) ? marketsProp : [];
@@ -537,6 +556,9 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
         <Card>
           <AfricanCurrencies compact />
         </Card>
+
+        {/* Matières premières (masqué tant qu'Alpha Vantage n'a pas fourni de données) */}
+        <CommoditiesCard />
       </div>
 
       {/* ── Alertes actives (authenticated only) ────────────────────────── */}

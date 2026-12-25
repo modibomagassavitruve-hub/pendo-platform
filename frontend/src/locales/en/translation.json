@@ -271,7 +271,13 @@
     "noNewsAvailable": "No news available",
     "readFullArticle": "Read the full article on",
     "multipleSources_one": "{{count}} source",
-    "multipleSources_other": "{{count}} sources"
+    "multipleSources_other": "{{count}} sources",
+    "sentiment": {
+      "positive": "Positive",
+      "negative": "Negative",
+      "neutral": "Neutral",
+      "title": "Market sentiment (MarketAux)"
+    }
   },
   "forum": {
     "title": "PENDO Forum",
@@ -1335,5 +1341,23 @@
     "gdpPerCapita": "GDP per capita",
     "population": "Population",
     "source": "Source: World Bank · latest available year ({{years}})"
+  },
+  "commodities": {
+    "title": "Commodities",
+    "daily": "1 d",
+    "monthly": "1 mo",
+    "source": "Source: Alpha Vantage · daily oil and gas, other commodities monthly",
+    "names": {
+      "BRENT": "Brent crude",
+      "WTI": "WTI crude",
+      "NATURAL_GAS": "Natural gas",
+      "COPPER": "Copper",
+      "ALUMINUM": "Aluminium",
+      "COFFEE": "Coffee",
+      "COTTON": "Cotton",
+      "SUGAR": "Sugar",
+      "WHEAT": "Wheat",
+      "CORN": "Corn"
+    }
   }
 }
