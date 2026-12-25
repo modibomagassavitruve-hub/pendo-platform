@@ -10,6 +10,7 @@ import {
   DollarSign, PieChart, Zap, Layers
 } from 'lucide-react';
 import logger from '../utils/logger';
+import AfricanCurrencies from './AfricanCurrencies';
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -530,6 +531,11 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
                 })
             }
           </div>
+        </Card>
+
+        {/* Devises africaines (taux de change du jour) */}
+        <Card>
+          <AfricanCurrencies compact />
         </Card>
       </div>
 

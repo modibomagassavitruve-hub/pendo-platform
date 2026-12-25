@@ -1212,7 +1212,8 @@
       "inflation": "Inflation",
       "gdp": "PIB",
       "pmi": "PMI",
-      "trade": "Commerce"
+      "trade": "Commerce",
+      "holiday": "Jour férié"
     },
     "impact": {
       "all": "Tous",
@@ -1285,7 +1286,8 @@
       "XAF": "CEMAC",
       "MU": "Maurice",
       "BW": "Botswana"
-    }
+    },
+    "holidayPrefix": "Jour férié"
   },
   "trading": {
     "indicators": "Indicateurs",
@@ -1314,5 +1316,24 @@
     "title": "Une erreur est survenue",
     "description": "Une erreur inattendue s'est produite. Veuillez recharger la page.",
     "reload": "Recharger la page"
+  },
+  "fx": {
+    "title": "Devises africaines",
+    "base": "Devise de référence",
+    "unavailable": "Taux de change momentanément indisponibles.",
+    "showAll": "Toutes les devises ({{n}})",
+    "showLess": "Afficher moins",
+    "legend": "Montant en devise locale pour 1 {{base}} · variation de la devise sur 1 jour · taux du {{date}}"
+  },
+  "economy": {
+    "title": "Économie du pays",
+    "titleUemoa": "Économie des pays de l’UEMOA",
+    "country": "Pays",
+    "gdpGrowth": "Croissance du PIB",
+    "inflation": "Inflation",
+    "gdp": "PIB",
+    "gdpPerCapita": "PIB / habitant",
+    "population": "Population",
+    "source": "Source : Banque mondiale · dernière année disponible ({{years}})"
   }
 }

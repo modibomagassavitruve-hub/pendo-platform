@@ -1212,7 +1212,8 @@
       "inflation": "Inflation",
       "gdp": "GDP",
       "pmi": "PMI",
-      "trade": "Trade"
+      "trade": "Trade",
+      "holiday": "Public holiday"
     },
     "impact": {
       "all": "All",
@@ -1285,7 +1286,8 @@
       "XAF": "CEMAC",
       "MU": "Mauritius",
       "BW": "Botswana"
-    }
+    },
+    "holidayPrefix": "Public holiday"
   },
   "trading": {
     "indicators": "Indicators",
@@ -1314,5 +1316,24 @@
     "title": "Something went wrong",
     "description": "An unexpected error occurred. Please reload the page.",
     "reload": "Reload page"
+  },
+  "fx": {
+    "title": "African currencies",
+    "base": "Base currency",
+    "unavailable": "Exchange rates temporarily unavailable.",
+    "showAll": "All currencies ({{n}})",
+    "showLess": "Show less",
+    "legend": "Amount in local currency for 1 {{base}} · 1-day change of the currency · rates as of {{date}}"
+  },
+  "economy": {
+    "title": "Country economy",
+    "titleUemoa": "Economy of the WAEMU countries",
+    "country": "Country",
+    "gdpGrowth": "GDP growth",
+    "inflation": "Inflation",
+    "gdp": "GDP",
+    "gdpPerCapita": "GDP per capita",
+    "population": "Population",
+    "source": "Source: World Bank · latest available year ({{years}})"
   }
 }

@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { API_URL } from '../config';
 import { useTranslation } from 'react-i18next';
 import { Calendar, TrendingUp, TrendingDown, AlertTriangle, ChevronLeft, ChevronRight, Filter, Bell } from 'lucide-react';
 
@@ -36,7 +37,12 @@ const ECONOMIC_EVENTS = [
 
 const COUNTRIES = ['all', 'ZA', 'NG', 'EG', 'MA', 'KE', 'TN', 'GH', 'XOF', 'XAF', 'MU', 'BW'];
 const COUNTRY_FLAGS = { ZA: '🇿🇦', NG: '🇳🇬', EG: '🇪🇬', MA: '🇲🇦', KE: '🇰🇪', TN: '🇹🇳', GH: '🇬🇭', XOF: '🇨🇮', XAF: '🇨🇲', MU: '🇲🇺', BW: '🇧🇼' };
-const CATEGORIES = ['all', 'rates', 'inflation', 'gdp', 'pmi', 'trade'];
+const CATEGORIES = ['all', 'rates', 'inflation', 'gdp', 'pmi', 'trade', 'holiday'];
+
+// Drapeau emoji à partir d'un code pays ISO à 2 lettres
+const flagOf = (cc) => String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+// Le filtre « UEMOA » (XOF) correspond aux jours fériés de la Côte d'Ivoire (siège de la BRVM)
+const holidayMatchesCountry = (evt, filter) => evt.code === filter || (filter === 'XOF' && evt.code === 'CI');
 
 function generateEventsForMonth(year, month) {
   const events = [];
@@ -100,13 +106,32 @@ const EconomicCalendar = () => {
     low:    { label: t('calendar.impact.low'),    color: 'var(--forest)',      bg: 'rgba(30,77,58,0.08)',   border: 'rgba(30,77,58,0.2)',   icon: TrendingDown },
   });
 
+  // Jours fériés officiels (Nager.Date via le backend) : les marchés de ces pays sont fermés
+  const [holidays, setHolidays] = useState({});
+  useEffect(() => {
+    if (holidays[currentYear]) return undefined;
+    let alive = true;
+    fetch(`${API_URL}/holidays?year=${currentYear}`)
+      .then((r) => r.json())
+      .then((d) => { if (alive && d.success) setHolidays((h) => ({ ...h, [currentYear]: d.data.holidays })); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [currentYear, holidays]);
+
   const events = useMemo(() => {
-    let evts = generateEventsForMonth(currentYear, currentMonth);
+    const holidayEvents = (holidays[currentYear] || [])
+      .filter((h) => Number(h.date.slice(5, 7)) === currentMonth + 1)
+      .map((h) => ({
+        id: `holiday-${h.country}-${h.date}`, code: h.country, flag: flagOf(h.country),
+        impact: 'medium', category: 'holiday', title: h.localName || h.name,
+        date: new Date(Number(h.date.slice(0, 4)), Number(h.date.slice(5, 7)) - 1, Number(h.date.slice(8, 10))),
+      }));
+    let evts = [...generateEventsForMonth(currentYear, currentMonth), ...holidayEvents].sort((a, b) => a.date - b.date);
     if (filterCategory !== 'all') evts = evts.filter(e => e.category === filterCategory);
-    if (filterCountry !== 'all') evts = evts.filter(e => e.code === filterCountry);
+    if (filterCountry !== 'all') evts = evts.filter(e => e.category === 'holiday' ? holidayMatchesCountry(e, filterCountry) : e.code === filterCountry);
     if (filterImpact !== 'all') evts = evts.filter(e => e.impact === filterImpact);
     return evts;
-  }, [currentYear, currentMonth, filterCategory, filterCountry, filterImpact]);
+  }, [currentYear, currentMonth, filterCategory, filterCountry, filterImpact, holidays]);
 
   const prevMonth = () => { if (currentMonth === 0) { setCurrentMonth(11); setCurrentYear(y => y - 1); } else setCurrentMonth(m => m - 1); };
   const nextMonth = () => { if (currentMonth === 11) { setCurrentMonth(0); setCurrentYear(y => y + 1); } else setCurrentMonth(m => m + 1); };
@@ -138,7 +163,7 @@ const EconomicCalendar = () => {
     return upcoming.filter(e => e.date >= today && e.date <= weekLater).sort((a, b) => a.date - b.date);
   }, []);
 
-  const getEventName = (evt) => t(`calendar.eventNames.${evt.id}`, evt.id);
+  const getEventName = (evt) => evt.category === 'holiday' ? `${t('calendar.holidayPrefix', 'Jour férié')} : ${evt.title}` : t(`calendar.eventNames.${evt.id}`, evt.id);
   const getCountryName = (code) => t(`calendar.countryNames.${code}`, t(`countries.${code}`, code));
 
   const locale = i18n.language.startsWith('ar') ? 'ar' : i18n.language.startsWith('fr') ? 'fr-FR' : 'en-US';

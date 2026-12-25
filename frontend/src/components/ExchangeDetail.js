@@ -6,6 +6,7 @@ import { getExchange } from '../data/africanExchanges';
 import { translateMarketSector } from '../utils/contentTranslations';
 import StockChart from './StockChart';
 import BrvmQuotes from './BrvmQuotes';
+import CountryEconomy from './CountryEconomy';
 
 const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
   const { t, i18n } = useTranslation();
@@ -255,6 +256,9 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
               </div>
             )}
           </div>
+
+          {/* Économie du pays (Banque mondiale) */}
+          <CountryEconomy exchangeId={exchange.id} countryCode={exchange.countryCode} />
 
           {/* Lien site officiel */}
           {exchange.website && (
