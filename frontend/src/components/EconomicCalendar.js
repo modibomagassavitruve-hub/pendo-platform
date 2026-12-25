@@ -123,7 +123,7 @@ const EconomicCalendar = () => {
       .filter((h) => Number(h.date.slice(5, 7)) === currentMonth + 1)
       .map((h) => ({
         id: `holiday-${h.country}-${h.date}`, code: h.country, flag: flagOf(h.country),
-        impact: 'medium', category: 'holiday', title: h.localName || h.name,
+        impact: 'medium', category: 'holiday', title: h.name || h.localName,
         date: new Date(Number(h.date.slice(0, 4)), Number(h.date.slice(5, 7)) - 1, Number(h.date.slice(8, 10))),
       }));
     let evts = [...generateEventsForMonth(currentYear, currentMonth), ...holidayEvents].sort((a, b) => a.date - b.date);

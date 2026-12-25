@@ -5,7 +5,11 @@ import { API_URL } from '../config';
 
 // Indicateurs économiques du ou des pays d'une bourse (source : Banque mondiale, via le backend PENDO)
 const compact = (n, locale) => new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(n);
-const pct = (n) => `${n > 0 ? '+' : ''}${n.toFixed(1)} %`;
+const pct = (n, locale) => `${n > 0 ? '+' : ''}${n.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+// Nom du pays dans la langue du site (repli sur le nom fourni par la Banque mondiale)
+const countryName = (code, fallback, locale) => {
+  try { return new Intl.DisplayNames([locale], { type: 'region' }).of(code) || fallback; } catch (e) { return fallback; }
+};
 
 const CountryEconomy = ({ exchangeId, countryCode }) => {
   const { t, i18n } = useTranslation();
@@ -29,8 +33,8 @@ const CountryEconomy = ({ exchangeId, countryCode }) => {
   if (!target || error) return null; // section masquée si la donnée manque
 
   const cols = [
-    { key: 'gdpGrowth', label: t('economy.gdpGrowth', 'Croissance du PIB'), render: (v) => pct(v) },
-    { key: 'inflation', label: t('economy.inflation', 'Inflation'), render: (v) => pct(v) },
+    { key: 'gdpGrowth', label: t('economy.gdpGrowth', 'Croissance du PIB'), render: (v) => pct(v, locale) },
+    { key: 'inflation', label: t('economy.inflation', 'Inflation'), render: (v) => pct(v, locale) },
     { key: 'gdpUsd', label: t('economy.gdp', 'PIB'), render: (v) => `${compact(v, locale)} $` },
     { key: 'gdpPerCapita', label: t('economy.gdpPerCapita', 'PIB / habitant'), render: (v) => `${Math.round(v).toLocaleString(locale)} $` },
     { key: 'population', label: t('economy.population', 'Population'), render: (v) => compact(v, locale) },
@@ -65,7 +69,7 @@ const CountryEconomy = ({ exchangeId, countryCode }) => {
               <tbody>
                 {data.countries.map((c) => (
                   <tr key={c.code} style={{ borderTop: '1px solid rgba(26,20,16,0.06)' }}>
-                    <td style={{ ...cell, textAlign: 'left', fontFamily: 'var(--font-body)' }}>{t(`countries.${c.code}`, c.name)}</td>
+                    <td style={{ ...cell, textAlign: 'left', fontFamily: 'var(--font-body)' }}>{countryName(c.code, c.name, locale)}</td>
                     {cols.map((k) => (
                       <td key={k.key} style={{ ...cell, color: k.key === 'gdpGrowth' && c[k.key] ? (c[k.key].value >= 0 ? 'var(--forest)' : 'var(--terracotta)') : cell.color }}>
                         {c[k.key] ? k.render(c[k.key].value) : '—'}
