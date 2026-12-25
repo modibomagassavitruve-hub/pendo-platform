@@ -52,11 +52,11 @@ const Commodities = () => {
               </div>
             </div>
             <Spark series={c.series} up={(ch || 0) >= 0} />
-            <div style={{ textAlign: 'right', minWidth: '5.5rem' }}>
+            <div style={{ textAlign: 'right', minWidth: '4.5rem' }}>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.82rem', fontWeight: 600, color: 'var(--ink)' }}>
                 {c.value.toLocaleString(locale, { maximumFractionDigits: c.value >= 100 ? 0 : 2 })}
-                <span style={{ fontSize: '0.62rem', color: 'var(--ink-mute)', fontWeight: 400 }}> {c.unit}</span>
               </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: 'var(--ink-mute)', whiteSpace: 'nowrap' }}>{c.unit}</div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color }}>
                 {ch == null ? '—' : `${ch > 0 ? '+' : ''}${ch.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`}
                 <span style={{ color: 'var(--ink-mute)' }}> · {c.interval === 'daily' ? t('commodities.daily', '1 j') : t('commodities.monthly', '1 mois')}</span>
