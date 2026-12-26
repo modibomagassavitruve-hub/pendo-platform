@@ -44,8 +44,8 @@ const StockChart = ({ marketId }) => {
 
           const values = historyData.map(d => d.close).filter(v => v);
           setRawStats({
-            min: Math.min(...values),
-            max: Math.max(...values),
+            min: result.data.low ?? Math.min(...values),
+            max: result.data.high ?? Math.max(...values),
             open: historyData[0]?.close,
             close: historyData[historyData.length - 1]?.close,
             change: ((historyData[historyData.length - 1]?.close - historyData[0]?.close) / historyData[0]?.close * 100).toFixed(2)
@@ -230,6 +230,7 @@ const StockChart = ({ marketId }) => {
                 axisLine={{ stroke: 'rgba(26,20,16,0.1)' }}
                 tickLine={false}
                 interval="preserveStartEnd"
+                minTickGap={36}
               />
               <YAxis
                 tick={{ fill: 'var(--ink-mute)', fontSize: 10, fontFamily: 'var(--font-mono)' }}
@@ -242,6 +243,7 @@ const StockChart = ({ marketId }) => {
               <Tooltip content={<CustomTooltip />} />
               <Area
                 type="linear"
+                isAnimationActive={false}
                 dataKey="value"
                 stroke={chartColor}
                 strokeWidth={2}
