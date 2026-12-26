@@ -1165,7 +1165,7 @@
     "openCount": "{{count}} ouvert(s)",
     "africanExchanges": "Bourses africaines",
     "openMarkets": "Marchés ouverts",
-    "liveData": "Données en direct",
+    "liveData": "Cours collectés",
     "exchangesCovered": "bourses couvertes",
     "activeOpportunities": "Opportunités actives",
     "myMarkets": "Mes marchés",
@@ -1386,5 +1386,14 @@
     "open": "Ouvrir sur mon téléphone",
     "alt": "QR code vers {{url}}",
     "error": "QR code indisponible pour le moment."
+  },
+  "liveTicker": {
+    "label": "En direct",
+    "live": "En direct",
+    "delayed": "Différé {{minutes}} min",
+    "closeOf": "Clôture du {{date}}",
+    "Or": "Or",
+    "Cacao": "Cacao",
+    "Café": "Café"
   }
 }

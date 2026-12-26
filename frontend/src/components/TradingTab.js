@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import logger from '../utils/logger';
 import { API_URL } from '../config';
 import Flag from './ui/Flag';
+import { getTVLocale, quoteDelay } from '../utils/tradingView';
 
 // ─── TradingView symbol map for African markets ───────────────────────
 const TV_SYMBOLS = {
@@ -36,45 +37,46 @@ const COUNTRY_FLAGS = {
   use: '🇺🇬', rse: '🇷🇼', bvmt: '🇹🇳', nsx: '🇳🇦', mse: '🇲🇼'
 };
 
-const AFRICAN_STOCKS = [
-  { id: 'stk_npn',      symbol: 'JSE:NPN',        name: 'Naspers',           country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Tech' },
-  { id: 'stk_mtn',      symbol: 'JSE:MTN',        name: 'MTN Group',         country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Télécoms' },
-  { id: 'stk_sbk',      symbol: 'JSE:SBK',        name: 'Standard Bank',     country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Finance' },
-  { id: 'stk_fsr',      symbol: 'JSE:FSR',        name: 'FirstRand',         country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Finance' },
-  { id: 'stk_abg',      symbol: 'JSE:ABG',        name: 'Absa Group',        country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Finance' },
-  { id: 'stk_sol',      symbol: 'JSE:SOL',        name: 'Sasol',             country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Énergie' },
-  { id: 'stk_ang',      symbol: 'JSE:ANG',        name: 'AngloGold Ashanti', country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Mines' },
-  { id: 'stk_gfi',      symbol: 'JSE:GFI',        name: 'Gold Fields',       country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Mines' },
-  { id: 'stk_imp',      symbol: 'JSE:IMP',        name: 'Impala Platinum',   country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Mines' },
-  { id: 'stk_shp',      symbol: 'JSE:SHP',        name: 'Shoprite',          country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Distribution' },
-  { id: 'stk_dangcem',  symbol: 'NSENG:DANGCEM',  name: 'Dangote Cement',    country: 'Nigeria', flag: '🇳🇬', sector: 'Industrie' },
-  { id: 'stk_mtnn',     symbol: 'NSENG:MTNN',     name: 'MTN Nigeria',       country: 'Nigeria', flag: '🇳🇬', sector: 'Télécoms' },
-  { id: 'stk_buacem',   symbol: 'NSENG:BUACEM',   name: 'BUA Cement',        country: 'Nigeria', flag: '🇳🇬', sector: 'Industrie' },
-  { id: 'stk_gtco',     symbol: 'NSENG:GTCO',     name: 'GT Bank',           country: 'Nigeria', flag: '🇳🇬', sector: 'Finance' },
-  { id: 'stk_zenithba', symbol: 'NSENG:ZENITHBA', name: 'Zenith Bank',       country: 'Nigeria', flag: '🇳🇬', sector: 'Finance' },
-  { id: 'stk_scom',     symbol: 'NSEKE:SCOM',     name: 'Safaricom',         country: 'Kenya', flag: '🇰🇪', sector: 'Télécoms' },
-  { id: 'stk_etel',     symbol: 'EGX:ETEL',       name: 'Telecom Egypt',     country: 'Égypte', flag: '🇪🇬', sector: 'Télécoms' },
-  { id: 'stk_comi',     symbol: 'EGX:COMI',       name: 'CIB Egypt',         country: 'Égypte', flag: '🇪🇬', sector: 'Finance' },
-  { id: 'stk_iam',      symbol: 'CSEMA:IAM',      name: 'Maroc Telecom',     country: 'Maroc', flag: '🇲🇦', sector: 'Télécoms' },
-  { id: 'stk_bcp',      symbol: 'CSEMA:BCP',      name: 'Banque Populaire',  country: 'Maroc', flag: '🇲🇦', sector: 'Finance' },
-  { id: 'stk_atw',      symbol: 'CSEMA:ATW',      name: 'Attijariwafa Bank', country: 'Maroc', flag: '🇲🇦', sector: 'Finance' },
+// Actions visibles dans les widgets gratuits (vérifié le 26/12/2026). TradingView réserve à son propre site
+// les actions de Johannesburg et de Nairobi : les groupes sud-africains sont donc suivis via leur cotation à New York.
+const TV_STOCKS = [
+  { id: 'stk_gfi_ny',   symbol: 'NYSE:GFI',         name: 'Gold Fields',       country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Mines · NYSE' },
+  { id: 'stk_au_ny',    symbol: 'NYSE:AU',          name: 'AngloGold Ashanti', country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Mines · NYSE' },
+  { id: 'stk_hmy_ny',   symbol: 'NYSE:HMY',         name: 'Harmony Gold',      country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Mines · NYSE' },
+  { id: 'stk_sbsw_ny',  symbol: 'NYSE:SBSW',        name: 'Sibanye-Stillwater', country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Mines · NYSE' },
+  { id: 'stk_ssl_ny',   symbol: 'NYSE:SSL',         name: 'Sasol',             country: 'Afrique du Sud', flag: '🇿🇦', sector: 'Énergie · NYSE' },
+  { id: 'stk_dangcem',  symbol: 'NSENG:DANGCEM',    name: 'Dangote Cement',    country: 'Nigeria', flag: '🇳🇬', sector: 'Industrie' },
+  { id: 'stk_mtnn',     symbol: 'NSENG:MTNN',       name: 'MTN Nigeria',       country: 'Nigeria', flag: '🇳🇬', sector: 'Télécoms' },
+  { id: 'stk_buacem',   symbol: 'NSENG:BUACEMENT',  name: 'BUA Cement',        country: 'Nigeria', flag: '🇳🇬', sector: 'Industrie' },
+  { id: 'stk_gtco',     symbol: 'NSENG:GTCO',       name: 'GT Bank',           country: 'Nigeria', flag: '🇳🇬', sector: 'Finance' },
+  { id: 'stk_zenithba', symbol: 'NSENG:ZENITHBANK', name: 'Zenith Bank',       country: 'Nigeria', flag: '🇳🇬', sector: 'Finance' },
+  { id: 'stk_etel',     symbol: 'EGX:ETEL',         name: 'Telecom Egypt',     country: 'Égypte', flag: '🇪🇬', sector: 'Télécoms' },
+  { id: 'stk_comi',     symbol: 'EGX:COMI',         name: 'CIB Egypt',         country: 'Égypte', flag: '🇪🇬', sector: 'Finance' },
+  { id: 'stk_iam',      symbol: 'CSEMA:IAM',        name: 'Maroc Telecom',     country: 'Maroc', flag: '🇲🇦', sector: 'Télécoms' },
+  { id: 'stk_bcp',      symbol: 'CSEMA:BCP',        name: 'Banque Populaire',  country: 'Maroc', flag: '🇲🇦', sector: 'Finance' },
+  { id: 'stk_atw',      symbol: 'CSEMA:ATW',        name: 'Attijariwafa Bank', country: 'Maroc', flag: '🇲🇦', sector: 'Finance' },
 ];
 
+/** Actions de la BRVM : clôtures réelles collectées par PENDO (absentes de TradingView). */
+const toBrvmStock = (q) => ({
+  id: `brvm_${q.ticker}`, ticker: q.ticker, name: q.name || q.ticker, country: 'BRVM', flag: '🌍', sector: q.sector || 'BRVM', quote: q,
+});
+
 const AFRICAN_CURRENCIES = [
-  { id: 'fx_usdzar', symbol: 'FX:USDZAR', name: 'USD/ZAR', desc: 'Rand sud-africain',   flag: '🇿🇦' },
-  { id: 'fx_usdegp', symbol: 'FX:USDEGP', name: 'USD/EGP', desc: 'Livre égyptienne',    flag: '🇪🇬' },
-  { id: 'fx_usdngn', symbol: 'FX:USDNGN', name: 'USD/NGN', desc: 'Naira nigérian',      flag: '🇳🇬' },
-  { id: 'fx_usdkes', symbol: 'FX:USDKES', name: 'USD/KES', desc: 'Shilling kényan',     flag: '🇰🇪' },
-  { id: 'fx_usdmad', symbol: 'FX:USDMAD', name: 'USD/MAD', desc: 'Dirham marocain',     flag: '🇲🇦' },
-  { id: 'fx_usdghs', symbol: 'FX:USDGHS', name: 'USD/GHS', desc: 'Cedi ghanéen',        flag: '🇬🇭' },
-  { id: 'fx_usdtnd', symbol: 'FX:USDTND', name: 'USD/TND', desc: 'Dinar tunisien',      flag: '🇹🇳' },
-  { id: 'fx_usdxof', symbol: 'FX:USDXOF', name: 'USD/XOF', desc: 'Franc CFA (UEMOA)',   flag: '🇨🇮' },
-  { id: 'fx_usdxaf', symbol: 'FX:USDXAF', name: 'USD/XAF', desc: 'Franc CFA (CEMAC)',   flag: '🇨🇲' },
-  { id: 'fx_usdtzs', symbol: 'FX:USDTZS', name: 'USD/TZS', desc: 'Shilling tanzanien',  flag: '🇹🇿' },
-  { id: 'fx_usdugx', symbol: 'FX:USDUGX', name: 'USD/UGX', desc: 'Shilling ougandais',  flag: '🇺🇬' },
-  { id: 'fx_usdzmw', symbol: 'FX:USDZMW', name: 'USD/ZMW', desc: 'Kwacha zambien',      flag: '🇿🇲' },
-  { id: 'fx_eurzar', symbol: 'FX:EURZAR', name: 'EUR/ZAR', desc: 'Euro / Rand',          flag: '🇪🇺' },
-  { id: 'fx_gbpzar', symbol: 'FX:GBPZAR', name: 'GBP/ZAR', desc: 'Livre / Rand',         flag: '🇬🇧' },
+  { id: 'fx_usdzar', symbol: 'FX_IDC:USDZAR', name: 'USD/ZAR', desc: 'Rand sud-africain',   flag: '🇿🇦' },
+  { id: 'fx_usdegp', symbol: 'FX_IDC:USDEGP', name: 'USD/EGP', desc: 'Livre égyptienne',    flag: '🇪🇬' },
+  { id: 'fx_usdngn', symbol: 'FX_IDC:USDNGN', name: 'USD/NGN', desc: 'Naira nigérian',      flag: '🇳🇬' },
+  { id: 'fx_usdkes', symbol: 'FX_IDC:USDKES', name: 'USD/KES', desc: 'Shilling kényan',     flag: '🇰🇪' },
+  { id: 'fx_usdmad', symbol: 'FX_IDC:USDMAD', name: 'USD/MAD', desc: 'Dirham marocain',     flag: '🇲🇦' },
+  { id: 'fx_usdghs', symbol: 'FX_IDC:USDGHS', name: 'USD/GHS', desc: 'Cedi ghanéen',        flag: '🇬🇭' },
+  { id: 'fx_usdtnd', symbol: 'FX_IDC:USDTND', name: 'USD/TND', desc: 'Dinar tunisien',      flag: '🇹🇳' },
+  { id: 'fx_usdxof', symbol: 'FX_IDC:USDXOF', name: 'USD/XOF', desc: 'Franc CFA (UEMOA)',   flag: '🇨🇮' },
+  { id: 'fx_usdxaf', symbol: 'FX_IDC:USDXAF', name: 'USD/XAF', desc: 'Franc CFA (CEMAC)',   flag: '🇨🇲' },
+  { id: 'fx_usdtzs', symbol: 'FX_IDC:USDTZS', name: 'USD/TZS', desc: 'Shilling tanzanien',  flag: '🇹🇿' },
+  { id: 'fx_usdugx', symbol: 'FX_IDC:USDUGX', name: 'USD/UGX', desc: 'Shilling ougandais',  flag: '🇺🇬' },
+  { id: 'fx_usdzmw', symbol: 'FX_IDC:USDZMW', name: 'USD/ZMW', desc: 'Kwacha zambien',      flag: '🇿🇲' },
+  { id: 'fx_eurzar', symbol: 'FX_IDC:EURZAR', name: 'EUR/ZAR', desc: 'Euro / Rand',          flag: '🇪🇺' },
+  { id: 'fx_gbpzar', symbol: 'FX_IDC:GBPZAR', name: 'GBP/ZAR', desc: 'Livre / Rand',         flag: '🇬🇧' },
 ];
 
 const AFRICAN_RESOURCES = [
@@ -84,13 +86,12 @@ const AFRICAN_RESOURCES = [
   { id: 'res_silver',    symbol: 'TVC:SILVER',     name: 'Argent',     desc: 'Silver Spot',            icon: '🥈', category: 'Métaux précieux' },
   { id: 'res_brent',     symbol: 'TVC:UKOIL',      name: 'Pétrole Brent',  desc: 'Brent Crude Oil',   icon: '🛢️', category: 'Énergie' },
   { id: 'res_wti',       symbol: 'TVC:USOIL',      name: 'Pétrole WTI',    desc: 'WTI Crude Oil',     icon: '🛢️', category: 'Énergie' },
-  { id: 'res_natgas',    symbol: 'TVC:NATGAS',      name: 'Gaz naturel',    desc: 'Natural Gas',       icon: '🔥', category: 'Énergie' },
-  { id: 'res_cocoa',     symbol: 'TVC:COCOA',      name: 'Cacao',      desc: 'Cocoa',                  icon: '🍫', category: 'Agriculture' },
-  { id: 'res_coffee',    symbol: 'TVC:COFFEE',     name: 'Café',       desc: 'Coffee',                 icon: '☕', category: 'Agriculture' },
-  { id: 'res_cotton',    symbol: 'TVC:COTTON',     name: 'Coton',      desc: 'Cotton',                 icon: '🧶', category: 'Agriculture' },
-  { id: 'res_sugar',     symbol: 'TVC:SUGAR',      name: 'Sucre',      desc: 'Sugar',                  icon: '🍬', category: 'Agriculture' },
-  { id: 'res_copper',    symbol: 'TVC:COPPER',     name: 'Cuivre',     desc: 'Copper',                 icon: '🔶', category: 'Métaux industriels' },
-  { id: 'res_iron',      symbol: 'TVC:IRONORE',    name: 'Fer',        desc: 'Iron Ore',               icon: '⛏️', category: 'Métaux industriels' },
+  { id: 'res_natgas',    symbol: 'OANDA:NATGASUSD',      name: 'Gaz naturel',    desc: 'Natural Gas',       icon: '🔥', category: 'Énergie' },
+  { id: 'res_cocoa',     symbol: 'PEPPERSTONE:COCOA',      name: 'Cacao',      desc: 'Cocoa',                  icon: '🍫', category: 'Agriculture' },
+  { id: 'res_coffee',    symbol: 'PEPPERSTONE:COFFEE',     name: 'Café',       desc: 'Coffee',                 icon: '☕', category: 'Agriculture' },
+  { id: 'res_cotton',    symbol: 'PEPPERSTONE:COTTON',     name: 'Coton',      desc: 'Cotton',                 icon: '🧶', category: 'Agriculture' },
+  { id: 'res_sugar',     symbol: 'OANDA:SUGARUSD',      name: 'Sucre',      desc: 'Sugar',                  icon: '🍬', category: 'Agriculture' },
+  { id: 'res_copper',    symbol: 'OANDA:XCUUSD',     name: 'Cuivre',     desc: 'Copper',                 icon: '🔶', category: 'Métaux industriels' },
 ];
 
 const TIMEFRAMES_BASE = [
@@ -150,17 +151,6 @@ const Toast = ({ message, onClose }) => {
   );
 };
 
-// Map i18n language codes to TradingView locale codes
-const TV_LOCALE_MAP = {
-  fr: 'fr', en: 'en', es: 'es', ar: 'ar', de: 'de', pt: 'pt',
-  zh: 'zh_CN', ja: 'ja', ko: 'ko', ru: 'ru', tr: 'tr',
-  // African languages not supported by TradingView → fall back to English
-};
-const getTVLocale = (lang) => {
-  const lc = (lang || 'fr').substring(0, 2).toLowerCase();
-  return TV_LOCALE_MAP[lc] || 'en';
-};
-
 // ─── TradingView Widget (keeps dark theme — chart-area only) ──────────
 const TradingViewWidget = ({ symbol, interval, chartType, indicators, fullscreen, locale }) => {
   const containerRef = useRef(null);
@@ -193,7 +183,7 @@ const TradingViewWidget = ({ symbol, interval, chartType, indicators, fullscreen
 };
 
 // ─── Courbe des clôtures réelles relevées par PENDO ───────────────────────────────────────
-const CustomChart = ({ marketId }) => {
+const CustomChart = ({ path }) => {
   const { t, i18n } = useTranslation();
   const chartRef = useRef(null);
   const chartInstanceRef = useRef(null);
@@ -204,12 +194,12 @@ const CustomChart = ({ marketId }) => {
   useEffect(() => {
     let cancelled = false;
     setHistory(null);
-    fetch(`${API_URL}/markets/${marketId}/history?period=MAX`)
+    fetch(`${API_URL}/${path}`)
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then(r => { if (!cancelled) setHistory(r.data); })
       .catch(e => { logger.error('Chart history error:', e); if (!cancelled) setHistory(false); });
     return () => { cancelled = true; };
-  }, [marketId]);
+  }, [path]);
 
   useEffect(() => {
     if (!enough) return undefined;
@@ -248,10 +238,11 @@ const CustomChart = ({ marketId }) => {
     };
     initChart();
     return () => { cancelled = true; resizeObserver?.disconnect(); if (chartInstanceRef.current) { chartInstanceRef.current.remove(); chartInstanceRef.current = null; } };
-  }, [marketId, history, enough]);
+  }, [history, enough]);
 
-  const since = history && history.availableSince
-    ? new Date(`${history.availableSince}T12:00:00Z`).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })
+  const firstDay = history && (history.availableSince || history.data[0]?.date);
+  const since = firstDay
+    ? new Date(`${firstDay}T12:00:00Z`).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })
     : null;
 
   return (
@@ -271,7 +262,7 @@ const CustomChart = ({ marketId }) => {
           borderRadius: '8px', padding: '0.3rem 0.65rem',
           fontFamily: 'var(--font-body)', fontSize: '0.68rem', color: 'var(--forest)',
         }}>
-          {t('chart.realReadings', { date: since, source: history.sources.join(', ') })}
+          {t('chart.realReadings', { date: since, source: (history.sources || ['BRVM']).join(', ') })}
         </div>
       )}
     </div>
@@ -466,7 +457,7 @@ const WATCHLIST_CATEGORIES = [
   { id: 'ressources', icon: '⛏️' },
 ];
 
-const Watchlist = ({ markets, selectedMarket, onSelectMarket, selectedCategory, setSelectedCategory, favorites, toggleFavorite }) => {
+const Watchlist = ({ markets, selectedMarket, onSelectMarket, selectedCategory, setSelectedCategory, favorites, toggleFavorite, stocks }) => {
   const { t } = useTranslation();
   const [search, setSearch] = useState('');
 
@@ -475,7 +466,7 @@ const Watchlist = ({ markets, selectedMarket, onSelectMarket, selectedCategory, 
     favorites.forEach(fav => {
       const mkt = markets?.find(m => m.id === fav);
       if (mkt) { items.push({ type: 'index', data: mkt }); return; }
-      const stock = AFRICAN_STOCKS.find(s => s.id === fav);
+      const stock = stocks.find(s => s.id === fav);
       if (stock) { items.push({ type: 'stock', data: stock }); return; }
       const fx = AFRICAN_CURRENCIES.find(c => c.id === fav);
       if (fx) { items.push({ type: 'forex', data: fx }); return; }
@@ -483,7 +474,7 @@ const Watchlist = ({ markets, selectedMarket, onSelectMarket, selectedCategory, 
       if (res) { items.push({ type: 'resource', data: res }); return; }
     });
     return items;
-  }, [favorites, markets]);
+  }, [favorites, markets, stocks]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -581,7 +572,7 @@ const Watchlist = ({ markets, selectedMarket, onSelectMarket, selectedCategory, 
           }
 
           if (selectedCategory === 'actions') {
-            const filtered = AFRICAN_STOCKS.filter(x => !search || x.name.toLowerCase().includes(s) || x.country.toLowerCase().includes(s) || x.sector.toLowerCase().includes(s));
+            const filtered = stocks.filter(x => !search || x.name.toLowerCase().includes(s) || x.country.toLowerCase().includes(s) || x.sector.toLowerCase().includes(s));
             if (filtered.length === 0) return <EmptySearchResult search={search} />;
             return filtered.map(stock => <WatchlistStock key={stock.id} stock={stock} selectedMarket={selectedMarket} onSelectMarket={onSelectMarket} favorites={favorites} toggleFavorite={toggleFavorite} />);
           }
@@ -677,11 +668,11 @@ const WatchlistStock = ({ stock, selectedMarket, onSelectMarket, favorites, togg
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <span style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: '0.72rem', color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{stock.name}</span>
-            <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--forest)', flexShrink: 0 }} />
+            {stock.symbol && <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--forest)', flexShrink: 0 }} />}
           </div>
           <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.6rem', color: 'var(--ink-mute)' }}>{stock.sector} · {stock.country}</div>
         </div>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', padding: '0.1rem 0.3rem', background: 'var(--cream-deep)', color: 'var(--ink-mute)', borderRadius: '4px', flexShrink: 0 }}>{stock.symbol.split(':')[1]}</span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', padding: '0.1rem 0.3rem', background: 'var(--cream-deep)', color: 'var(--ink-mute)', borderRadius: '4px', flexShrink: 0 }}>{stock.ticker || stock.symbol.split(':')[1]}</span>
       </button>
     </div>
   );
@@ -746,6 +737,16 @@ const TradingTab = ({ markets }) => {
   const [fullscreen, setFullscreen] = useState(false);
   const [showChartTypes, setShowChartTypes] = useState(false);
   const [sidebarVisible, setSidebarVisible] = useState(true);
+  const [brvmStocks, setBrvmStocks] = useState([]);
+  const stocks = useMemo(() => [...TV_STOCKS, ...brvmStocks], [brvmStocks]);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_URL}/stocks`)
+      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then(r => { if (!cancelled) setBrvmStocks((r.data?.stocks || []).map(toBrvmStock)); })
+      .catch(e => logger.error('BRVM stocks error:', e));
+    return () => { cancelled = true; };
+  }, []);
   const [favorites, setFavorites] = useState(loadFavorites);
   const [alerts, setAlerts] = useState(loadAlerts);
   const [toast, setToast] = useState(null);
@@ -778,7 +779,16 @@ const TradingTab = ({ markets }) => {
 
   const resolvedAsset = useMemo(() => {
     if (selectedType === 'stock') {
-      const stock = AFRICAN_STOCKS.find(s => s.id === selectedMarket);
+      const stock = stocks.find(s => s.id === selectedMarket);
+      if (stock?.quote) {
+        const { lastClose, changePercent, sessionDate } = stock.quote;
+        const known = typeof changePercent === 'number';
+        return {
+          tvSymbol: null, name: stock.name, subtitle: `${stock.ticker} · ${stock.sector}`, flag: stock.flag, hasTradingView: false, assetId: stock.id,
+          historyPath: `stocks/${stock.ticker}/history`,
+          marketData: { rawValue: lastClose, changePercent: known ? changePercent : null, change: known ? `${changePercent >= 0 ? '+' : ''}${changePercent.toFixed(2)}%` : '—', sessionDate },
+        };
+      }
       if (stock) return { tvSymbol: stock.symbol, name: stock.name, subtitle: `${stock.sector} · ${stock.country}`, flag: stock.flag, hasTradingView: true, assetId: stock.id };
     }
     if (selectedType === 'forex') {
@@ -798,9 +808,10 @@ const TradingTab = ({ markets }) => {
       flag: COUNTRY_FLAGS[selectedMarket] || '📊',
       hasTradingView: tvInfo?.available && tvInfo?.symbol,
       marketData: market,
+      historyPath: `markets/${selectedMarket}/history?period=MAX`,
       assetId: selectedMarket,
     };
-  }, [selectedMarket, selectedType, markets]);
+  }, [selectedMarket, selectedType, markets, stocks]);
 
   const market = resolvedAsset.marketData || markets?.find(m => m.id === selectedMarket);
   const hasTradingView = resolvedAsset.hasTradingView;
@@ -970,7 +981,9 @@ const TradingTab = ({ markets }) => {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                 <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.875rem', color: 'var(--ink)' }}>{resolvedAsset.name}</span>
                 {hasTradingView && (
-                  <span style={{ background: 'rgba(30,77,58,0.1)', color: 'var(--forest)', fontFamily: 'var(--font-mono)', fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '4px' }}>TradingView</span>
+                  <span style={{ background: 'rgba(30,77,58,0.1)', color: 'var(--forest)', fontFamily: 'var(--font-mono)', fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '4px', whiteSpace: 'nowrap' }}>
+                    {quoteDelay(resolvedAsset.tvSymbol) === 0 ? t('liveTicker.live') : t('liveTicker.delayed', { minutes: quoteDelay(resolvedAsset.tvSymbol) })}
+                  </span>
                 )}
                 {resolvedAsset.tvSymbol && (
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: 'var(--ink-mute)' }}>{resolvedAsset.tvSymbol}</span>
@@ -999,7 +1012,7 @@ const TradingTab = ({ markets }) => {
                 </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--ink-mute)' }}>
-                {market.status === 'open' ? (
+                {market.sessionDate ? <span>{t('liveTicker.closeOf', { date: new Date(`${market.sessionDate}T12:00:00Z`).toLocaleDateString(i18n.language) })}</span> : market.status === 'open' ? (
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--forest)' }} />{t('trading.open')}
                   </span>
@@ -1008,10 +1021,10 @@ const TradingTab = ({ markets }) => {
                     <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'rgba(26,20,16,0.2)' }} />{t('trading.closed')}
                   </span>
                 )}
-                <span className="hidden md:flex" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                {market.openTime && <span className="hidden md:flex" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                   <Clock style={{ width: '11px', height: '11px' }} />
                   {market.openTime}-{market.closeTime}
-                </span>
+                </span>}
               </div>
             </div>
           )}
@@ -1027,7 +1040,7 @@ const TradingTab = ({ markets }) => {
             {hasTradingView && resolvedAsset.tvSymbol ? (
               <TradingViewWidget symbol={resolvedAsset.tvSymbol} interval={interval} chartType={chartType} indicators={tvStudies} fullscreen={fullscreen} locale={i18n.language} />
             ) : (
-              <CustomChart marketId={selectedMarket} />
+              <CustomChart path={resolvedAsset.historyPath} />
             )}
           </div>
 
@@ -1064,6 +1077,7 @@ const TradingTab = ({ markets }) => {
             setSelectedCategory={setSelectedCategory}
             favorites={favorites}
             toggleFavorite={toggleFavorite}
+            stocks={stocks}
           />
         </div>
       )}

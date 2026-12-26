@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import LiveTicker from './LiveTicker';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { API_URL } from '../config';
@@ -395,6 +396,8 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
           {lastRefresh ? timeAgo(lastRefresh) : t('dashboard.refresh')}
         </button>
       </div>
+
+      <LiveTicker />
 
       {/* ── Stat cards row ──────────────────────────────────────────────── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>

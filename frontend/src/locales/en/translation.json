@@ -1165,7 +1165,7 @@
     "openCount": "{{count}} open",
     "africanExchanges": "African exchanges",
     "openMarkets": "Open markets",
-    "liveData": "Live data",
+    "liveData": "Prices collected",
     "exchangesCovered": "exchanges covered",
     "activeOpportunities": "Active opportunities",
     "myMarkets": "My markets",
@@ -1398,5 +1398,14 @@
     "open": "Open on my phone",
     "alt": "QR code to {{url}}",
     "error": "QR code unavailable right now."
+  },
+  "liveTicker": {
+    "label": "Live",
+    "live": "Live",
+    "delayed": "Delayed {{minutes}} min",
+    "closeOf": "Close of {{date}}",
+    "Or": "Gold",
+    "Cacao": "Cocoa",
+    "Café": "Coffee"
   }
 }

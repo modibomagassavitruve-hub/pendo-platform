@@ -14,6 +14,7 @@ import { runApiDiagnostic } from './utils/apiDiagnostic';
 // ── Lazy-loaded tab components (code splitting) ─────────────────────────
 const DashboardTab = lazy(() => import('./components/DashboardTab'));
 const MarketsTab = lazy(() => import('./components/MarketsTab'));
+const LiveTicker = lazy(() => import('./components/LiveTicker'));
 const TradingTab = lazy(() => import('./components/TradingTab'));
 const EconomicCalendar = lazy(() => import('./components/EconomicCalendar'));
 const OpportunitiesTab = lazy(() => import('./components/OpportunitiesTab'));
@@ -308,7 +309,7 @@ function AppContent() {
               </>
             )}
 
-            {activeTab === 'trading' && <TradingTab markets={markets} />}
+            {activeTab === 'trading' && <><LiveTicker /><TradingTab markets={markets} /></>}
 
             {activeTab === 'opportunities' && <OpportunitiesTab />}
 
