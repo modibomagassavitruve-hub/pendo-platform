@@ -554,12 +554,12 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
         </Card>
 
         {/* Devises africaines (taux de change du jour) */}
-        <Card>
+        <Card style={{ alignSelf: 'start' }}>
           <AfricanCurrencies compact />
         </Card>
 
         {/* Métaux précieux */}
-        <Card>
+        <Card style={{ alignSelf: 'start' }}>
           <PreciousMetals />
         </Card>
 
