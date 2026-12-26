@@ -49,8 +49,8 @@ const MarketsTab = ({ markets, lastUpdate, apiStatus, openAdmin }) => {
 
   const stats = {
     total: markets.length,
-    positive: markets.filter(m => m.positive).length,
-    negative: markets.filter(m => !m.positive).length,
+    positive: markets.filter(m => m.changePercent > 0).length,
+    negative: markets.filter(m => m.changePercent < 0).length,
   };
 
   const selectedMarketData = selectedExchange ? markets.find(m => m.id === selectedExchange) : null;

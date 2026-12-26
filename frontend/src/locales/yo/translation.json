@@ -443,7 +443,6 @@
     "privacy": "Ìlànà ìkọ̀kọ̀",
     "autoCollection": "Ikojọpọ alaìṣe ti awọn ọja inawo Afrika",
     "backendConnected": "Backend ti sopọ",
-    "demoMode": "Ipo ifihan",
     "productTitle": "Ọja",
     "resourcesTitle": "Oro",
     "legalTitle": "Ofin",
@@ -726,8 +725,6 @@
     "variation": "Ìyípadà"
   },
   "markets": {
-    "demoMode": "Ipo Idanwo",
-    "backendNotStarted": "A ko bẹrẹ backend. O n wo data idanwo.",
     "configureBackend": "Ṣeto backend",
     "africanStockMarkets": "Awọn Ọja Iṣowo Afrika",
     "activeExchanges": "{{count}} ọja ti nṣiṣẹ | Ipari gbogbo Afrika",
@@ -746,8 +743,6 @@
     "points": "Aaye {{count}}",
     "loadingData": "N ṣiṣẹ data...",
     "noDataAvailable": "Ko si data to wa",
-    "yahooFinanceUnavailable": "Data Yahoo Finance ko si wa fun ọja yii",
-    "historicalDataYahooFinance": "Data itan-akọọlẹ Yahoo Finance",
     "opening": "Ṣiṣi",
     "highest": "Giga julọ",
     "lowest": "Kekere julọ",
@@ -1040,8 +1035,6 @@
     "assets": "Awọn dukia tọpinpin"
   },
   "tradingChart": {
-    "simulatedData": "Data ti afarawe",
-    "tradingViewUnavailable": "TradingView ko si",
     "screenshot": "Sikirinifoto",
     "screenshotDownloaded": "Sikirinifoto gbaa lati ayelujara",
     "screenshotError": "Aṣiṣe sikirinifoto",

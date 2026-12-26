@@ -443,7 +443,6 @@
     "privacy": "Mokanda tî sueki",
     "autoCollection": "Ngbangoto otomatîki ti marche ti kua ti Afrika",
     "backendConnected": "Backend yeke bâta",
-    "demoMode": "Pändä ya mongo",
     "productTitle": "Product",
     "resourcesTitle": "Resources",
     "legalTitle": "Legal",
@@ -726,8 +725,6 @@
     "variation": "Kɛtɛ"
   },
   "markets": {
-    "demoMode": "Pändä Demo",
-    "backendNotStarted": "Backend âyeke bûka pepe. Î yeke mongo data demo.",
     "configureBackend": "Ngangula backend",
     "africanStockMarkets": "Marche ya action ya Afrika",
     "activeExchanges": "{{count}} marche ti ke sala | Ndali Afrika na yela",
@@ -746,8 +743,6 @@
     "points": "Pötö {{count}}",
     "loadingData": "Kɛ nga data...",
     "noDataAvailable": "Data â lengbi pepe",
-    "yahooFinanceUnavailable": "Data Yahoo Finance â lengbi pepe na marche so",
-    "historicalDataYahooFinance": "Data ti kɔlɛ Yahoo Finance",
     "opening": "Fungula",
     "highest": "Ndakisa",
     "lowest": "Fanakisa",
@@ -1040,8 +1035,6 @@
     "assets": "Assets tracked"
   },
   "tradingChart": {
-    "simulatedData": "Simulated data",
-    "tradingViewUnavailable": "TradingView unavailable",
     "screenshot": "Screenshot",
     "screenshotDownloaded": "Screenshot downloaded",
     "screenshotError": "Screenshot error",

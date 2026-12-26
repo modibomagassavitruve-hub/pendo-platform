@@ -443,7 +443,6 @@
     "privacy": "Mutemo wekuvanzika",
     "autoCollection": "Kuunganidza kwega kwemisika yemari yeAfrica",
     "backendConnected": "Backend yakabatana",
-    "demoMode": "Chimiro chekuratidza",
     "productTitle": "Product",
     "resourcesTitle": "Zviwanikwa",
     "legalTitle": "Zvemutemo",
@@ -726,8 +725,6 @@
     "variation": "Musiyano"
   },
   "markets": {
-    "demoMode": "Chimiro cheDemo",
-    "backendNotStarted": "Backend haina kutanga. Uri kuona data yekuratidza.",
     "configureBackend": "Gadzira backend",
     "africanStockMarkets": "Misika yeZvikwereti yeAfrica",
     "activeExchanges": "{{count}} misika inoshanda | Kufukidzira kweAfrica yose",
@@ -746,8 +743,6 @@
     "points": "Mapoinzi {{count}}",
     "loadingData": "Kutakura data...",
     "noDataAvailable": "Hapana data iripo",
-    "yahooFinanceUnavailable": "Data yeYahoo Finance haina kuripo pamusika uyu",
-    "historicalDataYahooFinance": "Data yenhoroondo Yahoo Finance",
     "opening": "Kuvhura",
     "highest": "Yakakwirira",
     "lowest": "Yakadzika",
@@ -1040,8 +1035,6 @@
     "assets": "Assets inoteverwa"
   },
   "tradingChart": {
-    "simulatedData": "Simulated data",
-    "tradingViewUnavailable": "TradingView haisipo",
     "screenshot": "Screenshot",
     "screenshotDownloaded": "Screenshot yakatorwa",
     "screenshotError": "Screenshot kukanganisa",

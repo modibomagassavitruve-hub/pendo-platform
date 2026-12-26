@@ -562,7 +562,7 @@
     "privacy": "Politique de confidentialité",
     "autoCollection": "Collecte automatique des marchés financiers africains",
     "backendConnected": "Connecté en temps réel",
-    "demoMode": "Mode démonstration",
+    "demoMode": "Cours indisponibles",
     "productTitle": "Produit",
     "resourcesTitle": "Ressources",
     "legalTitle": "Légal",
@@ -884,8 +884,8 @@
     "variation": "Variation"
   },
   "markets": {
-    "demoMode": "Mode Démo",
-    "backendNotStarted": "Le backend n'est pas démarré. Vous voyez des données de démonstration.",
+    "demoMode": "Cours indisponibles",
+    "backendNotStarted": "Le serveur ne répond pas. Les cours reviendront dès que la connexion sera rétablie.",
     "configureBackend": "Configurer le backend",
     "africanStockMarkets": "Marchés Boursiers Africains",
     "activeExchanges": "{{count}} bourses actives | Couverture panafricaine",
@@ -905,8 +905,6 @@
     "points": "{{count}} points",
     "loadingData": "Chargement des données...",
     "noDataAvailable": "Aucune donnée disponible",
-    "yahooFinanceUnavailable": "Données Yahoo Finance non disponibles pour ce marché",
-    "historicalDataYahooFinance": "Données historiques Yahoo Finance",
     "opening": "Ouverture",
     "highest": "Plus haut",
     "lowest": "Plus bas",
@@ -918,7 +916,12 @@
     "3m": "3M",
     "6m": "6M",
     "1y": "1A",
-    "5y": "5A"
+    "5y": "5A",
+    "historyBuilding": "Historique en cours de constitution",
+    "noIntraday": "Pas de cours en séance pour cet indice : seule la clôture est disponible.",
+    "firstReading": "Premier relevé",
+    "realReadings": "Clôtures réelles relevées depuis le {{date}} · Source : {{source}}",
+    "estimate": "estimation"
   },
   "card": {
     "open": "Ouvert",
@@ -1089,8 +1092,6 @@
     "howToFindHelp": "Pour l'instant, vous devez connaître l'ID de l'utilisateur."
   },
   "tradingChart": {
-    "simulatedData": "Données simulées",
-    "tradingViewUnavailable": "TradingView non disponible",
     "screenshot": "Capture d'écran",
     "screenshotDownloaded": "Capture téléchargée",
     "screenshotError": "Erreur lors de la capture",

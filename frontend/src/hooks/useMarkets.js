@@ -31,7 +31,7 @@ export const useMarkets = () => {
       }
       setApiStatus({ connected: false, message: 'Backend inaccessible' });
     } catch {
-      setApiStatus({ connected: false, message: 'Backend offline - Mode démo' });
+      setApiStatus({ connected: false, message: 'Cours indisponibles' });
       loadFallbackData();
     }
   };
@@ -56,7 +56,7 @@ export const useMarkets = () => {
       } catch (error) {
         logger.error(`Markets load attempt ${attempt} failed:`, error.message);
         if (attempt > retries) {
-          setApiStatus({ connected: false, message: 'Backend offline - Mode démo' });
+          setApiStatus({ connected: false, message: 'Cours indisponibles' });
           loadFallbackData();
         } else {
           await new Promise(r => setTimeout(r, 2000));

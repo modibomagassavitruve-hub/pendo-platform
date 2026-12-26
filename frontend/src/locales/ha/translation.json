@@ -443,7 +443,6 @@
     "privacy": "Manufar sirri",
     "autoCollection": "Tattara kasuwannin kuɗi na Afirka ta atomatik",
     "backendConnected": "An haɗa backend",
-    "demoMode": "Yanayin nuni",
     "productTitle": "Samfura",
     "resourcesTitle": "Albarkatu",
     "legalTitle": "Shari'a",
@@ -726,8 +725,6 @@
     "variation": "Canji"
   },
   "markets": {
-    "demoMode": "Yanayin Gwaji",
-    "backendNotStarted": "Ba a fara backend ba. Kana kallon bayanan gwaji.",
     "configureBackend": "Saita backend",
     "africanStockMarkets": "Kasuwannin Hannun Jari na Afirka",
     "activeExchanges": "{{count}} kasuwanni masu aiki | Ɗaukar nauyin Afirka gaba ɗaya",
@@ -746,8 +743,6 @@
     "points": "Maki {{count}}",
     "loadingData": "Ana loda bayanai...",
     "noDataAvailable": "Babu bayanan da ake samu",
-    "yahooFinanceUnavailable": "Bayanan Yahoo Finance ba a samu a wannan kasuwa",
-    "historicalDataYahooFinance": "Bayanan tarihi Yahoo Finance",
     "opening": "Buɗewa",
     "highest": "Mafi girma",
     "lowest": "Mafi ƙasa",
@@ -1040,8 +1035,6 @@
     "assets": "Ana bin kadara"
   },
   "tradingChart": {
-    "simulatedData": "Bayanan da aka kwaikwayi",
-    "tradingViewUnavailable": "TradingView babu",
     "screenshot": "Hoton hoto",
     "screenshotDownloaded": "An sauke hoton allo",
     "screenshotError": "Kuskuren hoton allo",

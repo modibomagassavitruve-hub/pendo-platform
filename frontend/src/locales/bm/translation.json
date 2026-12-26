@@ -443,7 +443,6 @@
     "privacy": "Gundola",
     "autoCollection": "Afiriki ka wariko jagokow lajɛ kɛcogo la",
     "backendConnected": "Backend tun bɛ jɛɲɔgɔnya la",
-    "demoMode": "Kalan cogo",
     "productTitle": "Product",
     "resourcesTitle": "Resources",
     "legalTitle": "Legal",
@@ -726,8 +725,6 @@
     "variation": "Yiriwali"
   },
   "markets": {
-    "demoMode": "Mɔdu Kalan",
-    "backendNotStarted": "Backend tɛ daminɛ. I b'a ye kalan kunnafonidilanw ye.",
     "configureBackend": "Backend labɛn",
     "africanStockMarkets": "Afiriki ka jago siratigɛw",
     "activeExchanges": "{{count}} jago minɛnw | Afiriki bɛɛ kunafoni",
@@ -746,8 +743,6 @@
     "points": "Dɔnkili {{count}}",
     "loadingData": "Kunnafoniw bɛ ka don...",
     "noDataAvailable": "Kunnafoni tɛ yen",
-    "yahooFinanceUnavailable": "Yahoo Finance kunnafoniw tɛ jago nin na",
-    "historicalDataYahooFinance": "Kunnafoni kɔrɔw Yahoo Finance",
     "opening": "Daɲɛgafe",
     "highest": "Ka sankɔnɔ",
     "lowest": "Ka dɔgɔya",
@@ -1040,8 +1035,6 @@
     "assets": "Nafolo minnu bɛ tugu ɲɔgɔn kɔ"
   },
   "tradingChart": {
-    "simulatedData": "Simulated data",
-    "tradingViewUnavailable": "TradingView unavailable",
     "screenshot": "Screenshot",
     "screenshotDownloaded": "Screenshot downloaded",
     "screenshotError": "Screenshot error",

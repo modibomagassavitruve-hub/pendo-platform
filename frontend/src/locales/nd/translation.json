@@ -443,7 +443,6 @@
     "privacy": "Inqubomgomo yobumfihlo",
     "autoCollection": "Ukuqoqwa ngokuzenzakalelako kwamabhodo emali ase-Afrika",
     "backendConnected": "I-backend ixhunyiwe",
-    "demoMode": "Indlela yokubonisa",
     "productTitle": "Product",
     "resourcesTitle": "Resources",
     "legalTitle": "Legal",
@@ -726,8 +725,6 @@
     "variation": "Umehluko"
   },
   "markets": {
-    "demoMode": "Indlela yeDemo",
-    "backendNotStarted": "I-backend kayiqalisiwe. Ubona idatha yedemo.",
     "configureBackend": "Lungisa backend",
     "africanStockMarkets": "Amabhodo ezabelo zase-Afrika",
     "activeExchanges": "{{count}} amabhodo asebenzako | Ukugubha i-Afrika yonkana",
@@ -746,8 +743,6 @@
     "points": "Amaphuzu {{count}}",
     "loadingData": "Kulayisa idatha...",
     "noDataAvailable": "Ayikho idatha etholakala",
-    "yahooFinanceUnavailable": "Idatha ye-Yahoo Finance ayitholakali kulibhodo",
-    "historicalDataYahooFinance": "Idatha yomlando Yahoo Finance",
     "opening": "Ukuvula",
     "highest": "Okuphakeme",
     "lowest": "Okuphansi",
@@ -1040,8 +1035,6 @@
     "assets": "Assets tracked"
   },
   "tradingChart": {
-    "simulatedData": "Simulated data",
-    "tradingViewUnavailable": "TradingView unavailable",
     "screenshot": "Screenshot",
     "screenshotDownloaded": "Screenshot downloaded",
     "screenshotError": "Screenshot error",

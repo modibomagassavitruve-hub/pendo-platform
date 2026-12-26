@@ -68,7 +68,8 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '1rem',
+          flexWrap: 'wrap',
+          gap: '0.75rem 1rem',
           position: 'sticky',
           top: 0,
           background: 'var(--cream-glow)',
@@ -76,7 +77,7 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
           borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0',
         }}>
           {/* Gauche : drapeau + nom */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', minWidth: 0, flex: '1 1 260px' }}>
             <div style={{
               width: '56px',
               height: '56px',
@@ -105,11 +106,11 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
           </div>
 
           {/* Droite : valeur + variation + bouton fermer */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexShrink: 0, marginLeft: 'auto' }}>
             {marketData && (
               <div style={{ textAlign: 'right' }}>
                 <p style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, fontSize: '1.5rem', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>
-                  {marketData.value}
+                  {marketData.indexValue ?? marketData.value ?? '—'}
                 </p>
                 <span style={{
                   display: 'inline-flex',
@@ -121,7 +122,7 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
                   color: positive ? 'var(--forest)' : 'var(--terracotta)',
                   fontVariantNumeric: 'tabular-nums',
                 }}>
-                  {positive ? <TrendingUp style={{ width: '0.875rem', height: '0.875rem' }} /> : <TrendingDown style={{ width: '0.875rem', height: '0.875rem' }} />}
+                  {marketData.change === '—' ? null : positive ? <TrendingUp style={{ width: '0.875rem', height: '0.875rem' }} /> : <TrendingDown style={{ width: '0.875rem', height: '0.875rem' }} />}
                   {marketData.change}
                 </span>
               </div>
@@ -158,18 +159,13 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
             <BrvmQuotes />
           ) : (
             <div style={{ marginBottom: '1.5rem' }}>
-              <StockChart
-                marketId={exchangeId}
-                currentValue={marketData?.value}
-                change={marketData?.change}
-                positive={positive}
-              />
+              <StockChart marketId={exchangeId} />
             </div>
           )}
 
           {/* Stats principales */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', marginBottom: '1rem' }}>
-            <StatCard icon={DollarSign} label={t('exchange.capitalization')} value={exchange.marketCap?.usdDisplay || 'N/A'} sub={exchange.marketCap?.display} />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem', marginBottom: '1rem' }}>
+            <StatCard icon={DollarSign} label={t('exchange.capitalization')} value={exchange.marketCap?.usdDisplay || 'N/A'} sub={exchange.marketCap?.display ? `${exchange.marketCap.display} · ${t('chart.estimate')}` : undefined} />
             <StatCard icon={Building2} label={t('exchange.listedCompanies')} value={exchange.listedCompanies || 'N/A'} sub={t('exchange.companiesListed')} />
             <StatCard icon={Clock} label={t('exchange.tradingHours')} value={`${exchange.tradingHours?.open} – ${exchange.tradingHours?.close}`} sub={exchange.tradingHours?.timezone} />
           </div>

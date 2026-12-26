@@ -443,7 +443,6 @@
     "privacy": "Pholisi ya sephiri",
     "autoCollection": "Pokello ea boitsamaiso ea mmaraka a lichelete a Afrika",
     "backendConnected": "Backend e hokahane",
-    "demoMode": "Mokhoa oa ho bonts'a",
     "productTitle": "Sehlahisoa",
     "resourcesTitle": "Lisebelisoa",
     "legalTitle": "Ea molao",
@@ -726,8 +725,6 @@
     "variation": "Phetoho"
   },
   "markets": {
-    "demoMode": "Mokhoa wa Demo",
-    "backendNotStarted": "Backend ha e qala. O bona data ea demo.",
     "configureBackend": "Lokisa backend",
     "africanStockMarkets": "Mmaraka oa Diabo tsa Afrika",
     "activeExchanges": "{{count}} mmaraka a sebetsang | Ho koahela Afrika kaofela",
@@ -746,8 +743,6 @@
     "points": "Dintlha {{count}}",
     "loadingData": "E jara data...",
     "noDataAvailable": "Ha ho data e fumanehang",
-    "yahooFinanceUnavailable": "Data ea Yahoo Finance ha e fumanehe mmarakeng ona",
-    "historicalDataYahooFinance": "Data ea nalane Yahoo Finance",
     "opening": "Ho bula",
     "highest": "E phahameng haholo",
     "lowest": "E tlase haholo",
@@ -1040,8 +1035,6 @@
     "assets": "Matlotlo a lateloa"
   },
   "tradingChart": {
-    "simulatedData": "Lintlha tse etsisitsoeng",
-    "tradingViewUnavailable": "TradingView ha e fumanehe",
     "screenshot": "Setšoantšo sa skrini",
     "screenshotDownloaded": "Screenshot e jarollotsoe",
     "screenshotError": "Phoso ea skrini",

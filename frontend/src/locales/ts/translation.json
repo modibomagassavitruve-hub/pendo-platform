@@ -443,7 +443,6 @@
     "privacy": "Pholisi ya vuhlayiseki",
     "autoCollection": "Nhlengeletano wa ku tisungula ka makete ya mali ya Afrika",
     "backendConnected": "Backend yi hlanganisiwile",
-    "demoMode": "Xivumbeko xa ku kombisa",
     "productTitle": "Product",
     "resourcesTitle": "Resources",
     "legalTitle": "Legal",
@@ -726,8 +725,6 @@
     "variation": "Ku cincana"
   },
   "markets": {
-    "demoMode": "Xivumbeko xa Demo",
-    "backendNotStarted": "Backend a yi sungurile. U languta data ya demo.",
     "configureBackend": "Lulamisa backend",
     "africanStockMarkets": "Makete ya swiphemu swa Afrika",
     "activeExchanges": "{{count}} makete lama tirhaka | Ku ambala Afrika hinkwayo",
@@ -746,8 +743,6 @@
     "points": "Tinhla {{count}}",
     "loadingData": "Hi lava data...",
     "noDataAvailable": "A ku ri data",
-    "yahooFinanceUnavailable": "Data ya Yahoo Finance a yi kumi eka makete lowu",
-    "historicalDataYahooFinance": "Data ya matimu Yahoo Finance",
     "opening": "Ku pfula",
     "highest": "Leri henhla swinene",
     "lowest": "Leri hansi swinene",
@@ -1040,8 +1035,6 @@
     "assets": "Nhundzu leyi landzelerisiweke"
   },
   "tradingChart": {
-    "simulatedData": "Simulated data",
-    "tradingViewUnavailable": "TradingView unavailable",
     "screenshot": "Screenshot",
     "screenshotDownloaded": "Screenshot downloaded",
     "screenshotError": "Screenshot error",

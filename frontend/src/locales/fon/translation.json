@@ -443,7 +443,6 @@
     "privacy": "Nùɖexlɛ́",
     "autoCollection": "Gbeɖoto otomatik azɔ̌ xwé Afrik tɔn lɛ",
     "backendConnected": "Backend gbé ɖò",
-    "demoMode": "Mɔdu kpɔ́n",
     "productTitle": "Product",
     "resourcesTitle": "Resources",
     "legalTitle": "Legal",
@@ -726,8 +725,6 @@
     "variation": "Ɖokpo"
   },
   "markets": {
-    "demoMode": "Demo",
-    "backendNotStarted": "Backend ɔ ma jɛ o. È lɛ́ kpɔ́n data demo tɔn lɛ.",
     "configureBackend": "Kpɔ́n backend",
     "africanStockMarkets": "Azɔ̌ bɔ Afrik tɔn lɛ",
     "activeExchanges": "{{count}} azɔ̌ lɛ ɖo wɛ | Afrik atɔ́n gbɛ̀tɔ́",
@@ -746,8 +743,6 @@
     "points": "Point {{count}}",
     "loadingData": "È lɛ́ ɖò data tɔn lɛ...",
     "noDataAvailable": "Data ɔ gbɔn ɔ",
-    "yahooFinanceUnavailable": "Data Yahoo Finance ɔ gbɔn ɔ bɔ azɔ̌ ɛ ɔ",
-    "historicalDataYahooFinance": "Data ɖo xota Yahoo Finance tɔn",
     "opening": "Kpakpa",
     "highest": "Ɖo gán",
     "lowest": "Ɖo dò",
@@ -1040,8 +1035,6 @@
     "assets": "Assets tracked"
   },
   "tradingChart": {
-    "simulatedData": "Simulated data",
-    "tradingViewUnavailable": "TradingView unavailable",
     "screenshot": "Screenshot",
     "screenshotDownloaded": "Screenshot downloaded",
     "screenshotError": "Screenshot error",

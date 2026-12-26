@@ -443,7 +443,6 @@
     "privacy": "Iwu Nzuzo",
     "autoCollection": "Nchịkọta akpaghị aka nke ahịa ego Afrika",
     "backendConnected": "Backend jikọrọ",
-    "demoMode": "Ọnọdụ ngosi",
     "productTitle": "Ngwaahịa",
     "resourcesTitle": "Akụrụngwa",
     "legalTitle": "Iwu",
@@ -726,8 +725,6 @@
     "variation": "Mgbanwe"
   },
   "markets": {
-    "demoMode": "Ọnọdụ Nnwale",
-    "backendNotStarted": "Backend amalitebeghị. Ị na-ekiri data nnwale.",
     "configureBackend": "Hazie backend",
     "africanStockMarkets": "Ahịa Ngwaahịa Afrika",
     "activeExchanges": "{{count}} ahịa na-arụ ọrụ | Mkpuchi Afrika niile",
@@ -746,8 +743,6 @@
     "points": "Isi {{count}}",
     "loadingData": "Na-ebu data...",
     "noDataAvailable": "Enweghị data dị",
-    "yahooFinanceUnavailable": "Data Yahoo Finance adịghị maka ahịa a",
-    "historicalDataYahooFinance": "Data akụkọ ihe mere eme Yahoo Finance",
     "opening": "Mmepe",
     "highest": "Kasị elu",
     "lowest": "Kasị ala",
@@ -1040,8 +1035,6 @@
     "assets": "Esorola akụ"
   },
   "tradingChart": {
-    "simulatedData": "Data emepụtara",
-    "tradingViewUnavailable": "TradingView adịghị",
     "screenshot": "nseta ihuenyo",
     "screenshotDownloaded": "Ebudata nseta ihuenyo",
     "screenshotError": "Njehie nseta ihuenyo",

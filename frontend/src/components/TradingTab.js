@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import logger from '../utils/logger';
+import { API_URL } from '../config';
 import Flag from './ui/Flag';
 
 // ─── TradingView symbol map for African markets ───────────────────────
@@ -191,92 +192,88 @@ const TradingViewWidget = ({ symbol, interval, chartType, indicators, fullscreen
   return <div ref={containerRef} style={{ width: '100%', height: '100%', minHeight: fullscreen ? '100vh' : '500px' }} />;
 };
 
-// ─── Seeded PRNG (mulberry32) — same seed → same chart across renders ──
-function seededRand(seed) {
-  let s = seed >>> 0;
-  return () => {
-    s += 0x6D2B79F5;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-// ─── Custom Chart (cream-based) ───────────────────────────────────────
-const CustomChart = ({ marketId, markets }) => {
-  const { t } = useTranslation();
+// ─── Courbe des clôtures réelles relevées par PENDO ───────────────────────────────────────
+const CustomChart = ({ marketId }) => {
+  const { t, i18n } = useTranslation();
   const chartRef = useRef(null);
   const chartInstanceRef = useRef(null);
-  const market = markets?.find(m => m.id === marketId);
+  // null : chargement ; false : échec ; sinon { data, availableSince, sources }
+  const [history, setHistory] = useState(null);
+  const enough = !!history && history.data.length > 1;
 
   useEffect(() => {
     let cancelled = false;
+    setHistory(null);
+    fetch(`${API_URL}/markets/${marketId}/history?period=MAX`)
+      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then(r => { if (!cancelled) setHistory(r.data); })
+      .catch(e => { logger.error('Chart history error:', e); if (!cancelled) setHistory(false); });
+    return () => { cancelled = true; };
+  }, [marketId]);
+
+  useEffect(() => {
+    if (!enough) return undefined;
+    let cancelled = false;
+    let resizeObserver;
     const initChart = async () => {
       if (!chartRef.current || cancelled) return;
       try {
         const { createChart } = await import('lightweight-charts');
+        if (cancelled || !chartRef.current) return;
         if (chartInstanceRef.current) { chartInstanceRef.current.remove(); chartInstanceRef.current = null; }
         const chart = createChart(chartRef.current, {
           layout: { background: { color: '#FAF3E8' }, textColor: 'rgba(26,20,16,0.5)', fontSize: 12 },
           grid: { vertLines: { color: 'rgba(26,20,16,0.05)' }, horzLines: { color: 'rgba(26,20,16,0.05)' } },
           crosshair: { mode: 0, vertLine: { color: 'rgba(26,20,16,0.2)', width: 1, style: 2 }, horzLine: { color: 'rgba(26,20,16,0.2)', width: 1, style: 2 } },
           rightPriceScale: { borderColor: 'rgba(26,20,16,0.08)' },
-          timeScale: { borderColor: 'rgba(26,20,16,0.08)', timeVisible: true },
+          timeScale: { borderColor: 'rgba(26,20,16,0.08)', timeVisible: false },
           handleScroll: { vertTouchDrag: false },
         });
         chartInstanceRef.current = chart;
-        const baseValue = market?.rawValue || 1000;
-        const now = Math.floor(Date.now() / 1000);
-        const daySeconds = 86400;
-        // Seed based on marketId so the same market always shows the same chart
-        const seed = (marketId || 'default').split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
-        const rand = seededRand(seed);
-        const data = [];
-        for (let i = 90; i >= 0; i--) {
-          const time = now - i * daySeconds;
-          const volatility = baseValue * 0.015;
-          const trend = (90 - i) * (baseValue * 0.0001);
-          const open = baseValue + trend + (rand() - 0.5) * volatility;
-          const close = open + (rand() - 0.5) * volatility;
-          const high = Math.max(open, close) + rand() * volatility * 0.5;
-          const low = Math.min(open, close) - rand() * volatility * 0.5;
-          data.push({ time, open: +open.toFixed(2), high: +high.toFixed(2), low: +low.toFixed(2), close: +close.toFixed(2) });
-        }
-        const candleSeries = chart.addCandlestickSeries({
-          upColor: '#1E4D3A', downColor: '#C24916', borderUpColor: '#1E4D3A', borderDownColor: '#C24916', wickUpColor: '#1E4D3A', wickDownColor: '#C24916',
+        const up = history.data[history.data.length - 1].close >= history.data[0].close;
+        const series = chart.addAreaSeries({
+          lineColor: up ? '#1E4D3A' : '#C24916', lineWidth: 2,
+          topColor: up ? 'rgba(30,77,58,0.2)' : 'rgba(194,73,22,0.2)', bottomColor: 'rgba(250,243,232,0)',
+          pointMarkersVisible: history.data.length <= 60,
         });
-        candleSeries.setData(data);
-        const volumeSeries = chart.addHistogramSeries({ color: 'rgba(26,20,16,0.08)', priceFormat: { type: 'volume' }, priceScaleId: 'volume' });
-        chart.priceScale('volume').applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
-        const randVol = seededRand(seed + 1);
-        volumeSeries.setData(data.map(d => ({ time: d.time, value: randVol() * 1000000 + 100000, color: d.close >= d.open ? 'rgba(30,77,58,0.25)' : 'rgba(194,73,22,0.2)' })));
+        series.setData(history.data.map(d => ({ time: d.date, value: d.close })));
         chart.timeScale().fitContent();
-        const resizeObserver = new ResizeObserver(() => {
+        resizeObserver = new ResizeObserver(() => {
           if (chartRef.current && chartInstanceRef.current) {
             chart.applyOptions({ width: chartRef.current.clientWidth, height: chartRef.current.clientHeight });
           }
         });
         resizeObserver.observe(chartRef.current);
-        return () => resizeObserver.disconnect();
       } catch (e) { logger.error('Chart init error:', e); }
     };
     initChart();
-    return () => { cancelled = true; if (chartInstanceRef.current) { chartInstanceRef.current.remove(); chartInstanceRef.current = null; } };
-  }, [marketId, market?.rawValue]);
+    return () => { cancelled = true; resizeObserver?.disconnect(); if (chartInstanceRef.current) { chartInstanceRef.current.remove(); chartInstanceRef.current = null; } };
+  }, [marketId, history, enough]);
+
+  const since = history && history.availableSince
+    ? new Date(`${history.availableSince}T12:00:00Z`).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })
+    : null;
 
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: '500px' }}>
-      <div ref={chartRef} style={{ width: '100%', height: '100%' }} />
-      <div style={{
-        position: 'absolute', top: '0.75rem', left: '0.75rem',
-        display: 'flex', alignItems: 'center', gap: '0.5rem',
-        background: 'rgba(232,170,11,0.15)', border: '1px solid rgba(232,170,11,0.3)',
-        borderRadius: '8px', padding: '0.3rem 0.65rem',
-      }}>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#9A6E00', fontWeight: 600 }}>{t('tradingChart.simulatedData')}</span>
-        <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.65rem', color: 'var(--ink-mute)' }}>{t('tradingChart.tradingViewUnavailable')}</span>
-      </div>
+      <div ref={chartRef} style={{ position: 'absolute', inset: 0 }} />
+      {!enough && (
+        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', textAlign: 'center' }}>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--ink-mute)' }}>
+            {t(history === null ? 'chart.loadingData' : history === false ? 'messages.loadingError' : 'chart.historyBuilding')}
+          </p>
+        </div>
+      )}
+      {enough && (
+        <div style={{
+          position: 'absolute', top: '0.75rem', left: '0.75rem', zIndex: 5, maxWidth: 'calc(100% - 6rem)',
+          background: 'rgba(30,77,58,0.08)', border: '1px solid rgba(30,77,58,0.2)',
+          borderRadius: '8px', padding: '0.3rem 0.65rem',
+          fontFamily: 'var(--font-body)', fontSize: '0.68rem', color: 'var(--forest)',
+        }}>
+          {t('chart.realReadings', { date: since, source: history.sources.join(', ') })}
+        </div>
+      )}
     </div>
   );
 };
@@ -1030,7 +1027,7 @@ const TradingTab = ({ markets }) => {
             {hasTradingView && resolvedAsset.tvSymbol ? (
               <TradingViewWidget symbol={resolvedAsset.tvSymbol} interval={interval} chartType={chartType} indicators={tvStudies} fullscreen={fullscreen} locale={i18n.language} />
             ) : (
-              <CustomChart marketId={selectedMarket} markets={markets} />
+              <CustomChart marketId={selectedMarket} />
             )}
           </div>
 

@@ -443,7 +443,6 @@
     "privacy": "Politigu sutura",
     "autoCollection": "Njël bu otomatik yu marché xaalis yu Afrik",
     "backendConnected": "Backend bi dañu ko teg",
-    "demoMode": "Mode démo",
     "productTitle": "Méngoo jël",
     "resourcesTitle": "Ay jumtukaay",
     "legalTitle": "Jaar yoon",
@@ -726,8 +725,6 @@
     "variation": "Yex"
   },
   "markets": {
-    "demoMode": "Modu Demo",
-    "backendNotStarted": "Backend bi tambalisul. Xool nga données yu démonstration.",
     "configureBackend": "Configure backend bi",
     "africanStockMarkets": "Marché yu Bourse yu Afrik",
     "activeExchanges": "{{count}} bourse yi dafa yeex | Couverture panafricaine",
@@ -746,8 +743,6 @@
     "points": "{{count}} poñ yi",
     "loadingData": "Yeex ci jël données...",
     "noDataAvailable": "Amul données",
-    "yahooFinanceUnavailable": "Données Yahoo Finance amul ci marché bi",
-    "historicalDataYahooFinance": "Données yu jaar-jaaru Yahoo Finance",
     "opening": "Ubbi",
     "highest": "Bi gën",
     "lowest": "Bi ndaw",
@@ -1040,8 +1035,6 @@
     "assets": "toppu alal"
   },
   "tradingChart": {
-    "simulatedData": "Done yuñ simulee",
-    "tradingViewUnavailable": "TradingView amul",
     "screenshot": "Nataalu ekraŋ",
     "screenshotDownloaded": "yebbi nañu nataalu ekraŋ bi",
     "screenshotError": "Jumtukaayu nataalu ekraŋ",

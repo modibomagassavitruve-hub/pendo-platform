@@ -443,7 +443,6 @@
     "privacy": "Privaatheidsbeleid",
     "autoCollection": "Outomatiese versameling van Afrika finansiële markte",
     "backendConnected": "Backend gekoppel",
-    "demoMode": "Demonstrasie modus",
     "productTitle": "Produk",
     "resourcesTitle": "Hulpbronne",
     "legalTitle": "Wettig",
@@ -726,8 +725,6 @@
     "variation": "Variasie"
   },
   "markets": {
-    "demoMode": "Demo Modus",
-    "backendNotStarted": "Die backend is nie gestart nie. Jy sien demonstrasie data.",
     "configureBackend": "Konfigureer backend",
     "africanStockMarkets": "Afrika Aandelebeurse",
     "activeExchanges": "{{count}} aktiewe beurse | Pan-Afrika dekking",
@@ -746,8 +743,6 @@
     "points": "{{count}} punte",
     "loadingData": "Laai data...",
     "noDataAvailable": "Geen data beskikbaar nie",
-    "yahooFinanceUnavailable": "Yahoo Finance data nie beskikbaar vir hierdie mark nie",
-    "historicalDataYahooFinance": "Historiese data Yahoo Finance",
     "opening": "Opening",
     "highest": "Hoogste",
     "lowest": "Laagste",
@@ -1040,8 +1035,6 @@
     "assets": "Bates nagespoor"
   },
   "tradingChart": {
-    "simulatedData": "Gesimuleerde data",
-    "tradingViewUnavailable": "TradingView nie beskikbaar nie",
     "screenshot": "Skermskoot",
     "screenshotDownloaded": "Skermskoot afgelaai",
     "screenshotError": "Skermskootfout",

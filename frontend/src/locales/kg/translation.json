@@ -443,7 +443,6 @@
     "privacy": "Malongi ma nsueki",
     "autoCollection": "Kusangisa ku muimbu wa zandu za mbongo za Afrika",
     "backendConnected": "Backend kwa kandikina",
-    "demoMode": "Muelo wa monisa",
     "productTitle": "Product",
     "resourcesTitle": "Resources",
     "legalTitle": "Legal",
@@ -726,8 +725,6 @@
     "variation": "Kamuki"
   },
   "markets": {
-    "demoMode": "Muelo wa Demo",
-    "backendNotStarted": "Backend kwa tona vandika ko. Wena monemene makambo ma demo.",
     "configureBackend": "Longolola backend",
     "africanStockMarkets": "Zandu za mvimba ya Afrika",
     "activeExchanges": "{{count}} zandu za kisalu | Kuvuanda ya Afrika yonso",
@@ -746,8 +743,6 @@
     "points": "Bilembo {{count}}",
     "loadingData": "Luzayisa makambo...",
     "noDataAvailable": "Makambo masi ko",
-    "yahooFinanceUnavailable": "Makambo ma Yahoo Finance masi ko mu nzandu yayi",
-    "historicalDataYahooFinance": "Makambo ma kala Yahoo Finance",
     "opening": "Zibudila",
     "highest": "Ya vangama",
     "lowest": "Ya kabuka",
@@ -1040,8 +1035,6 @@
     "assets": "Assets tracked"
   },
   "tradingChart": {
-    "simulatedData": "Simulated data",
-    "tradingViewUnavailable": "TradingView unavailable",
     "screenshot": "Screenshot",
     "screenshotDownloaded": "Screenshot downloaded",
     "screenshotError": "Screenshot error",

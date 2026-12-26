@@ -1,4 +1,4 @@
-import React, { useState, memo, useMemo } from 'react';
+import React, { useState, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Info,
@@ -15,24 +15,7 @@ import { getExchange, isMarketOpen } from '../data/africanExchanges';
 import { translateMarketSector } from '../utils/contentTranslations';
 import Flag from './ui/Flag';
 
-// ── Sparkline helpers ────────────────────────────────────────────────────
-function seededRand(seed) {
-  let s = (seed >>> 0) || 1;
-  return () => { s ^= s << 13; s ^= s >> 17; s ^= s << 5; return (s >>> 0) / 4294967296; };
-}
-
-function generateSparklineData(marketId, positive, n = 24) {
-  const keySeed = String(marketId).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-  const dayEpoch = Math.floor(Date.now() / 86400000);
-  const rand = seededRand((keySeed * 31337 + dayEpoch) >>> 0);
-  const trend = positive ? 0.0025 : -0.0025;
-  const pts = [100];
-  for (let i = 1; i < n; i++) {
-    pts.push(pts[i - 1] * (1 + trend + (rand() - 0.47) * 0.012));
-  }
-  return pts;
-}
-
+// ── Mini-courbe : clôtures réelles relevées ([date, valeur]) ─────────────
 function buildSvgPath(pts, w, h) {
   const min = Math.min(...pts);
   const max = Math.max(...pts);
@@ -45,10 +28,18 @@ function buildSvgPath(pts, w, h) {
   return `M${coords.join('L')}`;
 }
 
-const Sparkline = memo(({ marketId, positive }) => {
-  const pts = useMemo(() => generateSparklineData(marketId, positive), [marketId, positive]);
+const Sparkline = memo(({ marketId, history }) => {
+  const { t } = useTranslation();
+  const pts = (history || []).slice(-30).map(([, value]) => value);
   const W = 100, H = 36;
-  const strokeColor = positive ? '#1E4D3A' : '#C24916';
+  if (pts.length < 2) {
+    return (
+      <p style={{ height: H, margin: 0, display: 'flex', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--ink-mute)' }}>
+        {t('chart.historyBuilding')}
+      </p>
+    );
+  }
+  const strokeColor = pts[pts.length - 1] >= pts[0] ? '#1E4D3A' : '#C24916';
   const fillId = `sf-${marketId}`;
   const d = buildSvgPath(pts, W, H);
   const fillPath = `${d}L${W},${H}L0,${H}Z`;
@@ -68,14 +59,15 @@ const Sparkline = memo(({ marketId, positive }) => {
         </linearGradient>
       </defs>
       <path d={fillPath} fill={`url(#${fillId})`} />
-      <path d={d} fill="none" stroke={strokeColor} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={strokeColor} strokeWidth="1.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 });
 
 const MarketCard = ({ market }) => {
   const { t, i18n } = useTranslation();
-  const { id, name, country, value, change, positive, volume, source } = market;
+  const { id, name, country, change, positive, volume, source } = market;
+  const value = market.indexValue ?? market.value ?? '—';
   const [expanded, setExpanded] = useState(false);
   const [hovered, setHovered] = useState(false);
 
@@ -218,7 +210,7 @@ const MarketCard = ({ market }) => {
               fontSize: '0.8rem',
               fontWeight: 500,
               fontVariantNumeric: 'tabular-nums',
-              color: positive ? 'var(--forest)' : 'var(--terracotta)',
+              color: change === '—' ? 'var(--ink-mute)' : positive ? 'var(--forest)' : 'var(--terracotta)',
             }}>
               {change === '—' ? '—' : <>{positive ? '▲' : '▼'} {change}</>}
             </span>
@@ -242,7 +234,7 @@ const MarketCard = ({ market }) => {
 
         {/* Sparkline */}
         <div style={{ margin: '0.5rem 0 0.875rem', borderRadius: '8px', overflow: 'hidden' }}>
-          <Sparkline marketId={id} positive={positive} />
+          <Sparkline marketId={id} history={market.history} />
         </div>
 
         {/* Bouton "Plus de détails" */}
@@ -302,7 +294,7 @@ const MarketCard = ({ market }) => {
                 gap: '0.5rem',
               }}>
                 <DetailRow icon={Clock} label={t('market.tradingHours')} value={`${exchangeInfo.tradingHours.open} – ${exchangeInfo.tradingHours.close} ${exchangeInfo.tradingHours.timezone}`} />
-                <DetailRow icon={Building2} label={t('market.capitalization')} value={`${exchangeInfo?.marketCap?.usdDisplay || 'N/A'} · ${exchangeInfo.listedCompanies} ${t('card.companies')}`} />
+                <DetailRow icon={Building2} label={t('market.capitalization')} value={`${exchangeInfo?.marketCap?.usdDisplay ? `${exchangeInfo.marketCap.usdDisplay} (${t('chart.estimate')})` : '—'} · ${exchangeInfo.listedCompanies} ${t('card.companies')}`} />
                 <DetailRow icon={Zap} label={t('market.tradingMechanism')} value={`${exchangeInfo.mechanism} · ${exchangeInfo.currency.code}`} />
 
                 {/* Index principal */}

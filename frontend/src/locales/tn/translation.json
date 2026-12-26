@@ -443,7 +443,6 @@
     "privacy": "Pholisi ya sephiri",
     "autoCollection": "Kokobanyetso ya boithaopi ya mmaraka a madi a Afrika",
     "backendConnected": "Backend e gokagantswe",
-    "demoMode": "Mokgwa wa go bontsha",
     "productTitle": "Kungo",
     "resourcesTitle": "Metswedithuso",
     "legalTitle": "Semolao",
@@ -726,8 +725,6 @@
     "variation": "Phetogo"
   },
   "markets": {
-    "demoMode": "Mokgwa wa Demo",
-    "backendNotStarted": "Backend ga e simolola. O bona data ya demo.",
     "configureBackend": "Baakanya backend",
     "africanStockMarkets": "Mmaraka wa Diabo tsa Afrika",
     "activeExchanges": "{{count}} mmaraka a a dirang | Go koafetsa Afrika yotlhe",
@@ -746,8 +743,6 @@
     "points": "Dintlha {{count}}",
     "loadingData": "E tsenya data...",
     "noDataAvailable": "Ga go na data e e teng",
-    "yahooFinanceUnavailable": "Data ya Yahoo Finance ga e nale mo mmarakeng ono",
-    "historicalDataYahooFinance": "Data ya hisitori Yahoo Finance",
     "opening": "Go bula",
     "highest": "E e kwa godimo",
     "lowest": "E e kwa tlase",
@@ -1040,8 +1035,6 @@
     "assets": "Dithoto di latedisiwa"
   },
   "tradingChart": {
-    "simulatedData": "Tshedimosetso e e etsisiwang",
-    "tradingViewUnavailable": "Tebo ya Kgwebisano ga e yo",
     "screenshot": "Setshwantsho sa sekerini",
     "screenshotDownloaded": "Setshwantsho sa sekerini se laisolotswe",
     "screenshotError": "Phoso ya setshwantsho sa sekerini",

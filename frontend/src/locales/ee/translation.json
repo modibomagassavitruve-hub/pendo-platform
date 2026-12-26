@@ -443,7 +443,6 @@
     "privacy": "Ðoɖowɔɖi ɣaɣlawo",
     "autoCollection": "Afrika ƒe gadzikpɔƒe nyatakakawo ƒe ƒuƒoƒo ŋutɔŋutɔ",
     "backendConnected": "Wotsɔ backend ku ɖe eŋu",
-    "demoMode": "Mɔnukpɔkpɔ nɔnɔme",
     "productTitle": "Nu si wowɔ",
     "resourcesTitle": "Nunɔamesiwo",
     "legalTitle": "Le senu",
@@ -726,8 +725,6 @@
     "variation": "Tɔtrɔ"
   },
   "markets": {
-    "demoMode": "Demo Nɔnɔme",
-    "backendNotStarted": "Backend la medze egɔme o. Èle demo nyatakakawo kpɔm.",
     "configureBackend": "Ðo backend ɖe ɖoɖo nu",
     "africanStockMarkets": "Afrika ƒe Asitsaga",
     "activeExchanges": "{{count}} asitsagawo le dɔwɔwɔ me | Afrika katã ƒe nuŋlɔɖi",
@@ -746,8 +743,6 @@
     "points": "Afɔɖiɖi {{count}}",
     "loadingData": "Le nyatakakawo ɖeɖe me...",
     "noDataAvailable": "Nyatakaka aɖeke meli o",
-    "yahooFinanceUnavailable": "Yahoo Finance ƒe nyatakaka meli na asitsaga sia o",
-    "historicalDataYahooFinance": "Ŋutinya nyatakaka Yahoo Finance",
     "opening": "Tutuɖeɖe",
     "highest": "Kɔkɔtɔ",
     "lowest": "Ememɛtɔ",
@@ -1040,8 +1035,6 @@
     "assets": "Nusiwo wotsɔ léa ŋku ɖe nunɔamesiwo ŋu"
   },
   "tradingChart": {
-    "simulatedData": "Nyatakaka siwo wowɔ abe ɖe wole eŋu ene",
-    "tradingViewUnavailable": "TradingView mele dɔ wɔm o",
     "screenshot": "Screenshot ƒe nɔnɔmetata",
     "screenshotDownloaded": "Screenshot si woɖe ɖe go",
     "screenshotError": "Screenshot ƒe vodada",

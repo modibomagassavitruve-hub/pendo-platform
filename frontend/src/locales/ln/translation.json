@@ -443,7 +443,6 @@
     "privacy": "Politique ya kobombama",
     "autoCollection": "Bosangisi ya nzela ya likoló ya bazala ya mbongo ya Afrika",
     "backendConnected": "Backend ekangami",
-    "demoMode": "Lolenge ya komonisa",
     "productTitle": "Eloko",
     "resourcesTitle": "Biloko",
     "legalTitle": "Ya mibeko",
@@ -726,8 +725,6 @@
     "variation": "Mbongwana"
   },
   "markets": {
-    "demoMode": "Lolenge ya Demo",
-    "backendNotStarted": "Backend ebandi te. Ozali komona makambo ya demo.",
     "configureBackend": "Bongisa backend",
     "africanStockMarkets": "Bazala ya masolo ya Afrika",
     "activeExchanges": "{{count}} bazala ya kosala | Boniboni ya Afrika mobimba",
@@ -746,8 +743,6 @@
     "points": "Bilembo {{count}}",
     "loadingData": "Ezali kokɔtisa makambo...",
     "noDataAvailable": "Makambo ezali te",
-    "yahooFinanceUnavailable": "Makambo ya Yahoo Finance ezali te mpo na zala oyo",
-    "historicalDataYahooFinance": "Makambo ya kala Yahoo Finance",
     "opening": "Fungola",
     "highest": "Likoló mingi",
     "lowest": "Nsɛ mingi",
@@ -1040,8 +1035,6 @@
     "assets": "Biloko oyo elandami"
   },
   "tradingChart": {
-    "simulatedData": "Ba données simulées",
-    "tradingViewUnavailable": "TradingView ezali te",
     "screenshot": "Screenshot",
     "screenshotDownloaded": "Capture d'écran oyo ezwami",
     "screenshotError": "Erreur ya capture d'écran",

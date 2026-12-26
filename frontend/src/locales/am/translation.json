@@ -443,7 +443,6 @@
     "privacy": "የግላዊነት ፖሊሲ",
     "autoCollection": "የአፍሪካ የገንዘብ ገበያዎች አውቶማቲክ ስብስብ",
     "backendConnected": "የኋላ ክፍል ተገናኝቷል",
-    "demoMode": "የማሳያ ሁኔታ",
     "productTitle": "ምርት",
     "resourcesTitle": "መርጃዎች",
     "legalTitle": "ህጋዊ",
@@ -726,8 +725,6 @@
     "variation": "ልዩነት"
   },
   "markets": {
-    "demoMode": "የማሳያ ሁኔታ",
-    "backendNotStarted": "የኋላ ክፍል አልተጀመረም። የማሳያ መረጃዎችን እያዩ ነው።",
     "configureBackend": "የኋላ ክፍል አዋቅር",
     "africanStockMarkets": "የአፍሪካ አክሲዮን ገበያዎች",
     "activeExchanges": "{{count}} ንቁ የገበያ ቦታዎች | የአፍሪካ ሁሉ ሽፋን",
@@ -746,8 +743,6 @@
     "points": "{{count}} ነጥቦች",
     "loadingData": "መረጃ በመጫን ላይ...",
     "noDataAvailable": "ምንም መረጃ የለም",
-    "yahooFinanceUnavailable": "የYahoo Finance መረጃ ለዚህ ገበያ አይገኝም",
-    "historicalDataYahooFinance": "የታሪክ መረጃ Yahoo Finance",
     "opening": "መክፈቻ",
     "highest": "ከፍተኛ",
     "lowest": "ዝቅተኛ",
@@ -1040,8 +1035,6 @@
     "assets": "ንብረቶች ተከታትለዋል።"
   },
   "tradingChart": {
-    "simulatedData": "የተመሰለ ውሂብ",
-    "tradingViewUnavailable": "ትሬዲንግ እይታ የለም።",
     "screenshot": "ቅጽበታዊ ገጽ እይታ",
     "screenshotDownloaded": "ቅጽበታዊ ገጽ እይታ ወርዷል",
     "screenshotError": "የቅጽበታዊ ገጽ እይታ ስህተት",

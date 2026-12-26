@@ -443,7 +443,6 @@
     "privacy": "Laawol suturo",
     "autoCollection": "Njokkondire jaabawol luumo njoɓɗi Afrik",
     "backendConnected": "Backend uddiraama",
-    "demoMode": "Doggol hollitgol",
     "productTitle": "Kuje",
     "resourcesTitle": "Ɗaaɗi",
     "legalTitle": "Je umrore",
@@ -726,8 +725,6 @@
     "variation": "Caggal"
   },
   "markets": {
-    "demoMode": "Doggol Jaabawol",
-    "backendNotStarted": "Backend ɗum yamiraani. Ngonaa jiytagol keɓe jaabawol.",
     "configureBackend": "Hebtin backend",
     "africanStockMarkets": "Luumo jaayndirɗe Afrik",
     "activeExchanges": "{{count}} luumo gollanɗe | Laaɓtugol Afrik kala",
@@ -746,8 +743,6 @@
     "points": "Dokkitte {{count}}",
     "loadingData": "Nana jokkulira keɓe...",
     "noDataAvailable": "Keɓe alaa",
-    "yahooFinanceUnavailable": "Keɓe Yahoo Finance alaa e luumo ndee",
-    "historicalDataYahooFinance": "Keɓe aslol Yahoo Finance",
     "opening": "Udditaare",
     "highest": "Dowrugol",
     "lowest": "Famɗugol",
@@ -1040,8 +1035,6 @@
     "assets": "Jawdi rewindaa"
   },
   "tradingChart": {
-    "simulatedData": "Doggi siimtaaɗi",
-    "tradingViewUnavailable": "Yiyngo Njulaagu heɓaaka",
     "screenshot": "Natal ekran",
     "screenshotDownloaded": "Natal ekran ƴettaa",
     "screenshotError": "Juumre ƴettugol ekran",

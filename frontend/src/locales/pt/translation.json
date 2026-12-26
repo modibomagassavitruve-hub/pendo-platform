@@ -512,7 +512,6 @@
     "privacy": "Política de privacidade",
     "autoCollection": "Coleta automática dos mercados financeiros africanos",
     "backendConnected": "Backend conectado",
-    "demoMode": "Modo demonstração",
     "productTitle": "Produto",
     "resourcesTitle": "Recursos",
     "legalTitle": "Jurídico",
@@ -826,8 +825,6 @@
     "variation": "Variação"
   },
   "markets": {
-    "demoMode": "Modo Demo",
-    "backendNotStarted": "O backend não foi iniciado. Você está vendo dados de demonstração.",
     "configureBackend": "Configurar backend",
     "africanStockMarkets": "Mercados Bolsistas Africanos",
     "activeExchanges": "{{count}} bolsas ativas | Cobertura pan-africana",
@@ -846,8 +843,6 @@
     "points": "{{count}} pontos",
     "loadingData": "Carregando dados...",
     "noDataAvailable": "Não há dados disponíveis",
-    "yahooFinanceUnavailable": "Dados do Yahoo Finance não disponíveis para este mercado",
-    "historicalDataYahooFinance": "Dados históricos Yahoo Finance",
     "opening": "Abertura",
     "highest": "Mais alto",
     "lowest": "Mais baixo",
@@ -1040,8 +1035,6 @@
     "assets": "Ativos rastreados"
   },
   "tradingChart": {
-    "simulatedData": "Dados simulados",
-    "tradingViewUnavailable": "TradingView indisponível",
     "screenshot": "Captura de tela",
     "screenshotDownloaded": "Captura de tela baixada",
     "screenshotError": "Erro de captura de tela",

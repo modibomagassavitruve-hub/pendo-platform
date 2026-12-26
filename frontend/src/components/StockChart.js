@@ -6,7 +6,11 @@ import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 import { Loader2, AlertCircle, TrendingUp, TrendingDown } from 'lucide-react';
 import logger from '../utils/logger';
 
-const StockChart = ({ marketId, currentValue, change, positive }) => {
+// Durée de chaque période, en jours
+const PERIOD_DAYS = { '1D': 1, '1W': 7, '1M': 31, '3M': 92, '6M': 183, '1Y': 366, '5Y': 1827 };
+
+/** Évolution réelle d'un indice : clôtures relevées par PENDO, sans valeur simulée. */
+const StockChart = ({ marketId }) => {
   const { t, i18n } = useTranslation();
   const [period, setPeriod] = useState('1M');
   // rawItems holds unformatted API data; formatted display values are derived via useMemo
@@ -14,8 +18,10 @@ const StockChart = ({ marketId, currentValue, change, positive }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [rawStats, setRawStats] = useState(null);
+  const [meta, setMeta] = useState({ availableSince: null, sources: [] });
 
   useEffect(() => {
+    let cancelled = false;
     const fetchHistory = async () => {
       setLoading(true);
       setError(null);
@@ -24,17 +30,16 @@ const StockChart = ({ marketId, currentValue, change, positive }) => {
         const response = await fetch(`${API_URL}/markets/${marketId}/history?period=${period}`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const result = await response.json();
+        if (cancelled) return;
 
-        const historyData = result.data?.data || result.data;
-        if (result.success && historyData && historyData.length > 0) {
+        const historyData = result.data?.data || [];
+        setMeta({ availableSince: result.data?.availableSince || null, sources: result.data?.sources || [] });
+        // Une courbe demande au moins deux relevés
+        if (result.success && historyData.length > 1) {
           // Store raw numeric values only — locale formatting happens in useMemo
           setRawItems(historyData.map(item => ({
             timestamp: item.timestamp,
             value: item.close,
-            open: item.open,
-            high: item.high,
-            low: item.low,
-            volume: item.volume,
           })));
 
           const values = historyData.map(d => d.close).filter(v => v);
@@ -46,32 +51,31 @@ const StockChart = ({ marketId, currentValue, change, positive }) => {
             change: ((historyData[historyData.length - 1]?.close - historyData[0]?.close) / historyData[0]?.close * 100).toFixed(2)
           });
         } else {
-          const errorMessage = typeof result.error === 'object'
-            ? result.error.message || t('messages.noData')
-            : result.error || t('messages.noData');
-          setError(errorMessage);
+          setRawStats(null);
           setRawItems([]);
         }
       } catch (err) {
+        if (cancelled) return;
         logger.error('Erreur chargement historique:', err);
         setError(t('messages.loadingError'));
         setRawItems([]);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     if (marketId) fetchHistory();
+    return () => { cancelled = true; };
   }, [marketId, period]);
 
   const formatDate = (date, per, locale) => {
     if (!date) return '';
     switch (per) {
       case '1D': return date.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
-      case '1W': return date.toLocaleDateString(locale, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+      case '1W': return date.toLocaleDateString(locale, { weekday: 'short', day: '2-digit' });
       case '1M':
-      case '3M': return date.toLocaleDateString(locale, { day: '2-digit', month: 'short' });
-      case '6M':
+      case '3M':
+      case '6M': return date.toLocaleDateString(locale, { day: '2-digit', month: 'short' });
       case '1Y': return date.toLocaleDateString(locale, { month: 'short', year: '2-digit' });
       case '5Y': return date.toLocaleDateString(locale, { month: 'short', year: 'numeric' });
       default: return date.toLocaleDateString(locale);
@@ -96,7 +100,7 @@ const StockChart = ({ marketId, currentValue, change, positive }) => {
   }, [rawStats, i18n.language]); // i18n.language triggers re-render for locale-formatted values
 
   // Couleurs pastel : vert forêt hausse, terracotta baisse
-  const chartColor = positive ? '#1E4D3A' : '#C24916';
+  const chartColor = !rawStats || parseFloat(rawStats.change) >= 0 ? '#1E4D3A' : '#C24916';
   const gradientId = `gradient-${marketId}`;
 
   const periods = [
@@ -108,6 +112,13 @@ const StockChart = ({ marketId, currentValue, change, positive }) => {
     { value: '1Y', label: t('chart.1y') },
     { value: '5Y', label: t('chart.5y') }
   ];
+
+  // Les périodes plus longues que l'historique disponible montreraient toutes la même courbe : masquées
+  const spanDays = meta.availableSince ? (Date.now() - Date.parse(meta.availableSince)) / 86400000 : 0;
+  const visiblePeriods = periods.filter((p, i) => i <= 2 || p.value === period || spanDays > PERIOD_DAYS[periods[i - 1].value]);
+  const sinceLabel = meta.availableSince
+    ? new Date(`${meta.availableSince}T12:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })
+    : null;
 
   // Tooltip personnalisé — fond ink, texte crème, mono pour les chiffres
   const CustomTooltip = ({ active, payload }) => {
@@ -128,16 +139,6 @@ const StockChart = ({ marketId, currentValue, change, positive }) => {
           <p style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, fontSize: '1rem', fontVariantNumeric: 'tabular-nums' }}>
             {item.displayValue}
           </p>
-          {item.high && item.low && (
-            <div style={{ marginTop: '0.4rem', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'rgba(30,77,58,0.9)' }}>
-                {t('chart.high')}: {item.high?.toLocaleString(getLocale(), { maximumFractionDigits: 2 })}
-              </p>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'rgba(194,73,22,0.9)' }}>
-                {t('chart.low')}: {item.low?.toLocaleString(getLocale(), { maximumFractionDigits: 2 })}
-              </p>
-            </div>
-          )}
         </div>
       );
     }
@@ -166,7 +167,7 @@ const StockChart = ({ marketId, currentValue, change, positive }) => {
 
         {/* Pills de période */}
         <div style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap' }}>
-          {periods.map((p) => (
+          {visiblePeriods.map((p) => (
             <button
               key={p.value}
               onClick={() => setPeriod(p.value)}
@@ -204,19 +205,16 @@ const StockChart = ({ marketId, currentValue, change, positive }) => {
           <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
             <AlertCircle style={{ width: '2rem', height: '2rem', color: 'var(--sun)' }} />
             <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--ink-mute)' }}>{error}</p>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--ink-mute)', opacity: 0.6 }}>
-              {t('chart.yahooFinanceUnavailable')}
-            </p>
           </div>
         ) : data.length === 0 ? (
-          <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 1rem' }}>
             <p style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink-mute)', fontSize: '0.875rem' }}>
-              {t('chart.noDataAvailable')}
+              {t(period === '1D' ? 'chart.noIntraday' : 'chart.historyBuilding')}
             </p>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+            <AreaChart data={data} margin={{ top: 10, right: 24, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor={chartColor} stopOpacity={0.25} />
@@ -235,18 +233,18 @@ const StockChart = ({ marketId, currentValue, change, positive }) => {
                 tick={{ fill: 'var(--ink-mute)', fontSize: 10, fontFamily: 'var(--font-mono)' }}
                 axisLine={{ stroke: 'rgba(26,20,16,0.1)' }}
                 tickLine={false}
-                tickFormatter={(v) => v?.toLocaleString(getLocale(), { notation: 'compact', maximumFractionDigits: 0 })}
+                tickFormatter={(v) => v?.toLocaleString(getLocale(), { notation: 'compact', maximumFractionDigits: 2 })}
                 domain={['auto', 'auto']}
                 width={60}
               />
               <Tooltip content={<CustomTooltip />} />
               <Area
-                type="monotone"
+                type="linear"
                 dataKey="value"
                 stroke={chartColor}
                 strokeWidth={2}
                 fill={`url(#${gradientId})`}
-                dot={false}
+                dot={data.length <= 31 ? { r: 2.5, fill: chartColor, strokeWidth: 0 } : false}
                 activeDot={{ r: 4, fill: chartColor, stroke: 'var(--cream-glow)', strokeWidth: 2 }}
               />
             </AreaChart>
@@ -255,22 +253,22 @@ const StockChart = ({ marketId, currentValue, change, positive }) => {
       </div>
 
       {/* Stats rapides */}
-      {stats && !loading && !error && (
+      {stats && !loading && !error && data.length > 1 && (
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(4, 1fr)',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(105px, 1fr))',
           gap: '0.75rem',
           marginTop: '1rem',
           paddingTop: '1rem',
           borderTop: '1px solid rgba(26,20,16,0.08)',
         }}>
           {[
-            { label: t('chart.opening'), value: stats.open?.toLocaleString(getLocale(), { maximumFractionDigits: 2 }), color: 'var(--ink-soft)' },
+            { label: t('chart.firstReading'), value: stats.open?.toLocaleString(getLocale(), { maximumFractionDigits: 2 }), color: 'var(--ink-soft)' },
             { label: t('chart.highest'), value: stats.max?.toLocaleString(getLocale(), { maximumFractionDigits: 2 }), color: 'var(--forest)' },
             { label: t('chart.lowest'), value: stats.min?.toLocaleString(getLocale(), { maximumFractionDigits: 2 }), color: 'var(--terracotta)' },
             {
               label: t('exchange.variation'),
-              value: `${stats.change}%`,
+              value: `${parseFloat(stats.change) > 0 ? '+' : ''}${stats.change}%`,
               color: parseFloat(stats.change) >= 0 ? 'var(--forest)' : 'var(--terracotta)',
               icon: parseFloat(stats.change) >= 0 ? TrendingUp : TrendingDown,
             },
@@ -290,8 +288,8 @@ const StockChart = ({ marketId, currentValue, change, positive }) => {
 
       {/* Source */}
       <div style={{ marginTop: '0.75rem', textAlign: 'center' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--ink-mute)', opacity: 0.6 }}>
-          📊 {t('chart.historicalDataYahooFinance')}
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--ink-mute)', maxWidth: 'none' }}>
+          {sinceLabel ? t('chart.realReadings', { date: sinceLabel, source: meta.sources.join(', ') }) : t('chart.historyBuilding')}
         </p>
       </div>
     </div>

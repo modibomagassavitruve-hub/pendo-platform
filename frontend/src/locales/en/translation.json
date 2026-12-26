@@ -562,7 +562,7 @@
     "privacy": "Privacy Policy",
     "autoCollection": "Automatic collection of African financial markets",
     "backendConnected": "Backend connected",
-    "demoMode": "Demo mode",
+    "demoMode": "Prices unavailable",
     "productTitle": "Product",
     "resourcesTitle": "Resources",
     "legalTitle": "Legal",
@@ -884,8 +884,8 @@
     "variation": "Variation"
   },
   "markets": {
-    "demoMode": "Demo Mode",
-    "backendNotStarted": "The backend is not started. You are viewing demonstration data.",
+    "demoMode": "Prices unavailable",
+    "backendNotStarted": "The server is not responding. Prices will return once the connection is restored.",
     "configureBackend": "Configure backend",
     "africanStockMarkets": "African Stock Markets",
     "activeExchanges": "{{count}} active exchanges | Pan-African coverage",
@@ -905,8 +905,6 @@
     "points": "{{count}} points",
     "loadingData": "Loading data...",
     "noDataAvailable": "No data available",
-    "yahooFinanceUnavailable": "Yahoo Finance data not available for this market",
-    "historicalDataYahooFinance": "Historical data Yahoo Finance",
     "opening": "Opening",
     "highest": "Highest",
     "lowest": "Lowest",
@@ -918,7 +916,12 @@
     "3m": "3M",
     "6m": "6M",
     "1y": "1Y",
-    "5y": "5Y"
+    "5y": "5Y",
+    "historyBuilding": "History is still being built",
+    "noIntraday": "No intraday prices for this index: only the close is available.",
+    "firstReading": "First reading",
+    "realReadings": "Actual closes recorded since {{date}} · Source: {{source}}",
+    "estimate": "estimate"
   },
   "card": {
     "open": "Open",
@@ -1089,8 +1092,6 @@
     "howToFindHelp": "For now, you need to know the user's ID."
   },
   "tradingChart": {
-    "simulatedData": "Simulated data",
-    "tradingViewUnavailable": "TradingView unavailable",
     "screenshot": "Screenshot",
     "screenshotDownloaded": "Screenshot downloaded",
     "screenshotError": "Screenshot error",

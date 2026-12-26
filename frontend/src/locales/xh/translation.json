@@ -443,7 +443,6 @@
     "privacy": "Umgaqo-nkqubo wabucala",
     "autoCollection": "Ukuqokelelwa ngokuzenzekelayo kweentengiso zezemali zase-Afrika",
     "backendConnected": "I-backend iqhagamshelwe",
-    "demoMode": "Imowudi yokubonisa",
     "productTitle": "Imveliso",
     "resourcesTitle": "Izibonelelo",
     "legalTitle": "Ezomthetho",
@@ -726,8 +725,6 @@
     "variation": "Utshintsho"
   },
   "markets": {
-    "demoMode": "Imowudi Yedemo",
-    "backendNotStarted": "I-backend ayiqaliswanga. Ubona idatha yedemo.",
     "configureBackend": "Qwalasela i-backend",
     "africanStockMarkets": "Iintengiso Zamasheya Zase-Afrika",
     "activeExchanges": "{{count}} iintengiso ezisebenzayo | Isigqubuthelo sase-Afrika",
@@ -746,8 +743,6 @@
     "points": "{{count}} amanqaku",
     "loadingData": "Kulayisha idatha...",
     "noDataAvailable": "Akukho data ifumanekayo",
-    "yahooFinanceUnavailable": "Idatha ye-Yahoo Finance ayifumaneki kule marike",
-    "historicalDataYahooFinance": "Idatha yembali Yahoo Finance",
     "opening": "Ukuvula",
     "highest": "Okuphezulu",
     "lowest": "Okuphantsi",
@@ -1040,8 +1035,6 @@
     "assets": "Ii-asethi zilandelelwe"
   },
   "tradingChart": {
-    "simulatedData": "Idatha eyenziweyo",
-    "tradingViewUnavailable": "TradingView ayifumaneki",
     "screenshot": "Umfanekiso wekhusi",
     "screenshotDownloaded": "Umfanekiso wekhusi ukhutshiwe",
     "screenshotError": "Impazamo yomfanekiso wekhusi",

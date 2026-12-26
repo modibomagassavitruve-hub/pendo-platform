@@ -552,7 +552,7 @@
     "privacy": "سياسة الخصوصية",
     "autoCollection": "جمع تلقائي للأسواق المالية الأفريقية",
     "backendConnected": "الخادم الخلفي متصل",
-    "demoMode": "وضع العرض التوضيحي",
+    "demoMode": "الأسعار غير متاحة",
     "productTitle": "المنتج",
     "resourcesTitle": "الموارد",
     "legalTitle": "القانونية",
@@ -874,8 +874,8 @@
     "variation": "التغيير"
   },
   "markets": {
-    "demoMode": "وضع التجريبي",
-    "backendNotStarted": "الخادم الخلفي غير مشغل. أنت تشاهد بيانات تجريبية.",
+    "demoMode": "الأسعار غير متاحة",
+    "backendNotStarted": "الخادم لا يستجيب. ستعود الأسعار عند استعادة الاتصال.",
     "configureBackend": "تكوين الخادم الخلفي",
     "africanStockMarkets": "أسواق الأسهم الأفريقية",
     "activeExchanges": "{{count}} بورصة نشطة | تغطية عموم أفريقيا",
@@ -895,8 +895,6 @@
     "points": "{{count}} نقاط",
     "loadingData": "جاري تحميل البيانات...",
     "noDataAvailable": "لا توجد بيانات متاحة",
-    "yahooFinanceUnavailable": "بيانات Yahoo Finance غير متاحة لهذا السوق",
-    "historicalDataYahooFinance": "البيانات التاريخية Yahoo Finance",
     "opening": "افتتاح",
     "highest": "الأعلى",
     "lowest": "الأدنى",
@@ -908,7 +906,12 @@
     "3m": "3 أشهر",
     "6m": "6 أشهر",
     "1y": "سنة",
-    "5y": "5 سنوات"
+    "5y": "5 سنوات",
+    "historyBuilding": "السجل التاريخي قيد التكوين",
+    "noIntraday": "لا توجد أسعار خلال الجلسة لهذا المؤشر: سعر الإغلاق فقط متاح.",
+    "firstReading": "أول قراءة",
+    "realReadings": "أسعار إغلاق حقيقية مسجلة منذ {{date}} · المصدر: {{source}}",
+    "estimate": "تقدير"
   },
   "card": {
     "open": "مفتوح",
@@ -1089,8 +1092,6 @@
     "assets": "تتبع الأصول"
   },
   "tradingChart": {
-    "simulatedData": "بيانات محاكاة",
-    "tradingViewUnavailable": "TradingView غير متاح",
     "screenshot": "لقطة الشاشة",
     "screenshotDownloaded": "تم تنزيل لقطة الشاشة",
     "screenshotError": "خطأ في لقطة الشاشة",

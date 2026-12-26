@@ -18,7 +18,6 @@ const MarketQuickChart = ({ markets }) => {
     return firstByMarketCap || markets[0]?.id || null;
   }, [selectedMarket, markets]);
 
-  const currentMarketData = markets.find(m => m.id === activeMarket);
   const exchange = activeMarket ? getExchange(activeMarket) : null;
 
   if (!markets.length) return null;
@@ -123,8 +122,8 @@ const MarketQuickChart = ({ markets }) => {
                 >
                   <span style={{ fontSize: '1rem' }}><Flag emoji={ex?.flag || '📊'} /></span>
                   <span>{market.name?.split(' ')[0] || market.id}</span>
-                  <span style={{ color: market.positive ? 'var(--forest)' : 'var(--terracotta)', fontSize: '0.7rem' }}>
-                    {market.positive ? '▲' : '▼'} {market.change}
+                  <span style={{ color: market.change === '—' ? 'var(--ink-mute)' : market.positive ? 'var(--forest)' : 'var(--terracotta)', fontSize: '0.7rem' }}>
+                    {market.change === '—' ? '—' : <>{market.positive ? '▲' : '▼'} {market.change}</>}
                   </span>
                 </button>
               );
@@ -133,12 +132,7 @@ const MarketQuickChart = ({ markets }) => {
 
           {/* Graphique */}
           {activeMarket && (
-            <StockChart
-              marketId={activeMarket}
-              currentValue={currentMarketData?.value}
-              change={currentMarketData?.change}
-              positive={currentMarketData?.positive ?? true}
-            />
+            <StockChart marketId={activeMarket} />
           )}
         </div>
       )}

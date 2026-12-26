@@ -443,7 +443,6 @@
     "privacy": "Ahintasɛm nhyehyɛe",
     "autoCollection": "Nea wɔaboa ano boa ano Afrika sikasɛm gua",
     "backendConnected": "Wɔaka backend",
-    "demoMode": "Kyerɛ kwan",
     "productTitle": "Adwadeɛ",
     "resourcesTitle": "Akadeɛ",
     "legalTitle": "Mmara mu",
@@ -726,8 +725,6 @@
     "variation": "Nsakraeɛ"
   },
   "markets": {
-    "demoMode": "Demo Tebea",
-    "backendNotStarted": "Wɔanfii backend no. Worehwɛ demo data.",
     "configureBackend": "Siesie backend",
     "africanStockMarkets": "Afrika Gua Dwumadie",
     "activeExchanges": "{{count}} gua a wɔde dwuma | Africa nyinaa mpata",
@@ -746,8 +743,6 @@
     "points": "{{count}} nneɛma",
     "loadingData": "Ɛreyɛ data...",
     "noDataAvailable": "Data biara nni hɔ",
-    "yahooFinanceUnavailable": "Yahoo Finance data nni hɔ wɔ gua yi mu",
-    "historicalDataYahooFinance": "Abakɔsɛm data Yahoo Finance",
     "opening": "Abue",
     "highest": "Ɔsorosoro",
     "lowest": "Ɛsen",
@@ -1040,8 +1035,6 @@
     "assets": "Agyapade a wɔadi akyi"
   },
   "tradingChart": {
-    "simulatedData": "Data a wɔayɛ no sɛnea ɛte",
-    "tradingViewUnavailable": "TradingView ntumi nyɛ adwuma",
     "screenshot": "Screenshot a wɔde kyerɛw nsɛm",
     "screenshotDownloaded": "Screenshot a wɔatwe no",
     "screenshotError": "Screenshot mfomso a ɛbae",

@@ -443,7 +443,6 @@
     "privacy": "Sera ya faragha",
     "autoCollection": "Ukusanyaji wa kiotomatiki wa masoko ya kifedha ya Afrika",
     "backendConnected": "Backend imeunganishwa",
-    "demoMode": "Hali ya maonyesho",
     "productTitle": "Bidhaa",
     "resourcesTitle": "Rasilimali",
     "legalTitle": "Kisheria",
@@ -726,8 +725,6 @@
     "variation": "Mabadiliko"
   },
   "markets": {
-    "demoMode": "Hali ya Majaribio",
-    "backendNotStarted": "Backend haijawashwa. Unaangalia data za maonyesho.",
     "configureBackend": "Sanidi backend",
     "africanStockMarkets": "Masoko ya Hisa ya Afrika",
     "activeExchanges": "Masoko {{count}} yanayofanya kazi | Utangazaji wa Afrika nzima",
@@ -746,8 +743,6 @@
     "points": "Pointi {{count}}",
     "loadingData": "Inapakia data...",
     "noDataAvailable": "Hakuna data inayopatikana",
-    "yahooFinanceUnavailable": "Data ya Yahoo Finance haipatikani kwa soko hili",
-    "historicalDataYahooFinance": "Data za kihistoria Yahoo Finance",
     "opening": "Kufungua",
     "highest": "Juu zaidi",
     "lowest": "Chini zaidi",
@@ -1040,8 +1035,6 @@
     "assets": "Vipengee vimefuatiliwa"
   },
   "tradingChart": {
-    "simulatedData": "Data iliyoigwa",
-    "tradingViewUnavailable": "TradingView haipatikani",
     "screenshot": "Picha ya skrini",
     "screenshotDownloaded": "Picha ya skrini imepakuliwa",
     "screenshotError": "Hitilafu ya picha ya skrini",
