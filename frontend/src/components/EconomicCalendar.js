@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { API_URL } from '../config';
 import { useTranslation } from 'react-i18next';
 import { Calendar, TrendingUp, TrendingDown, AlertTriangle, ChevronLeft, ChevronRight, Filter, Bell } from 'lucide-react';
+import Flag from './ui/Flag';
 
 // ─── African Economic Events Database ─────────────────────────────────
 const ECONOMIC_EVENTS = [
@@ -200,7 +201,7 @@ const EconomicCalendar = () => {
               const imp = IMPACT_CONFIG[evt.impact];
               return (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.65rem', borderRadius: '8px', background: imp.bg, border: `1px solid ${imp.border}` }}>
-                  <span style={{ fontSize: '0.9rem' }}>{evt.flag}</span>
+                  <span style={{ fontSize: '0.9rem' }}><Flag emoji={evt.flag} /></span>
                   <div>
                     <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 600, color: 'var(--ink)' }}>{getEventName(evt)}</div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--ink-mute)' }}>
@@ -286,7 +287,7 @@ const EconomicCalendar = () => {
                         const imp = IMPACT_CONFIG[evt.impact];
                         return (
                           <div key={j} style={{ fontSize: '0.65rem', padding: '0.15rem 0.35rem', borderRadius: '4px', marginBottom: '0.15rem', background: imp.bg, color: imp.color, fontFamily: 'var(--font-body)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            {evt.flag} {getEventName(evt).slice(0, 18)}
+                            <Flag emoji={evt.flag} /> {getEventName(evt).slice(0, 18)}
                           </div>
                         );
                       })}
@@ -331,7 +332,7 @@ const EconomicCalendar = () => {
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: 'var(--ink-mute)' }}>{monthLabel}</div>
                 </div>
                 <div style={{ width: '1px', height: '36px', background: 'rgba(26,20,16,0.1)', flexShrink: 0 }} />
-                <span style={{ fontSize: '1.25rem', flexShrink: 0 }}>{evt.flag}</span>
+                <span style={{ fontSize: '1.25rem', flexShrink: 0 }}><Flag emoji={evt.flag} /></span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '0.875rem', color: 'var(--ink)', marginBottom: '0.15rem' }}>{getEventName(evt)}</div>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--ink-mute)' }}>{getCountryName(evt.code)} · {t(`calendar.categories.${evt.category}`)}</div>

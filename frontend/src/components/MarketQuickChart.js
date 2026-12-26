@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BarChart3, ChevronDown, ChevronUp } from 'lucide-react';
 import { getExchange, EXCHANGES_BY_MARKET_CAP } from '../data/africanExchanges';
 import StockChart from './StockChart';
+import Flag from './ui/Flag';
 
 const MarketQuickChart = ({ markets }) => {
   const { t } = useTranslation();
@@ -61,7 +62,7 @@ const MarketQuickChart = ({ markets }) => {
             </h3>
             {exchange && !collapsed && (
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--ink-mute)', marginTop: '0.1rem' }}>
-                {exchange.flag} {exchange.fullName}
+                <Flag emoji={exchange.flag} /> {exchange.fullName}
               </p>
             )}
           </div>
@@ -120,7 +121,7 @@ const MarketQuickChart = ({ markets }) => {
                     }
                   }}
                 >
-                  <span style={{ fontSize: '1rem' }}>{ex?.flag || '📊'}</span>
+                  <span style={{ fontSize: '1rem' }}><Flag emoji={ex?.flag || '📊'} /></span>
                   <span>{market.name?.split(' ')[0] || market.id}</span>
                   <span style={{ color: market.positive ? 'var(--forest)' : 'var(--terracotta)', fontSize: '0.7rem' }}>
                     {market.positive ? '▲' : '▼'} {market.change}

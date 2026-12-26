@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { getExchange, isMarketOpen } from '../data/africanExchanges';
 import { translateMarketSector } from '../utils/contentTranslations';
+import Flag from './ui/Flag';
 
 // ── Sparkline helpers ────────────────────────────────────────────────────
 function seededRand(seed) {
@@ -124,7 +125,7 @@ const MarketCard = ({ market }) => {
                 fontSize: '1.5rem',
                 flexShrink: 0,
               }}>
-                {exchangeInfo.flag}
+                <Flag emoji={exchangeInfo.flag} size="100%" />
               </div>
             )}
             <div>
@@ -358,7 +359,7 @@ const MarketCard = ({ market }) => {
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                       {exchangeInfo.memberCountries.map((c, i) => (
-                        <span key={i} title={c.name} style={{ fontSize: '1.25rem', cursor: 'default' }}>{c.flag}</span>
+                        <span key={i} title={c.name} style={{ fontSize: '1.25rem', cursor: 'default' }}><Flag emoji={c.flag} /></span>
                       ))}
                     </div>
                   </div>

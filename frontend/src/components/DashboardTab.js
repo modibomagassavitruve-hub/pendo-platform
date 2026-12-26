@@ -12,6 +12,7 @@ import {
 import logger from '../utils/logger';
 import AfricanCurrencies from './AfricanCurrencies';
 import Commodities from './Commodities';
+import PreciousMetals from './PreciousMetals';
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -555,6 +556,11 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
         {/* Devises africaines (taux de change du jour) */}
         <Card>
           <AfricanCurrencies compact />
+        </Card>
+
+        {/* Métaux précieux */}
+        <Card>
+          <PreciousMetals />
         </Card>
 
         {/* Matières premières (masqué tant qu'Alpha Vantage n'a pas fourni de données) */}

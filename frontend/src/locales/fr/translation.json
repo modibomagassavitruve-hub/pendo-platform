@@ -1340,12 +1340,36 @@
     "gdp": "PIB",
     "gdpPerCapita": "PIB / habitant",
     "population": "Population",
-    "source": "Source : Banque mondiale · dernière année disponible ({{years}})"
+    "source": "Source : Banque mondiale · dernière année disponible ({{years}})",
+    "growthForecast": "Croissance {{year}} (FMI)",
+    "inflationForecast": "Inflation {{year}} (FMI)",
+    "imfSource": "Estimations et prévisions : FMI, World Economic Outlook"
   },
   "commodities": {
     "title": "Matières premières",
     "daily": "1 j",
     "monthly": "1 mois",
     "source": "Source : Alpha Vantage · pétrole et gaz quotidiens, autres matières premières mensuelles"
+  },
+  "metals": {
+    "title": "Métaux précieux",
+    "unavailable": "Cours momentanément indisponibles.",
+    "legend": "Prix de l’once en dollars · variation sur 1 jour · cours indicatifs du {{date}}",
+    "names": {
+      "XAU": "Or",
+      "XAG": "Argent",
+      "XPT": "Platine",
+      "XPD": "Palladium"
+    }
+  },
+  "tenders": {
+    "title": "Appels d’offres publics",
+    "country": "Pays",
+    "unavailable": "Appels d’offres momentanément indisponibles.",
+    "empty": "Aucun appel d’offres ouvert pour ce pays en ce moment.",
+    "closes": "Date limite : {{date}}",
+    "more": "Afficher plus",
+    "source": "Données :",
+    "check": "vérifiez l’avis d’origine avant de répondre"
   }
 }

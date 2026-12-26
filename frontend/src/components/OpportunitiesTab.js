@@ -16,6 +16,7 @@ import {
   mapValue
 } from '../utils/opportunityMappings';
 import { API_URL } from '../config';
+import PublicTenders from './PublicTenders';
 import { useOpportunities } from '../hooks/useOpportunities';
 import { SkeletonStatGrid, SkeletonCardGrid } from './ui/SkeletonLoader';
 
@@ -287,6 +288,9 @@ const OpportunitiesTab = () => {
           ))}
         </div>
       )}
+
+      {/* Appels d'offres publics ouverts */}
+      <PublicTenders />
 
       {/* Search + filters */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>

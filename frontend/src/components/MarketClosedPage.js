@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Clock, Moon, Sun, Bell, TrendingUp } from 'lucide-react';
 import { AFRICAN_EXCHANGES } from '../data/africanExchanges';
+import Flag from './ui/Flag';
 
 const MarketClosedPage = ({ markets, onSetAlert }) => {
   const { t, i18n } = useTranslation();
@@ -97,7 +98,7 @@ const MarketClosedPage = ({ markets, onSetAlert }) => {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
               <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: 'var(--ink)', fontWeight: 500, marginBottom: '0.25rem' }}>
-                {nextMarket.flag} {nextMarket.name}
+                <Flag emoji={nextMarket.flag} /> {nextMarket.name}
               </p>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: 'var(--ink-mute)' }}>
                 {t('closedPage.openingAt')} {nextMarket.opensIn}
@@ -252,7 +253,7 @@ const ExchangeCard = ({ exchange, selected, onClick, t }) => {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.85rem' }}>
-        <span style={{ fontSize: '2rem' }}>{exchange.flag}</span>
+        <span style={{ fontSize: '2rem' }}><Flag emoji={exchange.flag} /></span>
         <div>
           <h3 style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.95rem', color: 'var(--ink)' }}>{exchange.code}</h3>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: 'var(--ink-mute)' }}>{exchange.country}</p>

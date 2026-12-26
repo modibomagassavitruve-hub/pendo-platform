@@ -7,6 +7,7 @@ import { translateMarketSector } from '../utils/contentTranslations';
 import StockChart from './StockChart';
 import BrvmQuotes from './BrvmQuotes';
 import CountryEconomy from './CountryEconomy';
+import Flag from './ui/Flag';
 
 const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
   const { t, i18n } = useTranslation();
@@ -87,7 +88,7 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
               fontSize: '1.75rem',
               flexShrink: 0,
             }}>
-              {exchange.flag}
+              <Flag emoji={exchange.flag} size="100%" />
             </div>
             <div style={{ minWidth: 0 }}>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.2rem' }}>

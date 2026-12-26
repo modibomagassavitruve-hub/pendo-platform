@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Coins } from 'lucide-react';
 import { API_URL } from '../config';
+import Flag from './ui/Flag';
 
 // Taux de change des devises africaines (source : currency-api, via le backend PENDO)
 const fmt = (n, locale) => {
@@ -70,7 +71,7 @@ const AfricanCurrencies = ({ compact = false }) => {
               const color = ch == null || ch === 0 ? 'var(--ink-mute)' : ch > 0 ? 'var(--forest)' : 'var(--terracotta)';
               return (
                 <div key={c.code} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.45rem 0', borderBottom: '1px solid rgba(26,20,16,0.05)' }}>
-                  <span style={{ fontSize: '1rem' }} aria-hidden="true">{c.flag}</span>
+                  <span style={{ fontSize: '1rem' }} aria-hidden="true"><Flag emoji={c.flag} /></span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink)' }}>{c.code}</div>
                     <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.7rem', color: 'var(--ink-mute)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>

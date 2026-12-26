@@ -16,17 +16,22 @@ const CountryEconomy = ({ exchangeId, countryCode }) => {
   const locale = i18n.language || 'fr';
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
+  const [forecast, setForecast] = useState(null); // prévisions du FMI (facultatives)
 
   const target = exchangeId === 'brvm' ? 'brvm' : countryCode;
 
   useEffect(() => {
     if (!target) return undefined;
     let alive = true;
-    setData(null); setError(false);
+    setData(null); setError(false); setForecast(null);
     fetch(`${API_URL}/macro/${encodeURIComponent(target)}`)
       .then((r) => r.json())
       .then((d) => { if (alive) { if (d.success && d.data.countries.length) setData(d.data); else setError(true); } })
       .catch(() => alive && setError(true));
+    fetch(`${API_URL}/forecast/${encodeURIComponent(target)}`)
+      .then((r) => r.json())
+      .then((d) => { if (alive && d.success) setForecast(d.data); })
+      .catch(() => { /* le tableau reste affiché sans prévisions */ });
     return () => { alive = false; };
   }, [target]);
 
@@ -39,6 +44,10 @@ const CountryEconomy = ({ exchangeId, countryCode }) => {
     { key: 'gdpPerCapita', label: t('economy.gdpPerCapita', 'PIB / habitant'), render: (v) => `${Math.round(v).toLocaleString(locale)} $` },
     { key: 'population', label: t('economy.population', 'Population'), render: (v) => compact(v, locale) },
   ];
+
+  const fcCols = forecast ? ['gdpGrowth', 'inflation'].flatMap((k) => forecast.years.map((y) => ({ k, y })))
+    .filter(({ k, y }) => forecast.countries.some((c) => c[k][y] != null)) : [];
+  const fcFor = (code, k, y) => { const c = forecast.countries.find((x) => x.code === code); return c ? c[k][y] : null; };
 
   const cell = { padding: '0.5rem 0.6rem', fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--ink)', textAlign: 'right', whiteSpace: 'nowrap' };
   const head = { ...cell, fontFamily: 'var(--font-body)', fontSize: '0.7rem', fontWeight: 600, color: 'var(--ink-mute)' };
@@ -64,6 +73,11 @@ const CountryEconomy = ({ exchangeId, countryCode }) => {
                 <tr>
                   <th style={{ ...head, textAlign: 'left' }}>{t('economy.country', 'Pays')}</th>
                   {cols.map((c) => <th key={c.key} style={head}>{c.label}</th>)}
+                  {fcCols.map(({ k, y }) => (
+                    <th key={k + y} style={{ ...head, color: 'var(--terracotta)' }}>
+                      {k === 'gdpGrowth' ? t('economy.growthForecast', 'Croissance {{year}} (FMI)', { year: y }) : t('economy.inflationForecast', 'Inflation {{year}} (FMI)', { year: y })}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -75,6 +89,10 @@ const CountryEconomy = ({ exchangeId, countryCode }) => {
                         {c[k.key] ? k.render(c[k.key].value) : '—'}
                       </td>
                     ))}
+                    {fcCols.map(({ k, y }) => {
+                      const v = fcFor(c.code, k, y);
+                      return <td key={k + y} style={cell}>{v == null ? '—' : pct(v, locale)}</td>;
+                    })}
                   </tr>
                 ))}
               </tbody>
@@ -82,6 +100,7 @@ const CountryEconomy = ({ exchangeId, countryCode }) => {
           </div>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.68rem', color: 'var(--ink-mute)', margin: '0.6rem 0 0' }}>
             {t('economy.source', 'Source : Banque mondiale · dernière année disponible ({{years}})', { years: years.join(', ') })}
+            {fcCols.length > 0 && <> · {t('economy.imfSource', 'Estimations et prévisions : FMI, World Economic Outlook')}</>}
           </p>
         </>
       )}

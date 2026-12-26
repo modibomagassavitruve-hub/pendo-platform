@@ -1340,7 +1340,10 @@
     "gdp": "GDP",
     "gdpPerCapita": "GDP per capita",
     "population": "Population",
-    "source": "Source: World Bank · latest available year ({{years}})"
+    "source": "Source: World Bank · latest available year ({{years}})",
+    "growthForecast": "Growth {{year}} (IMF)",
+    "inflationForecast": "Inflation {{year}} (IMF)",
+    "imfSource": "Estimates and forecasts: IMF, World Economic Outlook"
   },
   "commodities": {
     "title": "Commodities",
@@ -1359,5 +1362,26 @@
       "WHEAT": "Wheat",
       "CORN": "Corn"
     }
+  },
+  "metals": {
+    "title": "Precious metals",
+    "unavailable": "Prices temporarily unavailable.",
+    "legend": "Price per ounce in US dollars · 1-day change · indicative prices for {{date}}",
+    "names": {
+      "XAU": "Gold",
+      "XAG": "Silver",
+      "XPT": "Platinum",
+      "XPD": "Palladium"
+    }
+  },
+  "tenders": {
+    "title": "Public tenders",
+    "country": "Country",
+    "unavailable": "Tenders temporarily unavailable.",
+    "empty": "No open tender for this country right now.",
+    "closes": "Closing date: {{date}}",
+    "more": "Show more",
+    "source": "Data:",
+    "check": "check the original notice before bidding"
   }
 }

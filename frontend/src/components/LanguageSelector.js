@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { languages } from '../i18n';
 import { Globe, Check, ChevronDown, Search } from 'lucide-react';
+import Flag from './ui/Flag';
 
 const LanguageSelector = ({ inline = false }) => {
   const { i18n, t } = useTranslation();
@@ -119,7 +120,7 @@ const LanguageSelector = ({ inline = false }) => {
           }
         }}
       >
-        <span style={{ fontSize: '1.25rem', flexShrink: 0 }}>{languages[lng].flag}</span>
+        <span style={{ fontSize: '1.25rem', flexShrink: 0 }}><Flag emoji={languages[lng].flag} /></span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 500, fontSize: '0.875rem', color: isSelected ? 'var(--terracotta)' : 'var(--ink)' }}>
             {languages[lng].nativeName}
@@ -186,7 +187,7 @@ const LanguageSelector = ({ inline = false }) => {
           }}
         >
           <Globe style={{ width: '1rem', height: '1rem' }} />
-          <span style={{ fontSize: '1.1rem' }}>{currentLanguage.flag}</span>
+          <span style={{ fontSize: '1.1rem' }}><Flag emoji={currentLanguage.flag} /></span>
           <span style={{ fontWeight: 500, color: 'var(--ink)' }}>{currentLanguage.nativeName}</span>
           <ChevronDown style={{
             width: '0.875rem', height: '0.875rem', color: 'var(--ink-mute)',
@@ -271,7 +272,7 @@ const LanguageSelector = ({ inline = false }) => {
         }}
       >
         <Globe className="hidden sm:block" style={{ width: '0.875rem', height: '0.875rem', color: isOpen ? 'var(--terracotta)' : 'var(--ink-mute)' }} />
-        <span style={{ fontSize: '1.1rem' }}>{currentLanguage.flag}</span>
+        <span style={{ fontSize: '1.1rem' }}><Flag emoji={currentLanguage.flag} /></span>
         <span className="hidden md:inline" style={{ fontWeight: 500, color: 'var(--ink)' }}>
           {currentLanguage.nativeName}
         </span>

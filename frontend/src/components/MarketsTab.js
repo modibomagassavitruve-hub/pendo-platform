@@ -14,6 +14,7 @@ import MarketCard from './MarketCard';
 import ExchangeDetail from './ExchangeDetail';
 import MarketQuickChart from './MarketQuickChart';
 import { EXCHANGES_BY_MARKET_CAP, TRADING_HOURS_UTC } from '../data/africanExchanges';
+import Flag from './ui/Flag';
 
 const MarketsTab = ({ markets, lastUpdate, apiStatus, openAdmin }) => {
   const { t } = useTranslation();
@@ -313,7 +314,7 @@ const MarketsTab = ({ markets, lastUpdate, apiStatus, openAdmin }) => {
                 e.currentTarget.style.background = 'var(--cream-deep)';
               }}
             >
-              <span style={{ fontSize: '1.1rem' }}>{exchange.flag}</span>
+              <span style={{ fontSize: '1.1rem' }}><Flag emoji={exchange.flag} /></span>
               <div>
                 <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: '0.75rem', color: 'var(--ink-soft)' }}>
                   {exchange.code}

@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import logger from '../utils/logger';
+import Flag from './ui/Flag';
 
 // ─── TradingView symbol map for African markets ───────────────────────
 const TV_SYMBOLS = {
@@ -675,7 +676,7 @@ const WatchlistStock = ({ stock, selectedMarket, onSelectMarket, favorites, togg
         <Star style={{ width: '11px', height: '11px', color: isFav ? '#E8AA0B' : 'rgba(26,20,16,0.2)', fill: isFav ? '#E8AA0B' : 'transparent' }} />
       </button>
       <button onClick={() => onSelectMarket(stock.id, 'stock')} style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '0.4rem', background: 'none', border: 'none', cursor: 'pointer', minWidth: 0 }}>
-        <span style={{ fontSize: '0.85rem', flexShrink: 0 }}>{stock.flag}</span>
+        <span style={{ fontSize: '0.85rem', flexShrink: 0 }}><Flag emoji={stock.flag} /></span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <span style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: '0.72rem', color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{stock.name}</span>
@@ -698,7 +699,7 @@ const WatchlistForex = ({ currency, selectedMarket, onSelectMarket, favorites, t
         <Star style={{ width: '11px', height: '11px', color: isFav ? '#E8AA0B' : 'rgba(26,20,16,0.2)', fill: isFav ? '#E8AA0B' : 'transparent' }} />
       </button>
       <button onClick={() => onSelectMarket(currency.id, 'forex')} style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '0.4rem', background: 'none', border: 'none', cursor: 'pointer', minWidth: 0 }}>
-        <span style={{ fontSize: '0.85rem', flexShrink: 0 }}>{currency.flag}</span>
+        <span style={{ fontSize: '0.85rem', flexShrink: 0 }}><Flag emoji={currency.flag} /></span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.72rem', color: 'var(--ink)' }}>{currency.name}</span>
@@ -967,7 +968,7 @@ const TradingTab = ({ markets }) => {
           overflowX: 'auto', flexShrink: 0,
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
-            <span style={{ fontSize: '1.15rem' }}>{resolvedAsset.flag}</span>
+            <span style={{ fontSize: '1.15rem' }}><Flag emoji={resolvedAsset.flag} /></span>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                 <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.875rem', color: 'var(--ink)' }}>{resolvedAsset.name}</span>
