@@ -189,7 +189,7 @@
     "avgROI": "Average ROI",
     "countriesCovered": "Countries covered",
     "verified": "Verified",
-    "relevanceScoreTooltip": "Computed relevance score (return, risk, freshness, verification, traction)",
+    "relevanceScoreTooltip": "Article relevance (date, country, amount mentioned, detail). Not an opinion on the investment.",
     "viewDetails": "View details",
     "investment": "Investment",
     "expectedROI": "Expected ROI",
@@ -233,7 +233,8 @@
     "milestone": "Milestone",
     "marketInsight": "Market insight",
     "horizon": "Horizon",
-    "showMore": "Show more"
+    "showMore": "Show more",
+    "citedAmount": "Amount mentioned"
   },
   "analytics": {
     "title": "Analytics & Reports",
@@ -1193,7 +1194,7 @@
     "anomalyBadge": "Unusual",
     "multipleSources_one": "{{count}} source",
     "multipleSources_other": "{{count}} sources",
-    "relevanceScoreTooltip": "Computed relevance score (return, risk, freshness, verification, traction)"
+    "relevanceScoreTooltip": "Article relevance (date, country, amount mentioned, detail). Not an opinion on the investment."
   },
   "calendar": {
     "title": "African Economic Calendar",

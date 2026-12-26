@@ -243,6 +243,7 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
   const [alerts, setAlerts] = useState([]);
   const [news, setNews] = useState([]);
   const [opportunities, setOpportunities] = useState([]);
+  const [oppTotal, setOppTotal] = useState(null);
   const [marketAnomalies, setMarketAnomalies] = useState([]);
   const [loadingAuth, setLoadingAuth] = useState(false);
   const [loadingPublic, setLoadingPublic] = useState(true);
@@ -268,6 +269,7 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
       if (oppRes?.ok) {
         const d = await oppRes.json();
         // /api/opportunities returns d.data.opportunities as the array
+        setOppTotal(d.data?.pagination?.total ?? null);
         const items = Array.isArray(d.data?.opportunities) ? d.data.opportunities
           : Array.isArray(d.data?.items) ? d.data.items
           : Array.isArray(d.data) ? d.data
@@ -438,7 +440,7 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
             <StatCard icon={Globe} iconBg="rgba(194,73,22,0.1)" iconColor="var(--terracotta)" label={t('dashboard.africanExchanges')} value={markets.length} loading={false} />
             <StatCard icon={TrendingUp} iconBg="rgba(30,77,58,0.08)" iconColor="var(--forest)" label={t('dashboard.openMarkets')} value={openMarketsCount} loading={false} />
             <StatCard icon={Activity} iconBg="rgba(232,170,11,0.1)" iconColor="#9A6E00" label={t('dashboard.liveData')} value={markets.filter(m => !m.stale).length} sub={t('dashboard.exchangesCovered')} loading={false} />
-            <StatCard icon={BarChart3} iconBg="rgba(194,73,22,0.08)" iconColor="var(--terracotta)" label={t('dashboard.activeOpportunities')} value={opportunities.length || '–'} loading={loadingPublic} />
+            <StatCard icon={BarChart3} iconBg="rgba(194,73,22,0.08)" iconColor="var(--terracotta)" label={t('dashboard.activeOpportunities')} value={oppTotal || opportunities.length || '–'} loading={loadingPublic} />
           </>
         )}
       </div>
@@ -715,8 +717,6 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
             {loadingPublic
               ? Array.from({ length: 3 }).map((_, i) => <Skel key={i} h="5rem" r="10px" />)
               : opportunities.slice(0, 3).map((opp, i) => {
-                  const riskColors = { low: { bg: 'rgba(30,77,58,0.08)', c: 'var(--forest)' }, medium: { bg: 'rgba(232,170,11,0.1)', c: '#9A6E00' }, high: { bg: 'rgba(194,73,22,0.08)', c: 'var(--terracotta)' } };
-                  const rc = riskColors[opp.riskLevel || opp.risk_level] || riskColors.medium;
                   return (
                     <button
                       key={opp.id || i}
@@ -734,14 +734,8 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
                         <p style={{ fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '0.82rem', color: 'var(--ink)', margin: 0, flex: 1, paddingRight: '0.5rem', lineHeight: 1.35 }}>
                           {opp.title}
                         </p>
-                        <span style={{ padding: '0.15rem 0.5rem', borderRadius: '999px', fontSize: '0.65rem', fontFamily: 'var(--font-mono)', fontWeight: 700, background: rc.bg, color: rc.c, flexShrink: 0 }}>
-                          {opp.riskLevel || opp.risk_level || 'medium'}
-                        </span>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--forest)', fontWeight: 700 }}>
-                          {opp.expectedReturn || opp.expected_return}
-                        </span>
                         <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.7rem', color: 'var(--ink-mute)' }}>
                           {opp.sector} · {opp.country}
                         </span>

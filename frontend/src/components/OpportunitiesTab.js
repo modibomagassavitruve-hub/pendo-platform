@@ -2,15 +2,13 @@ import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  Search, Filter, TrendingUp, TrendingDown, Building2, Heart,
+  Search, Filter, TrendingDown, Building2, Heart,
   Cpu, Zap, Mountain, ShoppingBag, DollarSign, Globe, AlertCircle,
   Star, Eye, ArrowRight, ChevronDown, ExternalLink, Clock
 } from 'lucide-react';
 import {
   companySizeMap,
   stageMap,
-  horizonMap,
-  riskLevelMap,
   regionMap,
   sectorMap,
   mapValue
@@ -50,16 +48,6 @@ const timeAgo = (dateString, t) => {
   return t('time.overAYear');
 };
 
-const getRiskStyle = (risk) => {
-  const styles = {
-    low: { bg: 'rgba(30,77,58,0.1)', color: '#1E4D3A', border: 'rgba(30,77,58,0.2)' },
-    medium: { bg: 'rgba(232,170,11,0.1)', color: '#8A6200', border: 'rgba(232,170,11,0.25)' },
-    high: { bg: 'rgba(194,73,22,0.1)', color: '#C24916', border: 'rgba(194,73,22,0.2)' },
-    very_high: { bg: 'rgba(139,0,0,0.08)', color: '#7F1D1D', border: 'rgba(139,0,0,0.2)' },
-  };
-  return styles[risk] || { bg: 'rgba(26,20,16,0.06)', color: '#7A6A5C', border: 'rgba(26,20,16,0.1)' };
-};
-
 const OpportunitiesTab = () => {
   const { t, i18n } = useTranslation();
   const { opportunities: allOpportunities, loading: hookLoading, error: hookError } = useOpportunities();
@@ -72,7 +60,6 @@ const OpportunitiesTab = () => {
   const [filters, setFilters] = useState({
     sector: '',
     country: '',
-    risk_level: '',
     search: '',
     sort: 'newest'
   });
@@ -118,19 +105,13 @@ const OpportunitiesTab = () => {
       filtered = filtered.filter(opp => opp.country === filters.country);
     }
 
-    if (filters.risk_level) {
-      filtered = filtered.filter(opp => opp.riskLevel === filters.risk_level);
-    }
-
     filtered.sort((a, b) => {
       const dateA = a.published_at || a.publishedAt || a.created_at || a.createdAt || '';
       const dateB = b.published_at || b.publishedAt || b.created_at || b.createdAt || '';
       switch (filters.sort) {
         case 'newest': return new Date(dateB) - new Date(dateA);
         case 'oldest': return new Date(dateA) - new Date(dateB);
-        case 'return_high': return (b.expectedReturn || b.expected_return_max || 0) - (a.expectedReturn || a.expected_return_max || 0);
-        case 'return_low': return (a.expectedReturn || a.expected_return_min || 0) - (b.expectedReturn || b.expected_return_min || 0);
-        case 'investment_low': return (a.minInvestment || a.min_investment || 0) - (b.minInvestment || b.min_investment || 0);
+        case 'investment_low': return (a.min_investment || Infinity) - (b.min_investment || Infinity) || 0; // sans montant : à la fin
         case 'investment_high': return (b.minInvestment || b.min_investment || 0) - (a.minInvestment || a.min_investment || 0);
         case 'relevance': return (b.relevance_score || 0) - (a.relevance_score || 0);
         default: return new Date(dateB) - new Date(dateA);
@@ -186,17 +167,7 @@ const OpportunitiesTab = () => {
   };
 
   const clearFilters = () => {
-    setFilters({ sector: '', country: '', risk_level: '', search: '', sort: 'newest' });
-  };
-
-  const getRiskLabel = (risk) => {
-    const labels = { low: t('opportunities.riskLow'), medium: t('opportunities.riskMedium'), high: t('opportunities.riskHigh'), very_high: t('opportunities.riskVeryHigh') };
-    return labels[risk] || risk;
-  };
-
-  const getHorizonLabel = (horizon) => {
-    const labels = { short: t('opportunities.horizonShort'), medium: t('opportunities.horizonMedium'), long: t('opportunities.horizonLong') };
-    return labels[horizon] || horizon;
+    setFilters({ sector: '', country: '', search: '', sort: 'newest' });
   };
 
   const getSectorLabel = (sector) => {
@@ -232,6 +203,7 @@ const OpportunitiesTab = () => {
 
   const formatCurrency = (amount) => {
     if (!amount) return 'N/A';
+    if (amount >= 1000000000) return `${(amount / 1000000000).toFixed(1)}Mds USD`;
     if (amount >= 1000000) return `${(amount / 1000000).toFixed(1)}M USD`;
     if (amount >= 1000) return `${(amount / 1000).toFixed(0)}K USD`;
     return `${amount} USD`;
@@ -274,7 +246,6 @@ const OpportunitiesTab = () => {
           {[
             { label: t('opportunities.totalOpportunities'), value: stats.total, color: 'var(--ink)' },
             { label: t('opportunities.totalMarkets'), value: stats.total_markets || stats.by_sector?.length || 0, color: 'var(--forest)' },
-            { label: t('opportunities.avgROI'), value: `${stats.avg_return?.toFixed(1)}%`, color: 'var(--terracotta)' },
             { label: t('opportunities.countriesCovered'), value: stats.by_country?.length || 0, color: 'var(--ink-soft)' },
           ].map((s, i) => (
             <div key={i} style={{ background: 'var(--cream-glow)', border: '1.5px solid rgba(26,20,16,0.08)', borderRadius: 'var(--radius-md)', padding: '1rem' }}>
@@ -341,8 +312,6 @@ const OpportunitiesTab = () => {
             <option value="newest">{t('filters.newest')}</option>
             <option value="oldest">{t('filters.oldest')}</option>
             <option value="relevance">{t('filters.relevance')}</option>
-            <option value="return_high">{t('filters.roiHigh')}</option>
-            <option value="return_low">{t('filters.roiLow')}</option>
             <option value="investment_low">{t('filters.investmentLow')}</option>
             <option value="investment_high">{t('filters.investmentHigh')}</option>
           </select>
@@ -374,18 +343,6 @@ const OpportunitiesTab = () => {
                   ))}
                 </select>
               </div>
-              <div>
-                <label style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', marginBottom: '0.4rem' }}>
-                  {t('filters.riskLevel')}
-                </label>
-                <select value={filters.risk_level} onChange={(e) => handleFilterChange('risk_level', e.target.value)} style={{ ...inputStyle }}>
-                  <option value="">{t('filters.allLevels')}</option>
-                  <option value="low">{t('opportunities.riskLow')}</option>
-                  <option value="medium">{t('opportunities.riskMedium')}</option>
-                  <option value="high">{t('opportunities.riskHigh')}</option>
-                  <option value="very_high">{t('opportunities.riskVeryHigh')}</option>
-                </select>
-              </div>
             </div>
             <div style={{ marginTop: '0.75rem', display: 'flex', justifyContent: 'flex-end' }}>
               <button
@@ -403,18 +360,14 @@ const OpportunitiesTab = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {opportunities.slice(0, visibleCount).map((opp) => {
           const SectorIcon = getSectorIcon(opp.sector);
-          const riskStyle = getRiskStyle(opp.risk_level || opp.riskLevel);
 
           return (
             <OppCard
               key={opp.id}
               opp={opp}
               SectorIcon={SectorIcon}
-              riskStyle={riskStyle}
               getSectorLabel={getSectorLabel}
               getCountryNameLabel={getCountryNameLabel}
-              getHorizonLabel={getHorizonLabel}
-              getRiskLabel={getRiskLabel}
               formatCurrency={formatCurrency}
               timeAgo={timeAgo}
               onClick={() => setSelectedOpp(opp)}
@@ -438,7 +391,7 @@ const OpportunitiesTab = () => {
 
       {/* Empty state */}
       {!loading && opportunities.length === 0 && (() => {
-        const hasActiveFilters = filters.search || filters.sector || filters.country || filters.risk_level;
+        const hasActiveFilters = filters.search || filters.sector || filters.country;
         const hasAnyData = allOpportunities && allOpportunities.length > 0;
         return (
           <div style={{ background: 'var(--cream-glow)', border: '1.5px solid rgba(26,20,16,0.08)', borderRadius: 'var(--radius-lg)', padding: '3rem 1.5rem', textAlign: 'center' }}>
@@ -475,7 +428,7 @@ const OpportunitiesTab = () => {
   );
 };
 
-const OppCard = ({ opp, SectorIcon, riskStyle, getSectorLabel, getCountryNameLabel, getHorizonLabel, getRiskLabel, formatCurrency, timeAgo, onClick, t }) => {
+const OppCard = ({ opp, SectorIcon, getSectorLabel, getCountryNameLabel, formatCurrency, timeAgo, onClick, t }) => {
   const [hovered, setHovered] = React.useState(false);
 
   return (
@@ -552,43 +505,17 @@ const OppCard = ({ opp, SectorIcon, riskStyle, getSectorLabel, getCountryNameLab
           </p>
         </div>
 
-        {/* Key metrics */}
-        <div className="grid grid-cols-2 gap-2">
-          <div style={{ background: 'var(--cream-deep)', borderRadius: '8px', padding: '0.65rem 0.85rem', border: '1px solid rgba(26,20,16,0.06)' }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.25rem' }}>
-              {t('opportunities.investment')}
-            </div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, fontSize: '0.875rem', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>
-              {formatCurrency(opp.min_investment || opp.minInvestment)}
-            </div>
-          </div>
-          <div style={{ background: 'var(--cream-deep)', borderRadius: '8px', padding: '0.65rem 0.85rem', border: '1px solid rgba(26,20,16,0.06)' }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.25rem' }}>
-              {t('opportunities.expectedROI')}
-            </div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, fontSize: '0.875rem', color: 'var(--forest)', display: 'flex', alignItems: 'center', gap: '0.3rem', fontVariantNumeric: 'tabular-nums' }}>
-              <TrendingUp style={{ width: '0.75rem', height: '0.75rem' }} />
-              {opp.expected_return_min || opp.expectedReturn}%
-            </div>
-          </div>
-        </div>
-
-        {/* Tags */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-          {(opp.risk_level || opp.riskLevel) && (() => {
-            const rs = getRiskStyle(opp.risk_level || opp.riskLevel);
-            return (
-              <span style={{ padding: '0.2rem 0.6rem', borderRadius: '99px', fontFamily: 'var(--font-mono)', fontSize: '0.65rem', fontWeight: 500, background: rs.bg, color: rs.color, border: `1px solid ${rs.border}` }}>
-                {getRiskLabel(opp.risk_level || opp.riskLevel)}
-              </span>
-            );
-          })()}
-          {(opp.investment_horizon || opp.horizon) && (
-            <span style={{ padding: '0.2rem 0.6rem', borderRadius: '99px', fontFamily: 'var(--font-mono)', fontSize: '0.65rem', fontWeight: 500, background: 'rgba(59,130,246,0.08)', color: '#1D4ED8', border: '1px solid rgba(59,130,246,0.2)' }}>
-              {getHorizonLabel(opp.investment_horizon || opp.horizon)}
+        {/* Montant : seulement s'il est cité dans le titre de l'article */}
+        {opp.min_investment > 0 && (
+          <div style={{ background: 'var(--cream-deep)', borderRadius: '8px', padding: '0.65rem 0.85rem', border: '1px solid rgba(26,20,16,0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              {t('opportunities.citedAmount', 'Montant cité')}
             </span>
-          )}
-        </div>
+            <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, fontSize: '0.875rem', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>
+              {formatCurrency(opp.min_investment)}
+            </span>
+          </div>
+        )}
 
         {/* Company name */}
         {(opp.company_name || opp.companyName) && (
@@ -696,17 +623,6 @@ const OpportunityDetailModal = ({ opportunity, onClose }) => {
     if (amount >= 1000000) return `${(amount / 1000000).toFixed(1)}M USD`;
     if (amount >= 1000) return `${(amount / 1000).toFixed(0)}K USD`;
     return `${amount} USD`;
-  };
-
-  const getRiskLabel = (risk) => {
-    const labels = { low: t('opportunities.riskLow'), medium: t('opportunities.riskMedium'), high: t('opportunities.riskHigh'), very_high: t('opportunities.riskVeryHigh') };
-    return labels[risk] || risk;
-  };
-
-  const getHorizonLabel = (horizon) => {
-    const key = mapValue(horizon, horizonMap);
-    const labels = { short: t('opportunities.horizonShort'), medium: t('opportunities.horizonMedium'), long: t('opportunities.horizonLong') };
-    return labels[key] || horizon;
   };
 
   const getCompanySizeLabel = (size) => {
@@ -842,11 +758,10 @@ const OpportunityDetailModal = ({ opportunity, onClose }) => {
               </div>
               <div className="grid grid-cols-2 gap-2 lg:w-72 flex-shrink-0">
                 {[
-                  { label: `${t('opportunities.investment')} min.`, value: formatCurrency(fullDetails.min_investment) },
-                  { label: `${t('opportunities.investment')} max.`, value: formatCurrency(fullDetails.max_investment) },
-                  { label: t('opportunities.expectedROI'), value: `${fullDetails.expected_return_min}%–${fullDetails.expected_return_max}%`, color: 'var(--forest)', icon: TrendingUp },
-                  { label: t('opportunities.horizon'), value: getHorizonLabel(fullDetails.investment_horizon) },
-                ].map((item, i) => (
+                  fullDetails.min_investment > 0 && { label: t('opportunities.citedAmount', 'Montant cité'), value: formatCurrency(fullDetails.min_investment) },
+                  { label: t('filters.country'), value: getCountryNameLabel(fullDetails.country_name) },
+                  { label: t('filters.sector'), value: getSectorLabel(fullDetails.sector) },
+                ].filter(Boolean).map((item, i) => (
                   <div key={i} style={detailBoxStyle}>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: 'var(--ink-mute)', marginBottom: '0.3rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{item.label}</div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, fontSize: '0.875rem', color: item.color || 'var(--ink)', display: 'flex', alignItems: 'center', gap: '0.3rem', fontVariantNumeric: 'tabular-nums' }}>
@@ -912,7 +827,6 @@ const OpportunityDetailModal = ({ opportunity, onClose }) => {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {[
                   { label: t('opportunities.opportunityType'), value: fullDetails.opportunity_type === 'company' ? t('opportunities.company') : fullDetails.opportunity_type === 'project' ? t('opportunities.project') : t('opportunities.other') },
-                  { label: t('opportunities.riskLevel'), value: getRiskLabel(fullDetails.risk_level), style: (() => { const rs = getRiskStyle(fullDetails.risk_level); return { background: rs.bg, color: rs.color, border: `1px solid ${rs.border}`, padding: '0.2rem 0.6rem', borderRadius: '99px', display: 'inline-block', fontFamily: 'var(--font-mono)', fontSize: '0.7rem', fontWeight: 600 }; })() },
                   fullDetails.company_name && { label: t('opportunities.companyName'), value: fullDetails.company_name },
                   fullDetails.company_size && { label: t('opportunities.companySize'), value: getCompanySizeLabel(fullDetails.company_size) },
                   fullDetails.stage && { label: t('opportunities.developmentStage'), value: getStageLabel(fullDetails.stage) },

@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OPPORTUNITIES_DATA } from '../data/opportunitiesData';
 import { API_URL, SUPABASE_URL, SUPABASE_ANON_KEY } from '../config';
 import logger from '../utils/logger';
 import { translateMissingFields } from '../utils/gtxTranslate';
@@ -56,8 +55,7 @@ const applyTranslations = (items, lang) => {
 const BASE_COLS = [
   'id','title','slug','summary','description','sector','subsector',
   'country','country_name','region','opportunity_type',
-  'min_investment','max_investment','expected_return_min','expected_return_max',
-  'investment_horizon','risk_level','company_name','company_size','stage',
+  'min_investment','company_name','company_size','stage',
   'source_url','source_name','image_url','status',
   'published_at','updated_at','tags'
 ].join(',');
@@ -75,7 +73,7 @@ const getLangCols = (lang) => {
  */
 const fetchFromSupabase = async (lang = 'fr', limit = 50, offset = 0) => {
   const cols = BASE_COLS + getLangCols(lang);
-  const url = `${SUPABASE_URL}/rest/v1/investment_opportunities?select=${cols}&order=id.desc&limit=${limit}&offset=${offset}`;
+  const url = `${SUPABASE_URL}/rest/v1/investment_opportunities?select=${cols}&status=eq.active&order=published_at.desc,id.desc&limit=${limit}&offset=${offset}`;
   const response = await fetch(url, {
     headers: {
       'apikey': SUPABASE_ANON_KEY,
@@ -197,9 +195,10 @@ export const useOpportunities = () => {
   };
 
   const loadFallbackData = () => {
-    setOpportunities(OPPORTUNITIES_DATA || []);
-    setTotal((OPPORTUNITIES_DATA || []).length);
-    setError('Utilisation des données de démonstration');
+    // Pas de fiches de démonstration : elles contenaient des chiffres inventés
+    setOpportunities([]);
+    setTotal(0);
+    setError('Opportunités momentanément indisponibles');
   };
 
   // Recharger quand la langue change

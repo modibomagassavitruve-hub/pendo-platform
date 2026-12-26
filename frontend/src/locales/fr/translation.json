@@ -189,7 +189,7 @@
     "avgROI": "ROI moyen",
     "countriesCovered": "Pays couverts",
     "verified": "Vérifié",
-    "relevanceScoreTooltip": "Score de pertinence calculé (rendement, risque, fraîcheur, vérification, traction)",
+    "relevanceScoreTooltip": "Pertinence de l’article (date, pays, montant cité, détail). Ce n’est pas un avis sur le placement.",
     "viewDetails": "Voir détails",
     "investment": "Investissement",
     "expectedROI": "ROI attendu",
@@ -233,7 +233,8 @@
     "milestone": "Jalon",
     "marketInsight": "Insight marché",
     "horizon": "Horizon",
-    "showMore": "Afficher plus"
+    "showMore": "Afficher plus",
+    "citedAmount": "Montant cité"
   },
   "analytics": {
     "title": "Analyses & Rapports",
@@ -1193,7 +1194,7 @@
     "anomalyBadge": "Inhabituel",
     "multipleSources_one": "{{count}} source",
     "multipleSources_other": "{{count}} sources",
-    "relevanceScoreTooltip": "Score de pertinence calculé (rendement, risque, fraîcheur, vérification, traction)"
+    "relevanceScoreTooltip": "Pertinence de l’article (date, pays, montant cité, détail). Ce n’est pas un avis sur le placement."
   },
   "calendar": {
     "title": "Calendrier Économique Africain",
