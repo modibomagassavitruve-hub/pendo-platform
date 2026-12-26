@@ -511,7 +511,6 @@
     "terms": "Termos de uso",
     "privacy": "Política de privacidade",
     "autoCollection": "Coleta automática dos mercados financeiros africanos",
-    "backendConnected": "Backend conectado",
     "productTitle": "Produto",
     "resourcesTitle": "Recursos",
     "legalTitle": "Jurídico",
@@ -524,7 +523,6 @@
     "faq": "FAQ",
     "support": "Suporte",
     "cookies": "Biscoitos",
-    "description": "A plataforma de referência para rastreamento de mercados de ações africanos em tempo real.",
     "madeWith": "Feito com",
     "forAfrica": "para África",
     "allRightsReserved": "Todos os direitos reservados",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Por enquanto, você precisa saber o ID do usuário."
   },
   "hero": {
-    "liveData": "Dados em tempo real",
     "title": "Explorar o",
     "subtitle": "da África",
-    "description": "A plataforma de referência para monitorizar os mercados financeiros africanos. Índices, ações, moedas e commodities em tempo real.",
     "cta": "Explorar os mercados",
     "exchanges": "Bolsas africanas",
-    "countries": "Países abrangidos",
-    "assets": "Ativos rastreados"
+    "countries": "Países abrangidos"
   },
   "tradingChart": {
     "screenshot": "Captura de tela",

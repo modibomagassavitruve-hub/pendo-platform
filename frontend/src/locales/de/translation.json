@@ -542,7 +542,6 @@
     "terms": "Nutzungsbedingungen",
     "privacy": "Datenschutzrichtlinie",
     "autoCollection": "Automatische Erfassung der afrikanischen Finanzmärkte",
-    "backendConnected": "Backend verbunden",
     "productTitle": "Produkt",
     "resourcesTitle": "Ressourcen",
     "legalTitle": "Rechtliches",
@@ -555,7 +554,6 @@
     "faq": "Häufig gestellte Fragen",
     "support": "Unterstützung",
     "cookies": "Kekse",
-    "description": "Die Referenzplattform für die Verfolgung afrikanischer Aktienmärkte in Echtzeit.",
     "madeWith": "Hergestellt mit",
     "forAfrica": "für Afrika",
     "allRightsReserved": "Alle Rechte vorbehalten",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Zunächst müssen Sie die ID des Benutzers kennen."
   },
   "hero": {
-    "liveData": "Echtzeitdaten",
     "title": "Entdecken Sie die",
     "subtitle": "aus Afrika",
-    "description": "Die Referenzplattform zur Überwachung afrikanischer Finanzmärkte. Indizes, Aktien, Währungen und Rohstoffe in Echtzeit.",
     "cta": "Erkunden Sie die Märkte",
     "exchanges": "Afrikanische Stipendien",
-    "countries": "Abgedeckte Länder",
-    "assets": "Vermögenswerte verfolgt"
+    "countries": "Abgedeckte Länder"
   },
   "tradingChart": {
     "screenshot": "Screenshot",

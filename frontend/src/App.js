@@ -295,7 +295,7 @@ function AppContent() {
                   onExplore={() => {
                     document.getElementById('markets-grid')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  stats={{ exchanges: markets?.length || 10, countries: 54, assets: 500 }}
+                  stats={{ exchanges: markets?.length }}
                 />
                 <div id="markets-grid">
                   <MarketsTab

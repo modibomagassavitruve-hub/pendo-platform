@@ -16,7 +16,7 @@ const TV_SYMBOLS = {
   nse_ng: { symbol: 'NSENG:ASI',      name: 'NGX All Share',      available: true },
   masi:   { symbol: 'CSEMA:MASI',     name: 'MASI',               available: true },
   bvmt:   { symbol: null,              name: 'TUNINDEX',           available: false },
-  nse_ke: { symbol: null,             name: 'NSE 20',             available: false },
+  nse_ke: { symbol: null,             name: 'NSE All Share',      available: false },
   sem:    { symbol: null,             name: 'SEMDEX',             available: false },
   brvm:   { symbol: null,             name: 'BRVM Composite',     available: false },
   gse:    { symbol: null,             name: 'GSE Composite',      available: false },

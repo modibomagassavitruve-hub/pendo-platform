@@ -442,7 +442,6 @@
     "terms": "Àwọn òfin lílò",
     "privacy": "Ìlànà ìkọ̀kọ̀",
     "autoCollection": "Ikojọpọ alaìṣe ti awọn ọja inawo Afrika",
-    "backendConnected": "Backend ti sopọ",
     "productTitle": "Ọja",
     "resourcesTitle": "Oro",
     "legalTitle": "Ofin",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Atilẹyin",
     "cookies": "Awọn kuki",
-    "description": "Syeed itọkasi fun titele awọn ọja iṣura ile Afirika ni akoko gidi.",
     "madeWith": "Ṣe pẹlu",
     "forAfrica": "fun Afirika",
     "allRightsReserved": "Gbogbo awọn ẹtọ wa ni ipamọ",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Ni bayi, o nilo lati mọ ID olumulo."
   },
   "hero": {
-    "liveData": "Real-akoko data",
     "title": "Ye awọn",
     "subtitle": "lati Afirika",
-    "description": "Syeed itọkasi fun mimojuto awọn ọja inawo ile Afirika. Awọn atọka, awọn akojopo, awọn owo nina ati awọn ọja ni akoko gidi.",
     "cta": "Ṣawari awọn ọja",
     "exchanges": "Awọn sikolashipu Afirika",
-    "countries": "Awọn orilẹ-ede bo",
-    "assets": "Awọn dukia tọpinpin"
+    "countries": "Awọn orilẹ-ede bo"
   },
   "tradingChart": {
     "screenshot": "Sikirinifoto",

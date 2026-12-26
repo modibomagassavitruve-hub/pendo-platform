@@ -1,11 +1,27 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { TrendingUp, BarChart3, Globe, ArrowRight, Zap } from "lucide-react";
 import AnimatedTextCycle from "./ui/AnimatedTextCycle";
 import CountUp from "./ui/CountUp";
 import { useTranslation } from "react-i18next";
+import { API_URL } from "../config";
+import { AFRICAN_EXCHANGES } from "../data/africanExchanges";
+
+// Un pays par bourse, sauf la BRVM (8 pays de l'UEMOA)
+const COUNTRY_COUNT = Object.values(AFRICAN_EXCHANGES)
+  .reduce((n, e) => n + (e.id === 'brvm' ? 8 : 1), 0);
 
 export default function HeroSection({ onExplore, stats }) {
   const { t } = useTranslation();
+  const [stockCount, setStockCount] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_URL}/stocks?limit=1`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(r => { if (!cancelled && r?.data?.total) setStockCount(r.data.total); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
 
   const CYCLE_WORDS = [
     t('navigation.markets', 'Marchés'),
@@ -16,10 +32,10 @@ export default function HeroSection({ onExplore, stats }) {
   ];
 
   const STATS = [
-    { value: stats?.exchanges || 10, suffix: "+", label: t('hero.exchanges', 'Bourses africaines'), icon: BarChart3 },
-    { value: stats?.countries || 54, label: t('hero.countries', 'Pays couverts'), icon: Globe },
-    { value: stats?.assets || 500, suffix: "+", label: t('hero.assets', 'Actifs suivis'), icon: TrendingUp },
-  ];
+    { value: stats?.exchanges, label: t('hero.exchanges', 'Bourses africaines'), icon: BarChart3 },
+    { value: COUNTRY_COUNT, label: t('hero.countries', 'Pays couverts'), icon: Globe },
+    { value: stockCount, label: t('hero.brvmStocks', 'Actions BRVM suivies'), icon: TrendingUp },
+  ].filter(s => s.value > 0);
 
   return (
     <div style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
@@ -71,7 +87,7 @@ export default function HeroSection({ onExplore, stats }) {
                 }} />
               </span>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--ink-soft)', fontWeight: 500 }}>
-                {t('hero.liveData', 'Données en temps réel')}
+                {t('hero.liveData')}
               </span>
               <Zap style={{ width: '0.75rem', height: '0.75rem', color: 'var(--sun)' }} />
             </div>
@@ -106,7 +122,7 @@ export default function HeroSection({ onExplore, stats }) {
               marginBottom: '2.5rem',
               lineHeight: 1.65,
             }}>
-              {t('hero.description', 'La plateforme de référence pour suivre les marchés financiers africains. Indices, actions, devises et matières premières en temps réel.')}
+              {t('hero.description', 'La plateforme de référence pour suivre les marchés financiers africains. Indices, actions, devises et matières premières, avec des cours réels et datés.')}
             </p>
 
             {/* CTA + Stats */}

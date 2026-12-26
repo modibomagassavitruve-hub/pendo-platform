@@ -442,7 +442,6 @@
     "terms": "Anamu Jëfandiku",
     "privacy": "Politigu sutura",
     "autoCollection": "Njël bu otomatik yu marché xaalis yu Afrik",
-    "backendConnected": "Backend bi dañu ko teg",
     "productTitle": "Méngoo jël",
     "resourcesTitle": "Ay jumtukaay",
     "legalTitle": "Jaar yoon",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Ndimbal dimbali",
     "cookies": "Kukiis",
-    "description": "Platform biy toppu marse burse yu Afrique ci jamono dëgg.",
     "madeWith": "Defar ak",
     "forAfrica": "ngir Afrique",
     "allRightsReserved": "Bépp yelleef",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Leegi danga wara xam ID jëfandikukat bi."
   },
   "hero": {
-    "liveData": "Done ci jamono dëgg",
     "title": "Saytu",
     "subtitle": "ci Afrique",
-    "description": "Platform bi ñuy jëfandikoo ngir saytu marse xaalis ci Afrique. Index yi, action yi, devise yi ak marsandiis yi ci jamono dëgg.",
     "cta": "Saytu marse yi",
     "exchanges": "Burse africaine",
-    "countries": "Réew yiñ ciy wax",
-    "assets": "toppu alal"
+    "countries": "Réew yiñ ciy wax"
   },
   "tradingChart": {
     "screenshot": "Nataalu ekraŋ",

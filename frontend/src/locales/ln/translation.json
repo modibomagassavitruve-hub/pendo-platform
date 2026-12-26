@@ -442,7 +442,6 @@
     "terms": "Mibeko ya kosalela",
     "privacy": "Politique ya kobombama",
     "autoCollection": "Bosangisi ya nzela ya likoló ya bazala ya mbongo ya Afrika",
-    "backendConnected": "Backend ekangami",
     "productTitle": "Eloko",
     "resourcesTitle": "Biloko",
     "legalTitle": "Ya mibeko",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Lisungi",
     "cookies": "Ba cookies",
-    "description": "Plateforme ya référence pona ko suivre ba marchés bourses africains en temps réel.",
     "madeWith": "Esalemi na",
     "forAfrica": "mpo na Afrika",
     "allRightsReserved": "Makoki nyonso mazali ya yo",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Mpo na sikoyo, esengeli oyeba ID ya mosaleli."
   },
   "hero": {
-    "liveData": "Ba données en temps réel",
     "title": "Bolukaluka na...",
     "subtitle": "uta na Afrika",
-    "description": "Plateforme ya référence pona kolandela ba marchés financiers africains. Ba indices, ba stocks, ba mbongo na ba marchandises en temps réel.",
     "cta": "Bolukaluka na ba marchés",
     "exchanges": "Ba bourses ya Afrika",
-    "countries": "Bikólo oyo ezipami",
-    "assets": "Biloko oyo elandami"
+    "countries": "Bikólo oyo ezipami"
   },
   "tradingChart": {
     "screenshot": "Screenshot",

@@ -4,14 +4,14 @@
     "subtitle": "La première plateforme africaine dédiée aux marchés financiers"
   },
   "hero": {
-    "liveData": "Données en temps réel",
+    "liveData": "Cours réels, datés et sourcés",
     "title": "Explorez les",
     "subtitle": "d'Afrique",
-    "description": "La plateforme de référence pour suivre les marchés financiers africains. Indices, actions, devises et matières premières en temps réel.",
+    "description": "La plateforme de référence pour suivre les marchés financiers africains. Indices, actions, devises et matières premières, avec des cours réels et datés.",
     "cta": "Explorer les marchés",
     "exchanges": "Bourses africaines",
     "countries": "Pays couverts",
-    "assets": "Actifs suivis"
+    "brvmStocks": "Actions BRVM suivies"
   },
   "navigation": {
     "dashboard": "Dashboard",
@@ -561,7 +561,7 @@
     "terms": "Conditions d'utilisation",
     "privacy": "Politique de confidentialité",
     "autoCollection": "Collecte automatique des marchés financiers africains",
-    "backendConnected": "Connecté en temps réel",
+    "backendConnected": "Cours disponibles",
     "demoMode": "Cours indisponibles",
     "productTitle": "Produit",
     "resourcesTitle": "Ressources",
@@ -575,7 +575,7 @@
     "faq": "FAQ",
     "support": "Support",
     "cookies": "Cookies",
-    "description": "La plateforme de référence pour suivre les marchés boursiers africains en temps réel.",
+    "description": "La plateforme de référence pour suivre les marchés boursiers africains, avec des cours réels et datés.",
     "madeWith": "Fait avec",
     "forAfrica": "pour l'Afrique",
     "allRightsReserved": "Tous droits réservés",
@@ -898,7 +898,7 @@
     "legendActiveExchanges": "Légende des bourses ({{count}} actives):",
     "africanMarkets": "Marchés Africains",
     "quickChart": "Graphique rapide",
-    "realTime": "en temps réel"
+    "realTime": "cours réels et datés"
   },
   "chart": {
     "priceEvolution": "Évolution du cours",
@@ -921,7 +921,8 @@
     "noIntraday": "Pas de cours en séance pour cet indice : seule la clôture est disponible.",
     "firstReading": "Premier relevé",
     "realReadings": "Clôtures réelles relevées depuis le {{date}} · Source : {{source}}",
-    "estimate": "estimation"
+    "estimate": "estimation",
+    "max": "Max"
   },
   "card": {
     "open": "Ouvert",

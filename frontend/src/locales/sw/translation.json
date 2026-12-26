@@ -442,7 +442,6 @@
     "terms": "Masharti ya matumizi",
     "privacy": "Sera ya faragha",
     "autoCollection": "Ukusanyaji wa kiotomatiki wa masoko ya kifedha ya Afrika",
-    "backendConnected": "Backend imeunganishwa",
     "productTitle": "Bidhaa",
     "resourcesTitle": "Rasilimali",
     "legalTitle": "Kisheria",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Msaada",
     "cookies": "Vidakuzi",
-    "description": "Jukwaa la marejeleo la kufuatilia masoko ya hisa ya Kiafrika kwa wakati halisi.",
     "madeWith": "Imetengenezwa na",
     "forAfrica": "kwa Afrika",
     "allRightsReserved": "Haki zote zimehifadhiwa",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Kwa sasa, unahitaji kujua kitambulisho cha mtumiaji."
   },
   "hero": {
-    "liveData": "Data ya wakati halisi",
     "title": "Chunguza",
     "subtitle": "kutoka Afrika",
-    "description": "Jukwaa la marejeleo la kuangalia masoko ya fedha ya Afrika. Fahirisi, hisa, sarafu na bidhaa kwa wakati halisi.",
     "cta": "Chunguza masoko",
     "exchanges": "masomo ya Kiafrika",
-    "countries": "Nchi zinazohusika",
-    "assets": "Vipengee vimefuatiliwa"
+    "countries": "Nchi zinazohusika"
   },
   "tradingChart": {
     "screenshot": "Picha ya skrini",

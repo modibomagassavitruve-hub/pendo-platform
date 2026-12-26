@@ -442,7 +442,6 @@
     "terms": "Sarɗiiji kuutorogol",
     "privacy": "Laawol suturo",
     "autoCollection": "Njokkondire jaabawol luumo njoɓɗi Afrik",
-    "backendConnected": "Backend uddiraama",
     "productTitle": "Kuje",
     "resourcesTitle": "Ɗaaɗi",
     "legalTitle": "Je umrore",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Wallende",
     "cookies": "Kukiiji",
-    "description": "Platform reference ngam reende luumooji Afrik e sahaa tigi-rigi.",
     "madeWith": "Waɗaa ko e",
     "forAfrica": "wonande Afrik",
     "allRightsReserved": "Hakkeeji ɗii fof ko resndaaɗi",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Jooni noon, aɗa foti anndude ID kuutortooɗo oo."
   },
   "hero": {
-    "liveData": "Dowlaaji wakkati goonga",
     "title": "Yiylo ko...",
     "subtitle": "ko Afrik",
-    "description": "Platform reference ngam reende luumooji kaalis Afrik. Indices, stocks, kaalis e marsandiis e sahaa tigi-rigi.",
     "cta": "Yiylo luumooji",
     "exchanges": "Gostondiral Afrik",
-    "countries": "Leyɗeele ɓuuɓɗe",
-    "assets": "Jawdi rewindaa"
+    "countries": "Leyɗeele ɓuuɓɗe"
   },
   "tradingChart": {
     "screenshot": "Natal ekran",

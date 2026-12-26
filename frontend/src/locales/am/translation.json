@@ -442,7 +442,6 @@
     "terms": "የአጠቃቀም ውሎች",
     "privacy": "የግላዊነት ፖሊሲ",
     "autoCollection": "የአፍሪካ የገንዘብ ገበያዎች አውቶማቲክ ስብስብ",
-    "backendConnected": "የኋላ ክፍል ተገናኝቷል",
     "productTitle": "ምርት",
     "resourcesTitle": "መርጃዎች",
     "legalTitle": "ህጋዊ",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "ድጋፍ",
     "cookies": "ኩኪዎች",
-    "description": "በእውነተኛ ጊዜ የአፍሪካን የአክሲዮን ገበያዎች ለመከታተል የማጣቀሻ መድረክ።",
     "madeWith": "ጋር የተሰራ",
     "forAfrica": "ለአፍሪካ",
     "allRightsReserved": "ሁሉም መብቶች የተጠበቁ ናቸው።",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "ለአሁን የተጠቃሚውን መታወቂያ ማወቅ አለብህ።"
   },
   "hero": {
-    "liveData": "የእውነተኛ ጊዜ ውሂብ",
     "title": "የሚለውን ያስሱ",
     "subtitle": "ከአፍሪካ",
-    "description": "የአፍሪካ የፋይናንስ ገበያዎችን ለመከታተል የማጣቀሻ መድረክ. ኢንዴክሶች፣ አክሲዮኖች፣ ምንዛሬዎች እና ሸቀጦች በእውነተኛ ጊዜ።",
     "cta": "ገበያዎቹን ያስሱ",
     "exchanges": "የአፍሪካ ስኮላርሺፕ",
-    "countries": "የተሸፈኑ አገሮች",
-    "assets": "ንብረቶች ተከታትለዋል።"
+    "countries": "የተሸፈኑ አገሮች"
   },
   "tradingChart": {
     "screenshot": "ቅጽበታዊ ገጽ እይታ",

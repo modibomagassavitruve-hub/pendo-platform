@@ -442,7 +442,6 @@
     "terms": "Usoro Ojiji",
     "privacy": "Iwu Nzuzo",
     "autoCollection": "Nchịkọta akpaghị aka nke ahịa ego Afrika",
-    "backendConnected": "Backend jikọrọ",
     "productTitle": "Ngwaahịa",
     "resourcesTitle": "Akụrụngwa",
     "legalTitle": "Iwu",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Nkwado",
     "cookies": "Kuki",
-    "description": "Ntụaka ikpo okwu maka nsuso ngwaahịa ngwaahịa Africa ozugbo.",
     "madeWith": "Ejiri ya mee ya",
     "forAfrica": "maka Africa",
     "allRightsReserved": "Ikike niile echekwabara",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Maka ugbu a, ịkwesịrị ịma ID onye ọrụ."
   },
   "hero": {
-    "liveData": "Ezigbo oge data",
     "title": "Nyochaa ihe",
     "subtitle": "si Africa",
-    "description": "Usoro ntụaka maka nyochaa ahịa ego Africa. Indices, ebuka, ego na ngwa ahịa na ozugbo.",
     "cta": "Nyochaa ahịa ndị ahụ",
     "exchanges": "scholarships nke Africa",
-    "countries": "Mba ndị kpuchiri ekpuchi",
-    "assets": "Esorola akụ"
+    "countries": "Mba ndị kpuchiri ekpuchi"
   },
   "tradingChart": {
     "screenshot": "nseta ihuenyo",

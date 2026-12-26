@@ -442,7 +442,6 @@
     "terms": "Gebruiksvoorwaardes",
     "privacy": "Privaatheidsbeleid",
     "autoCollection": "Outomatiese versameling van Afrika finansiële markte",
-    "backendConnected": "Backend gekoppel",
     "productTitle": "Produk",
     "resourcesTitle": "Hulpbronne",
     "legalTitle": "Wettig",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Ondersteuning",
     "cookies": "Koekies",
-    "description": "Die verwysingsplatform om Afrika-aandelemarkte intyds op te spoor.",
     "madeWith": "Gemaak met",
     "forAfrica": "vir Afrika",
     "allRightsReserved": "Alle regte voorbehou",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Vir nou moet jy die gebruiker se ID ken."
   },
   "hero": {
-    "liveData": "Intydse data",
     "title": "Verken die",
     "subtitle": "uit Afrika",
-    "description": "Die verwysingsplatform vir die monitering van finansiële markte in Afrika. Indekse, aandele, geldeenhede en kommoditeite in reële tyd.",
     "cta": "Verken die markte",
     "exchanges": "Afrikaanse beurse",
-    "countries": "Lande gedek",
-    "assets": "Bates nagespoor"
+    "countries": "Lande gedek"
   },
   "tradingChart": {
     "screenshot": "Skermskoot",

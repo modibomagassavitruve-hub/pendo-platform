@@ -442,7 +442,6 @@
     "terms": "Imiqathango yokusetyenziswa",
     "privacy": "Umgaqo-nkqubo wabucala",
     "autoCollection": "Ukuqokelelwa ngokuzenzekelayo kweentengiso zezemali zase-Afrika",
-    "backendConnected": "I-backend iqhagamshelwe",
     "productTitle": "Imveliso",
     "resourcesTitle": "Izibonelelo",
     "legalTitle": "Ezomthetho",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Inkxaso",
     "cookies": "Iikuki",
-    "description": "Iqonga lereferensi yokulandelela iimarike zemasheya zaseAfrika ngexesha langempela.",
     "madeWith": "Yenziwe nge",
     "forAfrica": "yeAfrika",
     "allRightsReserved": "Onke Amalungelo Agciniwe",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Okwangoku, kufuneka wazi i-ID yomsebenzisi."
   },
   "hero": {
-    "liveData": "Idatha yexesha langempela",
     "title": "Phonononga i",
     "subtitle": "evela eAfrika",
-    "description": "Iqonga lereferensi yokubeka iliso kwiimarike zezimali zase-Afrika. Izalathisi, izitokhwe, iimali kunye nezinto ezithengiswayo ngexesha langempela.",
     "cta": "Phonononga iimarike",
     "exchanges": "Izifundo zaseAfrika",
-    "countries": "Amazwe akhuselweyo",
-    "assets": "Ii-asethi zilandelelwe"
+    "countries": "Amazwe akhuselweyo"
   },
   "tradingChart": {
     "screenshot": "Umfanekiso wekhusi",

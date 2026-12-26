@@ -278,7 +278,7 @@ export const AFRICAN_EXCHANGES = {
   nse_ke: {
     id: 'nse_ke',
     code: 'NSE',
-    name: 'NSE 20',
+    name: 'NSE All Share',
     fullName: 'Nairobi Securities Exchange PLC',
     country: 'Kenya',
     countryCode: 'KE',
@@ -317,10 +317,10 @@ export const AFRICAN_EXCHANGES = {
     mechanism: 'Continu (ATS)',
     settlement: 'T+3',
 
-    primaryIndex: { code: 'NSE20', name: 'NSE 20 Share Index' },
+    primaryIndex: { code: 'NASI', name: 'NSE All Share Index' },
     indices: [
-      { code: 'NASI', name: 'All Share Index' },
-      { code: 'NSE20', name: 'NSE 20', primary: true },
+      { code: 'NASI', name: 'All Share Index', primary: true },
+      { code: 'NSE20', name: 'NSE 20' },
       { code: 'NSE25', name: 'NSE 25' }
     ],
 

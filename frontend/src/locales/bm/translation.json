@@ -442,7 +442,6 @@
     "terms": "Baarakɛcogo",
     "privacy": "Gundola",
     "autoCollection": "Afiriki ka wariko jagokow lajɛ kɛcogo la",
-    "backendConnected": "Backend tun bɛ jɛɲɔgɔnya la",
     "productTitle": "Product",
     "resourcesTitle": "Resources",
     "legalTitle": "Legal",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Support",
     "cookies": "Cookies",
-    "description": "The reference platform for tracking African stock markets in real time.",
     "madeWith": "Made with",
     "forAfrica": "for Africa",
     "allRightsReserved": "All rights reserved",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "For now, you need to know the user's ID."
   },
   "hero": {
-    "liveData": "Donanw minnu bɛ kɛ waati yɛrɛ la",
     "title": "Sɛgɛsɛgɛli kɛ",
     "subtitle": "ka bɔ Afiriki",
-    "description": "Afiriki wariko suguyaw kɔlɔsili yɔrɔ min bɛ tali kɛ a la. Indices, stocks, wari ani jagofɛnw waati yɛrɛ la.",
     "cta": "Aw ye suguw sɛgɛsɛgɛ",
     "exchanges": "Farafinna ka lakɔlisobɔsira",
-    "countries": "Jamana minnu bɛ dabɔ",
-    "assets": "Nafolo minnu bɛ tugu ɲɔgɔn kɔ"
+    "countries": "Jamana minnu bɛ dabɔ"
   },
   "tradingChart": {
     "screenshot": "Screenshot",

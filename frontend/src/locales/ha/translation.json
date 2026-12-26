@@ -442,7 +442,6 @@
     "terms": "Sharuɗɗan amfani",
     "privacy": "Manufar sirri",
     "autoCollection": "Tattara kasuwannin kuɗi na Afirka ta atomatik",
-    "backendConnected": "An haɗa backend",
     "productTitle": "Samfura",
     "resourcesTitle": "Albarkatu",
     "legalTitle": "Shari'a",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Taimako",
     "cookies": "Kukis",
-    "description": "Dandalin tunani don bin diddigin kasuwannin hannayen jari na Afirka a ainihin lokacin.",
     "madeWith": "Anyi da",
     "forAfrica": "ga Afirka",
     "allRightsReserved": "An kiyaye duk haƙƙoƙi",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "A yanzu, kuna buƙatar sanin ID ɗin mai amfani."
   },
   "hero": {
-    "liveData": "Real-time data",
     "title": "Bincika abubuwan",
     "subtitle": "daga Afirka",
-    "description": "Dandalin tunani don sa ido kan kasuwannin hada-hadar kudi na Afirka. Fihirisa, hannun jari, agogo da kayayyaki a ainihin lokacin.",
     "cta": "Bincika kasuwanni",
     "exchanges": "Guraben karatu na Afirka",
-    "countries": "Kasashen da aka rufe",
-    "assets": "Ana bin kadara"
+    "countries": "Kasashen da aka rufe"
   },
   "tradingChart": {
     "screenshot": "Hoton hoto",

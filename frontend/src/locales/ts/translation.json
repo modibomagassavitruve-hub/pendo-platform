@@ -442,7 +442,6 @@
     "terms": "Minongonoko yo tirhisa",
     "privacy": "Pholisi ya vuhlayiseki",
     "autoCollection": "Nhlengeletano wa ku tisungula ka makete ya mali ya Afrika",
-    "backendConnected": "Backend yi hlanganisiwile",
     "productTitle": "Product",
     "resourcesTitle": "Resources",
     "legalTitle": "Legal",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Support",
     "cookies": "Cookies",
-    "description": "The reference platform for tracking African stock markets in real time.",
     "madeWith": "Made with",
     "forAfrica": "for Africa",
     "allRightsReserved": "All rights reserved",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "For now, you need to know the user's ID."
   },
   "hero": {
-    "liveData": "Data ya nkarhi wa xiviri",
     "title": "Kambisisa swilo leswi",
     "subtitle": "ku suka eAfrika",
-    "description": "Pulatifomo ya ndzavisiso yo veka tihlo eka timakete ta timali ta Afrika. Ti-indices, switoko, timali na swixavisiwa hi nkarhi wa xiviri.",
     "cta": "Kambisisa timakete",
     "exchanges": "Swikolodo swa Afrika",
-    "countries": "Matiko lama katsiweke",
-    "assets": "Nhundzu leyi landzelerisiweke"
+    "countries": "Matiko lama katsiweke"
   },
   "tradingChart": {
     "screenshot": "Screenshot",

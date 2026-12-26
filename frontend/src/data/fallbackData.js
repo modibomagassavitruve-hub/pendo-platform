@@ -9,7 +9,7 @@ export const FALLBACK_MARKETS = [
   unavailable('masi', 'MASI', 'Maroc', 'MAD', 'Casablanca Stock Exchange'),
   unavailable('nse_ng', 'NGX All Share', 'Nigeria', 'NGN', 'Nigerian Exchange Group'),
   unavailable('egx', 'EGX 30', 'Égypte', 'EGP', 'Egyptian Exchange'),
-  unavailable('nse_ke', 'NSE 20', 'Kenya', 'KES', 'Nairobi Securities Exchange'),
+  unavailable('nse_ke', 'NSE All Share', 'Kenya', 'KES', 'Nairobi Securities Exchange'),
   unavailable('brvm', 'BRVM Composite', 'UEMOA', 'XOF', 'BRVM'),
   unavailable('gse', 'GSE Composite', 'Ghana', 'GHS', 'Ghana Stock Exchange'),
   unavailable('bse', 'BSE DCI', 'Botswana', 'BWP', 'Botswana Stock Exchange'),

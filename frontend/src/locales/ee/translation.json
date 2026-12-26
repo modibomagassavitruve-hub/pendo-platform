@@ -442,7 +442,6 @@
     "terms": "Zazã ƒe sewo",
     "privacy": "Ðoɖowɔɖi ɣaɣlawo",
     "autoCollection": "Afrika ƒe gadzikpɔƒe nyatakakawo ƒe ƒuƒoƒo ŋutɔŋutɔ",
-    "backendConnected": "Wotsɔ backend ku ɖe eŋu",
     "productTitle": "Nu si wowɔ",
     "resourcesTitle": "Nunɔamesiwo",
     "legalTitle": "Le senu",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "De megbe",
     "cookies": "Kukiwo",
-    "description": "Nufiame mɔnu si dzi woato alé ŋku ɖe Afrika ƒe asitsaƒewo ŋu le ɣeyiɣi ŋutɔŋutɔ me.",
     "madeWith": "Wowɔe kple",
     "forAfrica": "na Afrika",
     "allRightsReserved": "Gomenɔamesiwo katã le esi",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Fifia la, ele be nànya zãla la ƒe ID."
   },
   "hero": {
-    "liveData": "Nyatakaka siwo woxɔna le ɣeyiɣi ŋutɔŋutɔ me",
     "title": "Dzro nu me le...",
     "subtitle": "tso Afrika",
-    "description": "Nufiamemɔnu si dzi woato alé ŋku ɖe Afrika ƒe ganyawo ƒe asiwo ŋu. Indices, stocks, ga kple adzɔnuwo le ɣeyiɣi ŋutɔŋutɔ me.",
     "cta": "Dzro asiwo me",
     "exchanges": "Afrikatɔwo ƒe ɖaseɖigbalẽwo",
-    "countries": "Dukɔ siwo ŋu woƒo nu tsoe",
-    "assets": "Nusiwo wotsɔ léa ŋku ɖe nunɔamesiwo ŋu"
+    "countries": "Dukɔ siwo ŋu woƒo nu tsoe"
   },
   "tradingChart": {
     "screenshot": "Screenshot ƒe nɔnɔmetata",

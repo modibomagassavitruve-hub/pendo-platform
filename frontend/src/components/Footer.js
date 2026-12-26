@@ -137,7 +137,7 @@ const Footer = ({ apiStatus }) => {
                 }}
               />
               {apiStatus?.connected
-                ? t('footer.backendConnected', 'Connecté en temps réel')
+                ? t('footer.backendConnected')
                 : t('footer.demoMode', 'Mode démonstration')}
             </div>
 

@@ -442,7 +442,6 @@
     "terms": "Melawana ya tiriso",
     "privacy": "Pholisi ya sephiri",
     "autoCollection": "Kokobanyetso ya boithaopi ya mmaraka a madi a Afrika",
-    "backendConnected": "Backend e gokagantswe",
     "productTitle": "Kungo",
     "resourcesTitle": "Metswedithuso",
     "legalTitle": "Semolao",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Tshegetso",
     "cookies": "Dikhuki",
-    "description": "Sethala sa tshupiso sa go latedisa mebaraka ya dithoto ya Aforika ka nako ya mmatota.",
     "madeWith": "E dirilwe ka",
     "forAfrica": "go Aforika",
     "allRightsReserved": "Ditshwanelo tsotlhe di beilwe",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Gone jaanong, o tlhoka go itse ID ya modirisi."
   },
   "hero": {
-    "liveData": "Tshedimosetso ya nako ya mmatota",
     "title": "Batlisisa",
     "subtitle": "go tswa Aforika",
-    "description": "Sethala sa tshupiso sa go ela tlhoko mebaraka ya matlole ya Aforika. Ditshupane, disetoko, madi le dithoto ka nako ya nnete.",
     "cta": "Batlisisa mebaraka",
     "exchanges": "Dithuso tsa dithuto tsa Aforika",
-    "countries": "Dinaga tse di akareditsweng",
-    "assets": "Dithoto di latedisiwa"
+    "countries": "Dinaga tse di akareditsweng"
   },
   "tradingChart": {
     "screenshot": "Setshwantsho sa sekerini",

@@ -442,7 +442,6 @@
     "terms": "Melawana ya tshebediso",
     "privacy": "Pholisi ya sephiri",
     "autoCollection": "Pokello ea boitsamaiso ea mmaraka a lichelete a Afrika",
-    "backendConnected": "Backend e hokahane",
     "productTitle": "Sehlahisoa",
     "resourcesTitle": "Lisebelisoa",
     "legalTitle": "Ea molao",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Tšehetso",
     "cookies": "Li-cookie",
-    "description": "Sethala sa litšupiso sa ho latedisa mebaraka ya setoko sa Afrika ka nako ya nnete.",
     "madeWith": "E entsoe ka",
     "forAfrica": "bakeng sa Afrika",
     "allRightsReserved": "Litokelo tsohle li sirelelitsoe",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Hajoale, o hloka ho tseba ID ea mosebelisi."
   },
   "hero": {
-    "liveData": "Lintlha tsa nako ea sebele",
     "title": "Explore the",
     "subtitle": "ho tsoa Afrika",
-    "description": "Sethala sa litšupiso bakeng sa ho beha leihlo mebaraka ea lichelete ea Afrika. Li-indices, li-stock, lichelete le thepa ka nako ea nnete.",
     "cta": "Hlahloba limmaraka",
     "exchanges": "Lithuto tsa Afrika",
-    "countries": "Linaha tse koahetsoeng",
-    "assets": "Matlotlo a lateloa"
+    "countries": "Linaha tse koahetsoeng"
   },
   "tradingChart": {
     "screenshot": "Setšoantšo sa skrini",

@@ -129,7 +129,7 @@ const MarketsTab = ({ markets, lastUpdate, apiStatus, openAdmin }) => {
                 letterSpacing: '-0.025em',
                 lineHeight: 1.1,
               }}>
-                {stats.total} marchés, <em>{t('markets.realTime', 'en temps réel')}.</em>
+                {stats.total} marchés, <em>{t('markets.realTime')}.</em>
               </h2>
               {lastUpdate && (
                 <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--ink-mute)', marginTop: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>

@@ -7,7 +7,7 @@ import { Loader2, AlertCircle, TrendingUp, TrendingDown } from 'lucide-react';
 import logger from '../utils/logger';
 
 // Durée de chaque période, en jours
-const PERIOD_DAYS = { '1D': 1, '1W': 7, '1M': 31, '3M': 92, '6M': 183, '1Y': 366, '5Y': 1827 };
+const PERIOD_DAYS = { '1D': 1, '1W': 7, '1M': 31, '3M': 92, '6M': 183, '1Y': 366, '5Y': 1827, MAX: Infinity };
 
 /** Évolution réelle d'un indice : clôtures relevées par PENDO, sans valeur simulée. */
 const StockChart = ({ marketId }) => {
@@ -77,6 +77,7 @@ const StockChart = ({ marketId }) => {
       case '3M':
       case '6M': return date.toLocaleDateString(locale, { day: '2-digit', month: 'short' });
       case '1Y': return date.toLocaleDateString(locale, { month: 'short', year: '2-digit' });
+      case 'MAX':
       case '5Y': return date.toLocaleDateString(locale, { month: 'short', year: 'numeric' });
       default: return date.toLocaleDateString(locale);
     }
@@ -110,7 +111,8 @@ const StockChart = ({ marketId }) => {
     { value: '3M', label: t('chart.3m') },
     { value: '6M', label: t('chart.6m') },
     { value: '1Y', label: t('chart.1y') },
-    { value: '5Y', label: t('chart.5y') }
+    { value: '5Y', label: t('chart.5y') },
+    { value: 'MAX', label: t('chart.max') }
   ];
 
   // Les périodes plus longues que l'historique disponible montreraient toutes la même courbe : masquées

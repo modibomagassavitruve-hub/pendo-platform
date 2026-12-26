@@ -4,14 +4,14 @@
     "subtitle": "Africa's first platform dedicated to financial markets"
   },
   "hero": {
-    "liveData": "Real-time data",
+    "liveData": "Actual prices, dated and sourced",
     "title": "Explore the",
     "subtitle": "of Africa",
-    "description": "The reference platform for tracking African financial markets. Indices, stocks, currencies and commodities in real time.",
+    "description": "The reference platform for tracking African financial markets. Indices, stocks, currencies and commodities, with actual, dated prices.",
     "cta": "Explore markets",
     "exchanges": "African exchanges",
     "countries": "Countries covered",
-    "assets": "Assets tracked"
+    "brvmStocks": "BRVM stocks tracked"
   },
   "navigation": {
     "dashboard": "Dashboard",
@@ -561,7 +561,7 @@
     "terms": "Terms of Use",
     "privacy": "Privacy Policy",
     "autoCollection": "Automatic collection of African financial markets",
-    "backendConnected": "Backend connected",
+    "backendConnected": "Prices available",
     "demoMode": "Prices unavailable",
     "productTitle": "Product",
     "resourcesTitle": "Resources",
@@ -575,7 +575,7 @@
     "faq": "FAQ",
     "support": "Support",
     "cookies": "Cookies",
-    "description": "The reference platform for tracking African stock markets in real time.",
+    "description": "The reference platform for tracking African stock markets, with actual, dated prices.",
     "madeWith": "Made with",
     "forAfrica": "for Africa",
     "allRightsReserved": "All rights reserved",
@@ -898,7 +898,7 @@
     "legendActiveExchanges": "Legend of exchanges ({{count}} active):",
     "africanMarkets": "African Markets",
     "quickChart": "Quick Chart",
-    "realTime": "in real time"
+    "realTime": "actual, dated prices"
   },
   "chart": {
     "priceEvolution": "Price evolution",
@@ -921,7 +921,8 @@
     "noIntraday": "No intraday prices for this index: only the close is available.",
     "firstReading": "First reading",
     "realReadings": "Actual closes recorded since {{date}} · Source: {{source}}",
-    "estimate": "estimate"
+    "estimate": "estimate",
+    "max": "Max"
   },
   "card": {
     "open": "Open",

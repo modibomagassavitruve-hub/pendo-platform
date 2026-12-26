@@ -442,7 +442,6 @@
     "terms": "Imibandela yokusetshenziswa",
     "privacy": "Inqubomgomo yobumfihlo",
     "autoCollection": "Ukuqoqwa ngokuzenzakalelayo kwezimakethe zezimali zase-Afrika",
-    "backendConnected": "I-backend ixhunyiwe",
     "productTitle": "Umkhiqizo",
     "resourcesTitle": "Izinsiza",
     "legalTitle": "Okusemthethweni",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Ukusekela",
     "cookies": "Amakhukhi",
-    "description": "Inkundla yereferensi yokulandelela izimakethe zamasheya zase-Afrika ngesikhathi sangempela.",
     "madeWith": "Kwenziwe nge",
     "forAfrica": "okwe-Afrika",
     "allRightsReserved": "Wonke Amalungelo Agodliwe",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Okwamanje, udinga ukwazi i-ID yomsebenzisi."
   },
   "hero": {
-    "liveData": "Idatha yesikhathi sangempela",
     "title": "Hlola i-",
     "subtitle": "e-Afrika",
-    "description": "Inkundla eyinkomba yokuqapha izimakethe zezimali zase-Afrika. Izinkomba, amasheya, izimali kanye nezimpahla ngesikhathi sangempela.",
     "cta": "Hlola izimakethe",
     "exchanges": "Izifundo zase-Afrika",
-    "countries": "Amazwe ahlanganisiwe",
-    "assets": "Amafa alandelelwe"
+    "countries": "Amazwe ahlanganisiwe"
   },
   "tradingChart": {
     "screenshot": "Isithombe-skrini",

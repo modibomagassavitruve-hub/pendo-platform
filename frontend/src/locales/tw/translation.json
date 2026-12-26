@@ -442,7 +442,6 @@
     "terms": "Nhyehyɛe a wɔde di dwuma",
     "privacy": "Ahintasɛm nhyehyɛe",
     "autoCollection": "Nea wɔaboa ano boa ano Afrika sikasɛm gua",
-    "backendConnected": "Wɔaka backend",
     "productTitle": "Adwadeɛ",
     "resourcesTitle": "Akadeɛ",
     "legalTitle": "Mmara mu",
@@ -455,7 +454,6 @@
     "faq": "FAQ",
     "support": "Mmoa",
     "cookies": "Kuki a wɔde yɛ nneɛma",
-    "description": "Nhwehwɛmu kwan a wɔfa so di Afrika sikakorabea ahorow akyi wɔ bere ankasa mu.",
     "madeWith": "Wɔde ayɛ",
     "forAfrica": "ma Afrika",
     "allRightsReserved": "Hokwan ahorow nyinaa wɔ hɔ",
@@ -1025,14 +1023,11 @@
     "howToFindHelp": "Mprempren de, ɛsɛ sɛ wuhu nea ɔde di dwuma no ID."
   },
   "hero": {
-    "liveData": "Bere ankasa mu data",
     "title": "Hwehwɛ nneɛma mu",
     "subtitle": "efi Afrika",
-    "description": "Nhwehwɛmubea a wɔde hwɛ Afrika sikasɛm mu gua ahorow so. Indices, stocks, sika ne nneɛma a wɔde di dwuma wɔ bere ankasa mu.",
     "cta": "Hwehwɛ gua ahorow no mu",
     "exchanges": "Afrikafo sika a wɔde ma wɔ adesua mu",
-    "countries": "Aman a wɔaka ho asɛm",
-    "assets": "Agyapade a wɔadi akyi"
+    "countries": "Aman a wɔaka ho asɛm"
   },
   "tradingChart": {
     "screenshot": "Screenshot a wɔde kyerɛw nsɛm",
