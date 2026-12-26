@@ -45,7 +45,7 @@ const CountryEconomy = ({ exchangeId, countryCode }) => {
     { key: 'population', label: t('economy.population', 'Population'), render: (v) => compact(v, locale) },
   ];
 
-  const fcCols = forecast ? ['gdpGrowth', 'inflation'].flatMap((k) => forecast.years.map((y) => ({ k, y })))
+  const fcCols = forecast ? ['gdpGrowth', 'inflation'].map((k) => ({ k, y: forecast.years[forecast.years.length - 1] }))
     .filter(({ k, y }) => forecast.countries.some((c) => c[k][y] != null)) : [];
   const fcFor = (code, k, y) => { const c = forecast.countries.find((x) => x.code === code); return c ? c[k][y] : null; };
 
