@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Míaƒe nya",
-    "subtitle": "Afrika ƒe gɔmedzedze gbãtɔ si na mɔnukpɔkpɔ be woaɖo ga ɖe Afrika ƒe gasiwo me bɔbɔe, le ɣeyiɣi ɖeka me kple dɔwɔnu nyuitɔwo katã.",
     "mission": {
       "title": "Míaƒe Dɔdeasi",
       "description1": "PENDO le tɔtrɔ dzem le mɔnukpɔkpɔ si woate ŋu akpɔ ɖe Afrika ƒe gasiwo ŋu to gɔmedzedze yeye, si woate ŋu azã eye wòli ke la nana gaɖoɖola ɖesiaɖe.",
       "description2": "Míele gaɖoɖo wɔm be wòanɔ bɔbɔe le Afrika to mɔnukpɔkpɔ nana ame sia ame be woakpɔ mɔnukpɔkpɔwo le Afrika ƒe gasiwo dzi, tso Lagos yi Johannesburg, to Abidjan kple Nairobi."
     },
-    "stats": {
-      "markets": "Afrika ƒe asiwo",
-      "stocks": "Ga siwo li",
-      "support": "Kpekpeɖeŋu na asitsalawo",
-      "countries": "Afrika ƒe dukɔwo"
-    },
     "features": {
       "title": "Míaƒe Nɔnɔmewo",
       "panAfrican": {
-        "title": "Afrika Blibo la",
-        "description": "Kpɔ mɔnukpɔkpɔ be nàyi Afrika ƒe gasi gãtɔ 7+ tso gɔmedzedze ɖeka dzi"
-      },
-      "realtime": {
-        "title": "Nyatakaka le Ɣeyiɣi Ɖeka Me",
-        "description": "Homewo siwo woyea yeye le ɣeyiɣi ɖeka me be nàwɔ nyametsotso nyuitɔwo"
+        "title": "Afrika Blibo la"
       },
       "secure": {
         "title": "Dedinɔnɔ Gãtɔ Kekeake",

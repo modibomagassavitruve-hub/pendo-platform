@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Nezvatedu?",
-    "subtitle": "Chikuva chekutanga che-pan-African chinobvumira kudyara mari nyore mumisika yemasheya eAfrica, nenguva chaiyo uye nezvese zviriwo zvekuita.",
     "mission": {
       "title": "Chinangwa Chedu",
       "description1": "PENDO inoshandura kuwana misika yemari yeAfrica nekupa chikuva chemazuva ano, chinowanikwa uye chakachengeteka kune vese vanodyara mari.",
       "description2": "Tiri kuita democracy yekudyara mari muAfrica nekubvumira munhu wese kuwana mikana yemasheya eAfrica, kubva kuLagos kuenda kuJohannesburg, kupfuura neAbidjan neNairobi."
     },
-    "stats": {
-      "markets": "Misika yeAfrica",
-      "stocks": "Masheya aripo",
-      "support": "Rubatsiro rwevatengi",
-      "countries": "Nyika dzeAfrica"
-    },
     "features": {
       "title": "Zvatinopa",
       "panAfrican": {
-        "title": "Kuvhara Pan-African",
-        "description": "Wana misika mikuru 7+ yeAfrica kubva pane imwe chikuva"
-      },
-      "realtime": {
-        "title": "Data Yenguva Chaiyo",
-        "description": "Mitengo yakagadziridzwa nenguva chaiyo kuti uite sarudzo dzakanaka"
+        "title": "Kuvhara Pan-African"
       },
       "secure": {
         "title": "Chengetedzo Yakakwirira",

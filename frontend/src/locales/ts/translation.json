@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Mayelana na hina",
-    "subtitle": "Xiteji xa nkoka xa Afrika lexi yimisiweke eka swiikhiti swa mali, lexi pfumelelaka ku tshama mali hi ku olova eka swiikhiti swa Afrika, hi nkarhi wa sweswi naswona hi switirhisiwa hinkwaswo swa swiprofexinali.",
     "mission": {
       "title": "Phetomisso ya Hina",
       "description1": "PENDO yi cinca ndlela yo nghena eka swiikhiti swa mali ya Afrika hikuva yi nyika xiteji xa kisimanjemange, lexi fikelekanaka naswona lexi hlayisekeke eka vona vatshama mali.",
       "description2": "Hi endla leswaku vatshama vamsimeke va kota ku nghena eka minkarhi yo tshama mali eka Afrika hikuva hi pfumelela munhu na munhu ku nghena eka minkarhi yo tshama mali eka swiikhiti swa Afrika, kusuka Lagos kuya Johannesburg, hi ku hundza Abidjan na Nairobi."
     },
-    "stats": {
-      "markets": "Swiikhiti swa Afrika",
-      "stocks": "Swilo leswi nga xavisiwa",
-      "support": "Nseketelo wa vaxavi",
-      "countries": "Matiko ya Afrika"
-    },
     "features": {
       "title": "Swiendliwa swa Hina",
       "panAfrican": {
-        "title": "Ku Avelana ka Afrika Hinkwayo",
-        "description": "Nghena eka swiikhiti swa nkoka swa 7+ swa Afrika kusuka eka xiteji xin'we"
-      },
-      "realtime": {
-        "title": "Datha ya Nkarhi wa Sweswi",
-        "description": "Tinxavo leti pfuxetiwaka hi nkarhi wa sweswi ku endla swiboho swo antswa"
+        "title": "Ku Avelana ka Afrika Hinkwayo"
       },
       "secure": {
         "title": "Vuhlayiseki bya le Henhla",

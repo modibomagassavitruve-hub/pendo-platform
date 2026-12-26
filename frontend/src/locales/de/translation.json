@@ -577,27 +577,15 @@
   },
   "about": {
     "title": "Über uns",
-    "subtitle": "Die erste panafrikanische Plattform, die es ermöglicht, einfach in afrikanische Aktienmärkte zu investieren, in Echtzeit und mit allen professionellen Tools.",
     "mission": {
       "title": "Unsere Mission",
       "description1": "PENDO revolutioniert den Zugang zu afrikanischen Finanzmärkten durch eine moderne, zugängliche und sichere Plattform für alle Anleger.",
       "description2": "Wir demokratisieren das Investieren in Afrika, indem wir allen den Zugang zu den Möglichkeiten afrikanischer Börsen ermöglichen, von Lagos bis Johannesburg, über Abidjan und Nairobi."
     },
-    "stats": {
-      "markets": "Afrikanische Märkte",
-      "stocks": "Verfügbare Aktien",
-      "support": "Kundensupport",
-      "countries": "Afrikanische Länder"
-    },
     "features": {
       "title": "Unsere Funktionen",
       "panAfrican": {
-        "title": "Panafrikanische Abdeckung",
-        "description": "Zugang zu 7+ großen afrikanischen Börsen von einer einzigen Plattform aus"
-      },
-      "realtime": {
-        "title": "Echtzeitdaten",
-        "description": "In Echtzeit aktualisierte Kurse für die besten Entscheidungen"
+        "title": "Panafrikanische Abdeckung"
       },
       "secure": {
         "title": "Höchste Sicherheit",

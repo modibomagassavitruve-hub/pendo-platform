@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Ɖò mǐ",
-    "subtitle": "Aflika tɔn gbɛtɔ́ ɖagbe ɖò mɛ̀ ɖé kpɔ́ɖó azɔ̃ kúdu Aflika tɔn lɛ́ mɛ, ɖò hwenu zɔ́n mɛ bɔ kpɔ́ɖó wɛ̀n nùwlanwlan lɛ́ zɔ́n",
     "mission": {
       "title": "Mǐtɔn Wɛ̀n",
       "description1": "PENDO wà yí ɖò ɖó azɔ̃ kúdu Aflika tɔn lɛ́ mɛ bó ɖò gbɛtɔ́ yetɔn mɛ ɖé kpɔ́ɖó gbɛ̀tɔ́ zɔ́n lɛ́, nǔ kpɔ́nɖenú kpo xwèdonú ɖò kúdu ɖò lɛ́ zɔ́n.",
       "description2": "Mǐ wà wɛ̀n ɖò mɛ̀ nǔ kpo azɔ̃ Aflika mɛ bó nà mɛ̀ ɖé kpɔ́ɖó nùɖeji azɔ̃lɛ́ Aflika tɔn lɛ́ mɛ, Lagos sín Johannesburg, Abidjan kpo Nairobi."
     },
-    "stats": {
-      "markets": "Azɔ̃lɛ́ Aflika tɔn",
-      "stocks": "Nǔ ɖò azɔ̃ mɛ",
-      "support": "Alɔkpa mɛkúnɔ",
-      "countries": "Aflika tɔn lɛ́"
-    },
     "features": {
       "title": "Mǐtɔn Nǔ Wɛ̀nwɛ̀n",
       "panAfrican": {
-        "title": "Aflika Zɔ́n",
-        "description": "Kpɔ́n azɔ̃lɛ́ Aflika ènɛ́ gbè sín gbɛtɔ́ ɖagbe"
-      },
-      "realtime": {
-        "title": "Nùkplɔnkplɔn Hwenu Zɔ́n",
-        "description": "Atín yíyídó hwenu zɔ́n ɖò mɛ̀ nǔ nyanya wɛ̀n lɛ́"
+        "title": "Aflika Zɔ́n"
       },
       "secure": {
         "title": "Xwèdonú Gbè",

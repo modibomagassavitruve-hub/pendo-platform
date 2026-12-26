@@ -599,27 +599,21 @@
   },
   "about": {
     "title": "Qui sommes-nous ?",
-    "subtitle": "La première plateforme panafricaine permettant d'investir facilement dans les marchés boursiers africains, en temps réel et avec tous les outils professionnels.",
+    "subtitle": "La première plateforme panafricaine permettant d'investir facilement dans les marchés boursiers africains, avec tous les outils professionnels.",
     "mission": {
       "title": "Notre Mission",
       "description1": "PENDO révolutionne l'accès aux marchés financiers africains en offrant une plateforme moderne, accessible et sécurisée pour tous les investisseurs.",
       "description2": "Nous démocratisons l'investissement en Afrique en permettant à chacun d'accéder aux opportunités des bourses africaines, de Lagos à Johannesburg, en passant par Abidjan et Nairobi."
     },
-    "stats": {
-      "markets": "Marchés africains",
-      "stocks": "Actions disponibles",
-      "support": "Support client",
-      "countries": "Pays africains"
-    },
     "features": {
       "title": "Nos Fonctionnalités",
       "panAfrican": {
         "title": "Couverture Panafricaine",
-        "description": "Accédez à 7+ bourses africaines majeures depuis une seule plateforme"
+        "description": "Suivez les bourses africaines depuis une seule plateforme"
       },
       "realtime": {
-        "title": "Données en Temps Réel",
-        "description": "Prix actualisés en temps réel pour prendre les meilleures décisions"
+        "title": "Données réelles et datées",
+        "description": "Devises, or et pétrole en direct. Indices boursiers relevés régulièrement, toujours avec leur date."
       },
       "secure": {
         "title": "Sécurité Maximale",

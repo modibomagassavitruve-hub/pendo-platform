@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Tozali nani?",
-    "subtitle": "Plateforme ya liboso ya panafricaine oyo epesi nzela ya kotya mbongo na bazando ya Afríka, na ntango ya sikawa mpe na bisaleli nionso ya ba professionnels.",
     "mission": {
       "title": "Mission na biso",
       "description1": "PENDO ezali kobongola nzela ya kokɔta na bazando ya mosolo ya Afríka na kopesa plateforme ya sikawa, oyo moto nionso akoki kosalela mpe ya libateli.",
       "description2": "Tozali ko démocratiser kotya mbongo na Afríka na kopesa nzela na moto nyonso ya kokɔta na mabaku ya ba bourses ya Afríka, banda Lagos tii Johannesburg, na nzela ya Abidjan mpe Nairobi."
     },
-    "stats": {
-      "markets": "Bazando ya Afríka",
-      "stocks": "Ba actions oyo ezali",
-      "support": "Support ya client",
-      "countries": "Mikili ya Afríka"
-    },
     "features": {
       "title": "Ba fonctionnalités na biso",
       "panAfrican": {
-        "title": "Couverture ya Pan-Africaine",
-        "description": "Kɔta na ba bourses 7+ ya Afríka banda plateforme moko"
-      },
-      "realtime": {
-        "title": "Ba données na ntango ya sikawa",
-        "description": "Ntalo oyo ebongisamaka na ntango ya sikawa mpo na kozwa bikateli ya malamu"
+        "title": "Couverture ya Pan-Africaine"
       },
       "secure": {
         "title": "Libateli makasi",

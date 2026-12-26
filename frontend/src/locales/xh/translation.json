@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Malunga nathi?",
-    "subtitle": "Iqonga lokuqala le-pan-African elivumela utyalo-mali ngokulula kwiimarike zamasheya ase-Afrika, ngexesha langempela nangazo zonke izixhobo zobuchwepheshe.",
     "mission": {
       "title": "Injongo Yethu",
       "description1": "I-PENDO iguqula ukufikelela kwiimarike zemali zase-Afrika ngokubonelela ngeqonga lale mihla, elifikelelekayo nelikhuselekileyo kubo bonke abatyali-mali.",
       "description2": "Senza inkululeko utyalo-mali e-Afrika ngokuvumela wonke umntu ukufikelela kumathuba eemarike zase-Afrika, ukusuka e-Lagos ukuya e-Johannesburg, udlula e-Abidjan nase-Nairobi."
     },
-    "stats": {
-      "markets": "Iimarike zase-Afrika",
-      "stocks": "Amasheya afumanekayo",
-      "support": "Inkxaso yabathengi",
-      "countries": "Amazwe ase-Afrika"
-    },
     "features": {
       "title": "Iimpawu Zethu",
       "panAfrican": {
-        "title": "Ukugubungela kwe-Pan-African",
-        "description": "Fikelela kwi-7+ yeemarike ezinkulu zase-Afrika ukusuka kwiqonga elinye"
-      },
-      "realtime": {
-        "title": "Idatha Yexesha Langempela",
-        "description": "Amaxabiso ahlaziywe ngexesha langempela ukwenza izigqibo ezingcono"
+        "title": "Ukugubungela kwe-Pan-African"
       },
       "secure": {
         "title": "Ukhuseleko Oluphezulu",

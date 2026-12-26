@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Sisi ni nani?",
-    "subtitle": "Jukwaa la kwanza la Afrika linaloruhusu kuwekeza kwa urahisi katika masoko ya hisa ya Afrika, kwa wakati halisi na kwa zana zote za kitaalamu.",
     "mission": {
       "title": "Dhamira Yetu",
       "description1": "PENDO inaleta mapinduzi katika ufikiaji wa masoko ya kifedha ya Afrika kwa kutoa jukwaa la kisasa, linaloweza kufikiwa na salama kwa wawekezaji wote.",
       "description2": "Tunademokratisha uwekezaji katika Afrika kwa kuruhusu kila mtu kufikia fursa za masoko ya hisa ya Afrika, kutoka Lagos hadi Johannesburg, kupitia Abidjan na Nairobi."
     },
-    "stats": {
-      "markets": "Masoko ya Afrika",
-      "stocks": "Hisa zinazopatikana",
-      "support": "Msaada kwa wateja",
-      "countries": "Nchi za Afrika"
-    },
     "features": {
       "title": "Vipengele Vyetu",
       "panAfrican": {
-        "title": "Ufunikaji wa Afrika Nzima",
-        "description": "Fikia masoko 7+ makubwa ya Afrika kutoka jukwaa moja"
-      },
-      "realtime": {
-        "title": "Data ya Wakati Halisi",
-        "description": "Bei zinazosasishwa kwa wakati halisi ili kufanya maamuzi bora"
+        "title": "Ufunikaji wa Afrika Nzima"
       },
       "secure": {
         "title": "Usalama wa Juu",

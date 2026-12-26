@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Ngaloku",
-    "subtitle": "Lindzawo leyintsandvo ye-Afrika leyenta kube lula kutshalwa kwetimali emaketini etikweletimali e-Afrika, ngaleso sigcondvomshini nangetulu temisebenti yebuchwepheshe.",
     "mission": {
       "title": "Umkhankaso Wetfu",
       "description1": "PENDO igucula indlela yekungena emaketini etikweletimali e-Afrika ngekupha indzawo yesikhatsi, lefikelelekako futsi lephephile kubo bonkhe labatsalwa kwetimali.",
       "description2": "Senta kutshalwa kwetimali e-Afrika kutfolakale bonkhe bantfu ngekuvumela wonkhe umuntfu kutsi angene emathubeni emaketini etikweletimali e-Afrika, kusukela eLagos kuya eJohannesburg, nge-Abidjan ne-Nairobi."
     },
-    "stats": {
-      "markets": "Emakethe e-Afrika",
-      "stocks": "Tikhwama letitfolakala",
-      "support": "Lusito lwalabatsengi",
-      "countries": "Emave e-Afrika"
-    },
     "features": {
       "title": "Tibonelo Tetfu",
       "panAfrican": {
-        "title": "Kumbatwa kwe-Afrika Yonkhana",
-        "description": "Ngena emakhetini lamakhulu lala-7+ e-Afrika ngendzawo yinye"
-      },
-      "realtime": {
-        "title": "Idatha Yaleso Sigcondvomshini",
-        "description": "Tintengo letibuyeketwa ngaleso sigcondvomshini kutewenta tinciniselo letinhle kakhulu"
+        "title": "Kumbatwa kwe-Afrika Yonkhana"
       },
       "secure": {
         "title": "Kuphephela Kwangci",

@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Gbasara Anyị",
-    "subtitle": "Ikpo okwu mbụ nke Africa niile nke na-eme ka ọ dị mfe itinye ego n'ahịa ndị Africa, n'oge ọ bụla na ngwa ọrụ niile.",
     "mission": {
       "title": "Ebumnuche Anyị",
       "description1": "PENDO na-agbanwe ụzọ ịbanye n'ahịa ego Africa site n'inye ikpo okwu ọgbara ọhụrụ, nke dị mfe ịnweta na nke nwere nchekwa maka ndị niile na-etinye ego.",
       "description2": "Anyị na-eme ka itinye ego n'Africa dị mfe site n'inye onye ọ bụla ohere ịbanye n'ohere nke ahịa Africa, site na Lagos ruo Johannesburg, gafee Abidjan na Nairobi."
     },
-    "stats": {
-      "markets": "Ahịa Africa",
-      "stocks": "Oke dị",
-      "support": "Nkwado Ndị Ahịa",
-      "countries": "Mba Africa"
-    },
     "features": {
       "title": "Njirimara Anyị",
       "panAfrican": {
-        "title": "Mkpuchi Africa Niile",
-        "description": "Banye n'ahịa 7+ Africa dị mkpa site n'otu ikpo okwu"
-      },
-      "realtime": {
-        "title": "Data N'oge Ọ bụla",
-        "description": "Ọnụ ahịa emelitere n'oge ọ bụla iji mee mkpebi kacha mma"
+        "title": "Mkpuchi Africa Niile"
       },
       "secure": {
         "title": "Nchekwa Kachasị Elu",

@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Ɛfa yɛn ho",
-    "subtitle": "Dwumadie a edi kan wɔ Afrika nyinaa a ɛma wotumi de wo sika si Afrika aguadi mu ntɛm na wɔde nnwinnade nyinaa",
     "mission": {
       "title": "Yɛn Botae",
       "description1": "PENDO resakra ɔkwan a wobɛfa so akɔ Afrika sika aguadi mu denam dwumadie foforo, a obiara betumi de adi dwuma na ahobanbɔ wom so.",
       "description2": "Yɛma obiara tumi de ne sika si Afrika aguadi mu denam ɔkwan a yɛma wɔkɔ aguadi wɔ Lagos, Johannesburg, Abidjan ne Nairobi so."
     },
-    "stats": {
-      "markets": "Afrika aguadi",
-      "stocks": "Nnwuma a wɔtumi tɔ",
-      "support": "Adetɔfo mmoa",
-      "countries": "Afrika aman"
-    },
     "features": {
       "title": "Yɛn Nnwinnade",
       "panAfrican": {
-        "title": "Afrika Nyinaa Nkabom",
-        "description": "Kɔ Afrika aguadi ahodoɔ 7+ so denam dwumadie baako so"
-      },
-      "realtime": {
-        "title": "Nsɛm A Ɛrekɔ So Seesei",
-        "description": "Ɛbo a wɔasesa seesei a ɛboa wo ma woyɛ gyinasie pa"
+        "title": "Afrika Nyinaa Nkabom"
       },
       "secure": {
         "title": "Ahobanbɔ Kɛse",

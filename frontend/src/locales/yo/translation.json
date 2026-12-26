@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Nípa Wa",
-    "subtitle": "Ẹrọ ayélujára àkọ́kọ́ ti gbogbo Ilẹ̀ Adúláwọ̀ tó jẹ́ kí ó rọrùn láti dókòwò sínú àwọn ọjà títà ní Ilẹ̀ Adúláwọ̀, ní àkókò gidi àti pẹ̀lú gbogbo àwọn irinṣẹ́ àlàfíà.",
     "mission": {
       "title": "Iṣẹ́ Àpáṣẹ Wa",
       "description1": "PENDO ń ṣàtúnṣe ìwọlé sí àwọn ọjà ìnáwó Ilẹ̀ Adúláwọ̀ nípa fífún ni ẹrọ ayélujára ọ̀de òde, tó lè ṣèrànwọ́ àti tó ní ààbò fún gbogbo àwọn olùdókòwò.",
       "description2": "A ń ṣe ìdókòwò ní Ilẹ̀ Adúláwọ̀ láti wà láàárín gbogbo ènìyàn nípa fífún olúkúlùkù ní ààyè láti lò àwọn àǹfààní àwọn ọjà títà Ilẹ̀ Adúláwọ̀, láti Lagos sí Johannesburg, pẹ̀lú Abidjan àti Nairobi."
     },
-    "stats": {
-      "markets": "Àwọn ọjà Ilẹ̀ Adúláwọ̀",
-      "stocks": "Àwọn ìpín tó wà",
-      "support": "Ìrànlọ́wọ́ oníbàárà",
-      "countries": "Àwọn orílẹ̀-èdè Ilẹ̀ Adúláwọ̀"
-    },
     "features": {
       "title": "Àwọn Ẹ̀yà Wa",
       "panAfrican": {
-        "title": "Ìbòrí Gbogbo Ilẹ̀ Adúláwọ̀",
-        "description": "Wọlé sí 7+ àwọn ọjà títà pàtàkì Ilẹ̀ Adúláwọ̀ láti orí ẹrọ ayélujára kan"
-      },
-      "realtime": {
-        "title": "Dátà Ní Àkókò Gidi",
-        "description": "Àwọn owó iye tí a ṣàtúnṣe ní àkókò gidi láti ṣe àwọn ìpinnu tó dára jùlọ"
+        "title": "Ìbòrí Gbogbo Ilẹ̀ Adúláwọ̀"
       },
       "secure": {
         "title": "Ààbò Tó Pọ̀ Jùlọ",

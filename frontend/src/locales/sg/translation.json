@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Tîngö na ë",
-    "subtitle": "Mokanda tî ôko sô âla tî pan-Afrika sô âsengele mbênî âzo tî baka kôbe na amarëse tî Afrika, na lêgë tî kesê na atëne tî kusala gbê.",
     "mission": {
       "title": "Kua Tî Ë",
       "description1": "PENDO âyeke fângö nzönï tî hûnda na amarëse tî kôbe tî Afrika na kê mokanda tî kesê, tî hûnda na fadësö na sueki âla sô gbê zo.",
       "description2": "Ë âyeke sengele âzo gbê tî baka kôbe na Afrika na fâ angbâ tî hûnda na amarëse tî kôbe tî Afrika, tî Lagos tî Johannesburg, na Abidjan na Nairobi."
     },
-    "stats": {
-      "markets": "Amarëse tî Afrika",
-      "stocks": "Angbânga âyeke",
-      "support": "Ndîmë tî âvöndo",
-      "countries": "Akôdörö tî Afrika"
-    },
     "features": {
       "title": "Atëne Tî Ë",
       "panAfrican": {
-        "title": "Mä Tî Pan-Afrika",
-        "description": "Hûnda na amarëse 7+ tî Afrika tî ngû kêtê na mokanda ôko"
-      },
-      "realtime": {
-        "title": "Dongônda Tî Lêgë",
-        "description": "Gbâgbe âfängö na lêgë tî kesê sô baka ndê kusala tî mabïnî"
+        "title": "Mä Tî Pan-Afrika"
       },
       "secure": {
         "title": "Sueki Ngbongô",

@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Mu ntalu eto",
-    "subtitle": "Nzila ya ntete ya Afrika yonso yina kumanisa butula mbongo mu zandu za Afrika, mu ntangu mosi ye matomba ma kisalu ma bankua.",
     "mission": {
       "title": "Lukanu Lueto",
       "description1": "PENDO keti mu kubongisa nzila ya kukota na zandu za mbongo za Afrika mu kuvana nzila ya sika, ya kukota ngolo ye ya nsueki ya batu bonso banvundisi.",
       "description2": "Tuketi mu kuvana lulendo lwa butula mbongo mu Afrika mu kuvana batu bonso kukota na mikini ya zandu za Afrika, tuka Lagos tuka Johannesburg, tuka Abidjan ye Nairobi."
     },
-    "stats": {
-      "markets": "Zandu za Afrika",
-      "stocks": "Mazandu ma kuma",
-      "support": "Lusadisu lwa bankua",
-      "countries": "Makanda ma Afrika"
-    },
     "features": {
       "title": "Mambu meto ma nsalu",
       "panAfrican": {
-        "title": "Kukimina Afrika Yonso",
-        "description": "Kota na zandu za 7+ za ntete za Afrika tuka nzila mosi kaka"
-      },
-      "realtime": {
-        "title": "Mangungu ma Ntangu Mosi",
-        "description": "Mintalu mina vovuka mu ntangu mosi ye dikutulanga kuvanga makini ya malamu"
+        "title": "Kukimina Afrika Yonso"
       },
       "secure": {
         "title": "Nsueki ya Kilu",

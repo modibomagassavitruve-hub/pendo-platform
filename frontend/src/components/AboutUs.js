@@ -1,10 +1,29 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TrendingUp, Users, Globe, Shield, Zap, Award } from 'lucide-react';
 import PendoLogo from './PendoLogo';
+import { API_URL } from '../config';
+import { AFRICAN_EXCHANGES } from '../data/africanExchanges';
+
+const EXCHANGES = Object.values(AFRICAN_EXCHANGES);
+// Un pays par bourse, sauf la BRVM (8 pays de l'UEMOA)
+const COUNTRY_COUNT = EXCHANGES.reduce((n, e) => n + (e.id === 'brvm' ? 8 : 1), 0);
+const namesIn = (region) => EXCHANGES
+  .filter(e => e.region === region)
+  .map(e => (e.fullName.includes('(') ? e.fullName : `${e.fullName} (${e.code})`));
 
 const AboutUs = () => {
   const { t } = useTranslation();
+  const [stockCount, setStockCount] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_URL}/stocks?limit=1`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(r => { if (!cancelled && r?.data?.total) setStockCount(r.data.total); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
 
   const features = [
     { icon: Globe, title: t('about.features.panAfrican.title'), description: t('about.features.panAfrican.description'), color: 'var(--forest)' },
@@ -16,17 +35,16 @@ const AboutUs = () => {
   ];
 
   const stats = [
-    { value: '7+', label: t('about.stats.markets') },
-    { value: '500+', label: t('about.stats.stocks') },
-    { value: '24/7', label: t('about.stats.support') },
-    { value: '54', label: t('about.stats.countries') },
+    { value: EXCHANGES.length, label: t('hero.exchanges') },
+    { value: COUNTRY_COUNT, label: t('hero.countries') },
+    { value: stockCount ?? '—', label: t('hero.brvmStocks') },
   ];
 
   const markets = [
-    { region: t('about.markets.west'), items: ["BRVM (Côte d'Ivoire)", "Nigerian Exchange (NGX)", "Ghana Stock Exchange (GSE)"] },
-    { region: t('about.markets.east'), items: ["Nairobi Securities Exchange (NSE)", "Dar es Salaam Stock Exchange"] },
-    { region: t('about.markets.south'), items: ["Johannesburg Stock Exchange (JSE)"] },
-    { region: t('about.markets.north'), items: ["Egyptian Exchange (EGX)", "Casablanca Stock Exchange"] },
+    { region: t('about.markets.west'), items: namesIn("Afrique de l'Ouest") },
+    { region: t('about.markets.east'), items: namesIn("Afrique de l'Est") },
+    { region: t('about.markets.south'), items: namesIn('Afrique Australe') },
+    { region: t('about.markets.north'), items: namesIn('Afrique du Nord') },
   ];
 
   return (
@@ -66,7 +84,7 @@ const AboutUs = () => {
       {/* Stats */}
       <div style={{ background: 'var(--cream-deep)', padding: '4rem 1rem', borderTop: '1px solid rgba(26,20,16,0.06)', borderBottom: '1px solid rgba(26,20,16,0.06)' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
             {stats.map((stat, index) => (
               <div key={index} style={{ textAlign: 'center' }}>
                 <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, fontSize: 'clamp(2rem,4vw,2.75rem)', color: 'var(--terracotta)', marginBottom: '0.4rem', fontVariantNumeric: 'tabular-nums' }}>

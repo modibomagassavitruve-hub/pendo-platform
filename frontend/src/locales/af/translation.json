@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Oor ons?",
-    "subtitle": "Die eerste pan-Afrika-platform wat maklike belegging in Afrika-aandelemarkten moontlik maak, in reële tyd en met alle professionele gereedskap.",
     "mission": {
       "title": "Ons Missie",
       "description1": "PENDO revolusioneer toegang tot Afrika se finansiële markte deur 'n moderne, toeganklike en veilige platform vir alle beleggers te bied.",
       "description2": "Ons demokratiseer belegging in Afrika deur almal toegang te gee tot geleenthede op Afrika-beurse, van Lagos tot Johannesburg, via Abidjan en Nairobi."
     },
-    "stats": {
-      "markets": "Afrika-markte",
-      "stocks": "Beskikbare aandele",
-      "support": "Kliëntediens",
-      "countries": "Afrika-lande"
-    },
     "features": {
       "title": "Ons Funksies",
       "panAfrican": {
-        "title": "Pan-Afrika-dekking",
-        "description": "Toegang tot 7+ groot Afrika-beurse vanaf een platform"
-      },
-      "realtime": {
-        "title": "Reële tyd data",
-        "description": "Pryse opgedateer in reële tyd om die beste besluite te neem"
+        "title": "Pan-Afrika-dekking"
       },
       "secure": {
         "title": "Maksimum sekuriteit",

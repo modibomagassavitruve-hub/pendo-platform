@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Ka ga rona",
-    "subtitle": "Lefelo la ntlha la pan-Aforika le le dumelang peeletso e e motlhofo mo mmarakeng wa madi wa Aforika, ka nako ya nnete le didiriswa tsotlhe tsa seporofešenale.",
     "mission": {
       "title": "Maikaelelo a rona",
       "description1": "PENDO e fetola tsela ya go fitlhelela mmaraka wa madi wa Aforika ka go tlamela ka lefelo le le mafolofolo, le le fitlhelelwang le le babalesegileng go bapeeletsi botlhe.",
       "description2": "Re dira gore peeletso e nne ya batho botlhe mo Aforika ka go letla mongwe le mongwe go fitlhelela ditšhono mo mmarakeng wa madi wa Aforika, go tloga Lagos go ya Johannesburg, ka Abidjan le Nairobi."
     },
-    "stats": {
-      "markets": "Mmaraka wa Aforika",
-      "stocks": "Dithoto tse di leng teng",
-      "support": "Tshegetso ya bareki",
-      "countries": "Dinaga tsa Aforika"
-    },
     "features": {
       "title": "Didiriswa tsa rona",
       "panAfrican": {
-        "title": "Kakaretso ya Pan-Aforika",
-        "description": "Fitlhelela mmaraka o o kgolo wa Aforika o le 7+ go tswa go lefelo le le lengwe"
-      },
-      "realtime": {
-        "title": "Data ya Nako ya Nnete",
-        "description": "Ditlhotlhwa tse di tokafaditsweng ka nako ya nnete go dira ditshwetso tse di molemo"
+        "title": "Kakaretso ya Pan-Aforika"
       },
       "secure": {
         "title": "Tshireletso e Kgolo",

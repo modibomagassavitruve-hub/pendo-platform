@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Ka rona",
-    "subtitle": "Sethala sa pele sa pan-Afrika se lumellang matsete a bonolo dimmarakeng tsa ditjhelete tsa Afrika, ka nako ya nnete le dibetsa tsohle tsa setsebi.",
     "mission": {
       "title": "Morero wa rona",
       "description1": "PENDO e fetola phihlello ya dimmaraka tsa ditjhelete tsa Afrika ka ho fana ka sethala sa sejoale-joale, se fumanehang le se sireletsehileng bakeng sa babeeletsi bohle.",
       "description2": "Re etsa dimokrathe matsete Afrika ka ho lumella bohle ho fumana menyetla ho li-stock exchanges tsa Afrika, ho tloha Lagos ho ya Johannesburg, ka Abidjan le Nairobi."
     },
-    "stats": {
-      "markets": "Dimmaraka tsa Afrika",
-      "stocks": "Di-stock tse fumanehang",
-      "support": "Tshebeletso ya bareki",
-      "countries": "Dinaha tsa Afrika"
-    },
     "features": {
       "title": "Disebediswa tsa rona",
       "panAfrican": {
-        "title": "Koahelo ya Pan-Afrika",
-        "description": "Fumana di-exchanges tse 7+ tse kgolo tsa Afrika ho tswa sethaleng se le seng"
-      },
-      "realtime": {
-        "title": "Data ya Nako ya Nnete",
-        "description": "Ditheko tse ntjhafaditsweng ka nako ya nnete ho etsa diqeto tse betere"
+        "title": "Koahelo ya Pan-Afrika"
       },
       "secure": {
         "title": "Tshireletso e Phahameng",

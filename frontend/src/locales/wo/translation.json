@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Lan lanu?",
-    "subtitle": "Plateforme bu njëkk bu Afrik yépp bi mu jëkkook ci mën jënd ci marché yu bourse Afrik, ci waxtu bu mat ak ay jumtukaay ñi gën yépp.",
     "mission": {
       "title": "Sunu Mission",
       "description1": "PENDO dafa soppi jël marché yu xaalis yu Afrik ci jëf plateforme bu bees, bu mën a jël ak bu sàkk ngir investisseurs yépp.",
       "description2": "Dañu démocratiser jënd ci Afrik ci mën jël jublu yu bourse Afrik, ci Lagos ba Johannesburg, ci Abidjan ak Nairobi."
     },
-    "stats": {
-      "markets": "Marché yu Afrik",
-      "stocks": "Actions yi mën a jël",
-      "support": "jàppale kiliyaan yi",
-      "countries": "Réew yu Afrik"
-    },
     "features": {
       "title": "Sunu Fonctionnalités",
       "panAfrican": {
-        "title": "Pan-Afrique",
-        "description": "Jël bourse 7+ yu mag yu Afrik ci plateforme bu njëkk"
-      },
-      "realtime": {
-        "title": "Données ci Waxtu bu Mat",
-        "description": "Njëkk yi màggël ci waxtu bu mat ngir àndoo décisions yu gën"
+        "title": "Pan-Afrique"
       },
       "secure": {
         "title": "Sécurité bu Mag",

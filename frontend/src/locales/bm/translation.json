@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "An kan",
-    "subtitle": "Afiriki ka plateforme fɔlɔ min b'a kɛ mɔgɔw bɛ se ka invest kɛ Afiriki marché kan, kɛnɛya la ani ni baara kɛminɛn profesionnel bɛɛ ye.",
     "mission": {
       "title": "An ka Mission",
       "description1": "PENDO b'a la k'a yɛlɛma cogoya la mɔgɔw bɛ se ka don Afiriki nafolo marché la ka plateforme kura, sɔrɔli nɔgɔya ani lakana di investisseur bɛɛ ma.",
       "description2": "An b'a la ka invest kɛ Afiriki la k'a to mɔgɔ bɛɛ bɛ se ka sɔrɔ Afiriki marché seko, ka bɔ Lagos ka taa Johannesburg, ka tɛmɛ Abidjan ani Nairobi."
     },
-    "stats": {
-      "markets": "Afiriki marché",
-      "stocks": "Actions minw bɛ yen",
-      "support": "Client dɛmɛ",
-      "countries": "Afiriki jamana"
-    },
     "features": {
       "title": "An ka Baara kɛminɛn",
       "panAfrican": {
-        "title": "Afiriki bɛɛ Couverture",
-        "description": "Sɔrɔ 7 Afiriki marché babaw la plateforme kelen fɛ"
-      },
-      "realtime": {
-        "title": "Data kɛnɛya la",
-        "description": "Sɔngɔ yɛlɛmani kɛnɛya la walasa ka ɲuman sugandi"
+        "title": "Afiriki bɛɛ Couverture"
       },
       "secure": {
         "title": "Lakana Kosɔbɛ",

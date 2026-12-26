@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Faamde Amen",
-    "subtitle": "Jonde ɓurnde gadano Afrik fof mo yeeɓni jaabugol e luumo Afrik, e sahaa timmoonde e carɗe golle fof.",
     "mission": {
       "title": "Carwal Amen",
       "description1": "PENDO ena waylu naatugol e luumo denndaaje Afrik wonndude jonde hesere, mo heɓata yiyde e mo danndaa e neɗɗo fof jaabɓe.",
       "description2": "Min mbaawi neɗɗo fof yiyde jaabugol e Afrik wonndude biɗtore luumo Afrik, ummoraade e Lagos haa Johannesburg, hakkunde Abidjan e Nairobi."
     },
-    "stats": {
-      "markets": "Luumo Afrik",
-      "stocks": "Pelle heɓɓe",
-      "support": "Wallitorde jaabɓe",
-      "countries": "Leyɗe Afrik"
-    },
     "features": {
       "title": "Mbaadi Amen",
       "panAfrican": {
-        "title": "Daɓɓitinal Afrik Fof",
-        "description": "Naatu e luumo 7+ Afrik seedɗe ummoraade e jonde gooto"
-      },
-      "realtime": {
-        "title": "Keɓe e Sahaa Timmoonde",
-        "description": "Njuɓɓuɗi kesɗitinaaɗi e sahaa timmoonde ngam waɗde suɓaagol ɓurɗo"
+        "title": "Daɓɓitinal Afrik Fof"
       },
       "secure": {
         "title": "Kisal Dañal Mawndo",

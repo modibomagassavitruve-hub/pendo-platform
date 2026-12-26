@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Game da mu",
-    "subtitle": "Dandalin farko na Afirka wanda ke ba ku damar saka hannun jari cikin sauƙi a kasuwannin hannun jari na Afirka, a lokaci na gaskiya tare da kayan aikin ƙwararru.",
     "mission": {
       "title": "Manufar mu",
       "description1": "PENDO tana canza hanyar samun damar shiga kasuwannin kuɗi na Afirka ta hanyar samar da dandali na zamani, mai sauƙin shiga kuma amintacce ga duk masu saka hannun jari.",
       "description2": "Muna dimokuradiyya saka hannun jari a Afirka ta hanyar ba kowa damar samun damammaki a kasuwannin hannun jari na Afirka, daga Lagos zuwa Johannesburg, ta Abidjan da Nairobi."
     },
-    "stats": {
-      "markets": "Kasuwannin Afirka",
-      "stocks": "Hannun jari da ake samu",
-      "support": "Taimakon abokin ciniki",
-      "countries": "Ƙasashen Afirka"
-    },
     "features": {
       "title": "Abubuwan mu",
       "panAfrican": {
-        "title": "Rufin Afirka baki ɗaya",
-        "description": "Sami damar shiga kasuwanni 7+ na Afirka daga dandali ɗaya"
-      },
-      "realtime": {
-        "title": "Bayanan Lokaci na Gaskiya",
-        "description": "Farashin da aka sabunta a lokaci na gaskiya don yanke shawara mafi kyau"
+        "title": "Rufin Afirka baki ɗaya"
       },
       "secure": {
         "title": "Tsaro Mafi Girma",

@@ -477,27 +477,15 @@
   },
   "about": {
     "title": "Mayelana nathi",
-    "subtitle": "Inkundla yokuqala ye-pan-African evumela ukutshalwa kwezimali okulula emakethe yezikweletu zase-Afrika, ngesikhathi esiqondile nangazo zonke izinto zobuchwepheshe.",
     "mission": {
       "title": "Injongo Yethu",
       "description1": "I-PENDO iguqula ukufinyelela kwimimakethe yezimali yase-Afrika ngokunikela ngenkundla yesimanje, efinyelelelekayo nefinyelelelayo kubo bonke abatshalwa kwezimali.",
       "description2": "Senza inkululeko yokutshalwa kwezimali e-Afrika ngokuvumela wonke umuntu ukufinyelela amathuba ezitolo zezikweletu zase-Afrika, kusukela eLagos kuya eJohannesburg, nge-Abidjan neNairobi."
     },
-    "stats": {
-      "markets": "Imimakethe yase-Afrika",
-      "stocks": "Izikweletu ezifumanekayo",
-      "support": "Ukwesekwa kwabathengi",
-      "countries": "Amazwe ase-Afrika"
-    },
     "features": {
       "title": "Izici Zethu",
       "panAfrican": {
-        "title": "Ukugubungela kwe-Pan-African",
-        "description": "Finyelela 7+ izitolo ezinkulu zase-Afrika kusukela kwinkundla eyodwa"
-      },
-      "realtime": {
-        "title": "Idatha Yesikhathi Esiqondile",
-        "description": "Izintengo ezivuselekisiwe ngesikhathi esiqondile ukwenza izinqumo ezihle kakhulu"
+        "title": "Ukugubungela kwe-Pan-African"
       },
       "secure": {
         "title": "Ukuvikeleka Okuphezulu",
