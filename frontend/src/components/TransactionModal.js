@@ -57,12 +57,9 @@ const TransactionModal = ({ isOpen, onClose, onSuccess }) => {
         fetch(`${API_URL}/stocks?limit=100`, { headers }),
         fetch(`${API_URL}/portfolio/summary`, { headers })
       ]);
-      for (const r of [stocksRes, portfolioRes]) {
-        if (!r.ok) throw new Error(`HTTP ${r.status} on ${r.url}`);
-      }
       const stocksData = await stocksRes.json();
       const portfolioData = await portfolioRes.json();
-      if (stocksData.success) setStocks(stocksData.data || []);
+      if (stocksData.success) setStocks(stocksData.data?.stocks || []);
       if (portfolioData.success) setHoldings(portfolioData.data?.holdings || []);
     } catch (err) {
       logger.error('Erreur chargement données:', err);
@@ -109,6 +106,7 @@ const TransactionModal = ({ isOpen, onClose, onSuccess }) => {
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({
           ticker: formData.ticker,
+          companyName: selectedStock?.name || selectedHolding?.stock_name || formData.ticker,
           type,
           quantity: parseFloat(formData.quantity),
           price: parseFloat(formData.price),
@@ -140,6 +138,9 @@ const TransactionModal = ({ isOpen, onClose, onSuccess }) => {
 
   const selectedStock = stocks.find(s => s.ticker === formData.ticker);
   const selectedHolding = holdings.find(h => h.market_id === formData.ticker);
+
+  const typed = searchTerm.trim().toUpperCase();
+  const customTicker = type === 'buy' && /^[A-Z0-9.-]{2,15}$/.test(typed) ? typed : null;
 
   const calculateTotal = () => {
     const quantity = parseFloat(formData.quantity) || 0;
@@ -240,9 +241,6 @@ const TransactionModal = ({ isOpen, onClose, onSuccess }) => {
               placeholder={t('placeholders.searchTickerName')}
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
-              onFocus={() => {
-                if (!searchTerm) { setSearchTerm(' '); setTimeout(() => setSearchTerm(''), 0); }
-              }}
               style={{ ...inputStyle, marginBottom: '0.5rem' }}
             />
 
@@ -253,16 +251,31 @@ const TransactionModal = ({ isOpen, onClose, onSuccess }) => {
                 borderRadius: '10px',
                 maxHeight: '192px', overflowY: 'auto',
               }}>
-                {(searchTerm ? filteredStocks : stocks).slice(0, 10).map(stock => (
+                {(searchTerm ? filteredStocks : stocks).slice(0, 60).map(stock => (
                   <StockOption
                     key={stock.ticker}
                     stock={stock}
                     onSelect={() => {
-                      setFormData({ ...formData, ticker: stock.ticker, price: stock.price || '' });
+                      setFormData({ ...formData, ticker: stock.ticker });
                       setSearchTerm('');
                     }}
                   />
                 ))}
+              </div>
+            )}
+
+            {/* Titre absent de la liste (autre bourse) : saisie libre */}
+            {customTicker && !stocks.some(s => s.ticker === customTicker) && (
+              <button type="button" onClick={() => { setFormData({ ...formData, ticker: customTicker }); setSearchTerm(''); }}
+                style={{ marginTop: '0.5rem', background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--terracotta)', fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '0.82rem' }}>
+                {t('transaction.useTicker', 'Utiliser le code « {{ticker}} »', { ticker: customTicker })}
+              </button>
+            )}
+
+            {formData.ticker && !selectedStock && (
+              <div style={{ marginTop: '0.5rem', padding: '0.75rem 1rem', background: 'var(--cream-deep)', border: '1.5px solid rgba(26,20,16,0.08)', borderRadius: '10px' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.9rem', color: 'var(--ink)' }}>{formData.ticker}</div>
+                <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.75rem', color: 'var(--ink-mute)' }}>{t('transaction.noQuote', 'Pas de cours réel pour ce titre : il restera compté à son prix d’achat.')}</div>
               </div>
             )}
 
@@ -273,18 +286,14 @@ const TransactionModal = ({ isOpen, onClose, onSuccess }) => {
                     <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.9rem', color: 'var(--ink)' }}>{selectedStock.ticker}</div>
                     <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: 'var(--ink-mute)' }}>{selectedStock.name}</div>
                   </div>
-                  {selectedStock.price && (
-                    <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.9rem', color: 'var(--ink)' }}>
-                        {selectedStock.price.toLocaleString(getLocale())} XOF
-                      </div>
-                      {selectedStock.change_percent !== undefined && (
-                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: selectedStock.change_percent >= 0 ? 'var(--forest)' : 'var(--terracotta)' }}>
-                          {selectedStock.change_percent >= 0 ? '+' : ''}{selectedStock.change_percent.toFixed(2)}%
-                        </div>
-                      )}
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.9rem', color: 'var(--ink)' }}>
+                      {selectedStock.lastClose.toLocaleString(getLocale())} XOF
                     </div>
-                  )}
+                    <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.7rem', color: 'var(--ink-mute)' }}>
+                      {t('transaction.lastClose', 'Clôture du {{date}}, à titre indicatif', { date: new Date(`${selectedStock.sessionDate}T12:00:00Z`).toLocaleDateString(getLocale()) })}
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
@@ -325,6 +334,9 @@ const TransactionModal = ({ isOpen, onClose, onSuccess }) => {
                 placeholder="0.00"
                 required
               />
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', color: 'var(--ink-mute)', margin: '0.35rem 0 0' }}>
+                {t('transaction.priceHint', 'Le prix réellement payé ou reçu, en FCFA.')}
+              </p>
             </div>
           </div>
 
@@ -335,6 +347,7 @@ const TransactionModal = ({ isOpen, onClose, onSuccess }) => {
               <input
                 type="date"
                 value={formData.date}
+                max={new Date().toISOString().split('T')[0]}
                 onChange={e => setFormData({ ...formData, date: e.target.value })}
                 style={inputStyle}
               />
@@ -373,14 +386,14 @@ const TransactionModal = ({ isOpen, onClose, onSuccess }) => {
               </div>
               {formData.fees && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: 'var(--ink-mute)' }}>{t('transaction.fees')}:</span>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: 'var(--ink-mute)' }}>{t('transaction.fees')}</span>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--ink-soft)' }}>
                     {parseFloat(formData.fees).toLocaleString(getLocale())} XOF
                   </span>
                 </div>
               )}
               <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.5rem', borderTop: '1.5px solid rgba(26,20,16,0.08)', marginTop: '0.25rem' }}>
-                <span style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: '0.9rem', color: 'var(--ink)' }}>{t('transaction.total')}:</span>
+                <span style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: '0.9rem', color: 'var(--ink)' }}>{t('transaction.total')}</span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '1rem', color: isBuy ? 'var(--terracotta)' : 'var(--forest)' }}>
                   {isBuy ? '-' : '+'}{calculateTotal().toLocaleString(getLocale())} XOF
                 </span>
@@ -459,9 +472,9 @@ const StockOption = ({ stock, onSelect }) => {
         <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.85rem', color: 'var(--ink)' }}>{stock.ticker}</div>
         <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.78rem', color: 'var(--ink-mute)' }}>{stock.name}</div>
       </div>
-      {stock.price && (
-        <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: '0.85rem', color: 'var(--terracotta)' }}>
-          {stock.price.toLocaleString()} XOF
+      {stock.lastClose > 0 && (
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--ink-mute)' }}>
+          {stock.lastClose.toLocaleString(getLocale())} XOF
         </div>
       )}
     </button>

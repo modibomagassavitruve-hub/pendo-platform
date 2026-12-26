@@ -12,7 +12,6 @@ import { exportPortfolioPDF, exportPortfolioExcel, exportTransactionsExcel } fro
 import TransactionModal from './TransactionModal';
 import PortfolioPerformanceChart from './PortfolioPerformanceChart';
 import StopLossManager from './StopLossManager';
-import TechnicalIndicators from './TechnicalIndicators';
 import PositionSizingCalculator from './PositionSizingCalculator';
 import { SkeletonStatGrid, SkeletonChart, SkeletonTable } from './ui/SkeletonLoader';
 import logger from '../utils/logger';
@@ -387,7 +386,6 @@ const PortfolioTabEnhanced = ({ onOpenLogin }) => {
           </div>
           {[
             { icon: AlertCircle, title: 'Stop Loss & Take Profit', content: <StopLossManager /> },
-            { icon: TrendingUp, title: t('portfolio.tradingSection.technicalIndicators'), content: <TechnicalIndicators /> },
             { icon: PieChart, title: t('portfolio.tradingSection.positionCalculator'), content: <PositionSizingCalculator /> },
           ].map(({ icon: Icon, title, content }, i) => (
             <div key={i} style={{ background: 'var(--cream-glow)', border: '1.5px solid rgba(26,20,16,0.08)', borderRadius: 'var(--radius-lg)', padding: '1.5rem' }}>
@@ -441,7 +439,7 @@ const HoldingRow = ({ holding, formatCurrency, formatPercent, t }) => {
             {[
               { label: t('portfolio.quantity'), value: holding.quantity },
               { label: t('portfolio.avgPrice'), value: formatCurrency(holding.average_price) },
-              { label: t('portfolio.currentPrice'), value: formatCurrency(holding.current_price) },
+              { label: t('portfolio.currentPrice'), value: holding.current_price == null ? '—' : formatCurrency(holding.current_price) },
               { label: t('portfolio.value'), value: formatCurrency(holding.current_value) },
             ].map((item, i) => (
               <div key={i}>
@@ -452,6 +450,11 @@ const HoldingRow = ({ holding, formatCurrency, formatPercent, t }) => {
           </div>
         </div>
         <div style={{ textAlign: 'right', flexShrink: 0 }}>
+          {holding.gain_loss == null ? (
+            <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.75rem', color: 'var(--ink-mute)', maxWidth: '11rem' }}>
+              {t('portfolio.noQuote', 'Pas de cours réel : compté au prix d’achat')}
+            </div>
+          ) : (<>
           <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, fontSize: '1.25rem', color: isGain ? 'var(--forest)' : 'var(--terracotta)', fontVariantNumeric: 'tabular-nums' }}>
             {formatCurrency(holding.gain_loss)}
           </div>
@@ -459,6 +462,10 @@ const HoldingRow = ({ holding, formatCurrency, formatPercent, t }) => {
             {isGain ? <ArrowUpRight style={{ width: '0.875rem', height: '0.875rem' }} /> : <ArrowDownRight style={{ width: '0.875rem', height: '0.875rem' }} />}
             {formatPercent(holding.gain_loss_percent)}
           </div>
+          <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.68rem', color: 'var(--ink-mute)' }}>
+            {t('portfolio.closeOf', 'Clôture du {{date}}', { date: new Date(`${holding.price_date}T12:00:00Z`).toLocaleDateString(getLocale()) })}
+          </div>
+          </>)}
         </div>
       </div>
     </div>

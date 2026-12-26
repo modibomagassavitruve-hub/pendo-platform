@@ -77,8 +77,9 @@ const AnalyticsTab = ({ onOpenLogin }) => {
       sectorAllocation[sector].count += 1;
     });
 
-    const topPerformers = [...holdings].sort((a, b) => (b.gain_loss_percent || 0) - (a.gain_loss_percent || 0)).slice(0, 5);
-    const worstPerformers = [...holdings].sort((a, b) => (a.gain_loss_percent || 0) - (b.gain_loss_percent || 0)).slice(0, 5);
+    const priced = holdings.filter(h => h.gain_loss_percent != null);
+    const topPerformers = [...priced].sort((a, b) => (b.gain_loss_percent || 0) - (a.gain_loss_percent || 0)).slice(0, 5);
+    const worstPerformers = [...priced].sort((a, b) => (a.gain_loss_percent || 0) - (b.gain_loss_percent || 0)).slice(0, 5);
 
     return { sectorAllocation, topPerformers, worstPerformers, totalPositions: holdings.length, averageReturn: summary.totalGainLossPercent };
   };

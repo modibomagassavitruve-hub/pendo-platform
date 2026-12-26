@@ -173,7 +173,9 @@
       "technicalIndicators": "Indicateurs Techniques",
       "positionCalculator": "Calculateur de Position"
     },
-    "watchlistHint": "Cliquez sur l’étoile d’une action dans l’onglet Trading pour l’ajouter ici."
+    "watchlistHint": "Cliquez sur l’étoile d’une action dans l’onglet Trading pour l’ajouter ici.",
+    "noQuote": "Pas de cours réel : compté au prix d’achat",
+    "closeOf": "Clôture du {{date}}"
   },
   "opportunities": {
     "title": "Opportunités d'Investissement",
@@ -748,7 +750,11 @@
     "youDontOwn": "Vous ne possédez pas cette action",
     "insufficientQuantity": "Quantité insuffisante. Vous avez {{quantity}} actions.",
     "quantityAvailable": "Quantité disponible:",
-    "actions": "actions"
+    "actions": "actions",
+    "lastClose": "Clôture du {{date}}, à titre indicatif",
+    "useTicker": "Utiliser le code « {{ticker}} »",
+    "noQuote": "Pas de cours réel pour ce titre : il restera compté à son prix d’achat.",
+    "priceHint": "Le prix réellement payé ou reçu, en FCFA."
   },
   "performance": {
     "portfolioPerformance": "Performance du Portefeuille",

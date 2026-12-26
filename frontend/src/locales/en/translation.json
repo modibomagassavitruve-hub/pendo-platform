@@ -173,7 +173,9 @@
       "technicalIndicators": "Technical Indicators",
       "positionCalculator": "Position Calculator"
     },
-    "watchlistHint": "Click the star on a stock in the Trading tab to add it here."
+    "watchlistHint": "Click the star on a stock in the Trading tab to add it here.",
+    "noQuote": "No real price: valued at purchase price",
+    "closeOf": "Close of {{date}}"
   },
   "opportunities": {
     "title": "Investment Opportunities",
@@ -748,7 +750,11 @@
     "youDontOwn": "You don't own this stock",
     "insufficientQuantity": "Insufficient quantity. You have {{quantity}} shares.",
     "quantityAvailable": "Available quantity:",
-    "actions": "shares"
+    "actions": "shares",
+    "lastClose": "Close of {{date}}, for reference",
+    "useTicker": "Use the code “{{ticker}}”",
+    "noQuote": "No real price for this stock: it will stay valued at its purchase price.",
+    "priceHint": "The price actually paid or received, in CFA francs."
   },
   "performance": {
     "portfolioPerformance": "Portfolio Performance",

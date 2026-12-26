@@ -163,7 +163,9 @@
       "technicalIndicators": "المؤشرات الفنية",
       "positionCalculator": "حاسبة المراكز"
     },
-    "watchlistHint": "انقر على النجمة بجانب أي سهم في تبويب التداول لإضافته هنا."
+    "watchlistHint": "انقر على النجمة بجانب أي سهم في تبويب التداول لإضافته هنا.",
+    "noQuote": "لا يوجد سعر حقيقي: محتسب بسعر الشراء",
+    "closeOf": "إغلاق {{date}}"
   },
   "opportunities": {
     "title": "فرص الاستثمار",
@@ -738,7 +740,11 @@
     "youDontOwn": "أنت لا تملك هذا السهم",
     "insufficientQuantity": "كمية غير كافية. لديك {{quantity}} سهم.",
     "quantityAvailable": "الكمية المتاحة:",
-    "actions": "أسهم"
+    "actions": "أسهم",
+    "lastClose": "إغلاق {{date}}، للاسترشاد فقط",
+    "useTicker": "استخدام الرمز «{{ticker}}»",
+    "noQuote": "لا يوجد سعر حقيقي لهذا السهم: سيُحتسب بسعر الشراء.",
+    "priceHint": "السعر المدفوع أو المستلم فعليًا بالفرنك الأفريقي."
   },
   "performance": {
     "portfolioPerformance": "أداء المحفظة",

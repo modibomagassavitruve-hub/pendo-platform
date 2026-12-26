@@ -74,9 +74,9 @@ export const exportPortfolioPDF = async (portfolioData, summary) => {
     holding.stock_name || holding.market_id,
     holding.quantity.toString(),
     formatCurrency(holding.average_price),
-    formatCurrency(holding.current_price),
+    holding.current_price == null ? '—' : formatCurrency(holding.current_price),
     formatCurrency(holding.current_value),
-    `${holding.gain_loss_percent >= 0 ? '+' : ''}${holding.gain_loss_percent.toFixed(2)}%`
+    holding.gain_loss_percent == null ? '—' : `${holding.gain_loss_percent >= 0 ? '+' : ''}${holding.gain_loss_percent.toFixed(2)}%`
   ]);
 
   autoTable(doc, {
@@ -180,6 +180,7 @@ export const exportAnalyticsPDF = async (portfolioSummary, performanceData, time
 
   // Top performers
   const topPerformers = [...holdings]
+    .filter(h => h.gain_loss_percent != null)
     .sort((a, b) => (b.gain_loss_percent || 0) - (a.gain_loss_percent || 0))
     .slice(0, 5);
 
@@ -193,8 +194,8 @@ export const exportAnalyticsPDF = async (portfolioSummary, performanceData, time
       h.market_id,
       h.stock_name || h.market_id,
       formatCurrency(h.current_value),
-      `${h.gain_loss_percent >= 0 ? '+' : ''}${h.gain_loss_percent.toFixed(2)}%`,
-      formatCurrency(h.gain_loss)
+      h.gain_loss_percent == null ? '—' : `${h.gain_loss_percent >= 0 ? '+' : ''}${h.gain_loss_percent.toFixed(2)}%`,
+      h.gain_loss == null ? '—' : formatCurrency(h.gain_loss)
     ]);
 
     autoTable(doc, {
