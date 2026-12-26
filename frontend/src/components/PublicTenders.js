@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { FileText, ExternalLink } from 'lucide-react';
 import { API_URL } from '../config';
 import Flag from './ui/Flag';
+import Icon from './ui/Icon';
+import icons from '../data/iconifyIcons.json';
 
 // Appels d'offres publics ouverts, par pays (source : FreeTender, via le backend PENDO)
 const COUNTRIES = ('DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ '
@@ -62,6 +64,7 @@ const PublicTenders = () => {
       {tenders.slice(0, count).map((x) => (
         <a key={x.url} href={x.url} target="_blank" rel="noopener noreferrer"
           style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.65rem 0', borderTop: '1px solid rgba(26,20,16,0.06)', textDecoration: 'none' }}>
+          <Icon name={icons[x.sector] ? x.sector : 'other'} size={20} color="var(--forest)" />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div dir="auto" style={{ fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '0.86rem', color: 'var(--ink)', lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{x.title}</div>
             <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', color: 'var(--ink-mute)', marginTop: '0.15rem' }}>

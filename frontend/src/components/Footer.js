@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Twitter, Linkedin, Github, Mail } from 'lucide-react';
+import SiteQrCode from './SiteQrCode';
 
 const Footer = ({ apiStatus }) => {
   const { t } = useTranslation();
@@ -180,6 +181,7 @@ const Footer = ({ apiStatus }) => {
                 );
               })}
             </div>
+            <SiteQrCode />
           </div>
 
           {/* Newsletter séparée sur desktop */}

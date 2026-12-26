@@ -1349,7 +1349,8 @@
     "title": "Matières premières",
     "daily": "1 j",
     "monthly": "1 mois",
-    "source": "Source : Alpha Vantage · pétrole et gaz quotidiens, autres matières premières mensuelles"
+    "source": "Source : Alpha Vantage · pétrole et gaz quotidiens, autres matières premières mensuelles",
+    "chartImage": "Graphique en image"
   },
   "metals": {
     "title": "Métaux précieux",
@@ -1371,5 +1372,10 @@
     "more": "Afficher plus",
     "source": "Données :",
     "check": "vérifiez l’avis d’origine avant de répondre"
+  },
+  "qr": {
+    "open": "Ouvrir sur mon téléphone",
+    "alt": "QR code vers {{url}}",
+    "error": "QR code indisponible pour le moment."
   }
 }

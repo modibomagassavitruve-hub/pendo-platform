@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Gem } from 'lucide-react';
 import { API_URL } from '../config';
+import Icon from './ui/Icon';
 
 // Or, argent, platine, palladium (source : currency-api, via le backend PENDO)
 const PreciousMetals = () => {
@@ -37,6 +38,7 @@ const PreciousMetals = () => {
         const color = !ch ? 'var(--ink-mute)' : ch > 0 ? 'var(--forest)' : 'var(--terracotta)';
         return (
           <div key={m.code} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.45rem 0', borderBottom: '1px solid rgba(26,20,16,0.05)' }}>
+            <Icon name={m.code} color="var(--terracotta)" />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.82rem', fontWeight: 600, color: 'var(--ink)' }}>{t(`metals.names.${m.code}`, m.name)}</div>
               <div style={{ ...small, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.why}</div>

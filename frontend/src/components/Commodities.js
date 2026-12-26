@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Fuel } from 'lucide-react';
 import { API_URL } from '../config';
+import Icon from './ui/Icon';
+import { commodityChartUrl } from '../utils/imageApis';
 
 // Matières premières (source : Alpha Vantage, stockées par le backend PENDO). Bloc masqué tant qu'il n'y a pas de données.
 const Spark = ({ series, up }) => {
@@ -45,6 +47,7 @@ const Commodities = () => {
         const color = ch == null || ch === 0 ? 'var(--ink-mute)' : ch > 0 ? 'var(--forest)' : 'var(--terracotta)';
         return (
           <div key={c.code} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.45rem 0', borderBottom: '1px solid rgba(26,20,16,0.05)' }}>
+            <Icon name={c.code} color="var(--terracotta)" />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.82rem', fontWeight: 600, color: 'var(--ink)' }}>{t(`commodities.names.${c.code}`, c.name)}</div>
               <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.68rem', color: 'var(--ink-mute)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -62,6 +65,14 @@ const Commodities = () => {
                 <span style={{ color: 'var(--ink-mute)' }}> · {c.interval === 'daily' ? t('commodities.daily', '1 j') : t('commodities.monthly', '1 mois')}</span>
               </div>
             </div>
+            {c.series && c.series.length > 1 && (
+              <a href={commodityChartUrl({ title: t(`commodities.names.${c.code}`, c.name), unit: c.unit, series: c.series, source: 'Alpha Vantage', locale })}
+                target="_blank" rel="noopener noreferrer" title={t('commodities.chartImage', 'Graphique en image')}
+                aria-label={`${t('commodities.chartImage', 'Graphique en image')} : ${t(`commodities.names.${c.code}`, c.name)}`}
+                style={{ display: 'flex', padding: '0.35rem', color: 'var(--ink-mute)' }}>
+                <Icon name="chart" size={16} />
+              </a>
+            )}
           </div>
         );
       })}

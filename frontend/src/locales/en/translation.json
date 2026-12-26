@@ -1361,7 +1361,8 @@
       "SUGAR": "Sugar",
       "WHEAT": "Wheat",
       "CORN": "Corn"
-    }
+    },
+    "chartImage": "Chart as an image"
   },
   "metals": {
     "title": "Precious metals",
@@ -1383,5 +1384,10 @@
     "more": "Show more",
     "source": "Data:",
     "check": "check the original notice before bidding"
+  },
+  "qr": {
+    "open": "Open on my phone",
+    "alt": "QR code to {{url}}",
+    "error": "QR code unavailable right now."
   }
 }
