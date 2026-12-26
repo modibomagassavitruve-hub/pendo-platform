@@ -34,13 +34,13 @@ const LiveTicker = () => {
   }, [lang, t]);
 
   return (
-    <section aria-label={t('liveTicker.label')} style={{ background: 'var(--cream-glow)', border: '1.5px solid rgba(26,20,16,0.08)', borderRadius: '14px', overflow: 'hidden', marginBottom: '1.25rem' }}>
+    <div role="region" aria-label={t("liveTicker.label")} style={{ background: 'var(--cream-glow)', border: '1.5px solid rgba(26,20,16,0.08)', borderRadius: '14px', overflow: 'hidden', marginBottom: '1.25rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', padding: '0.45rem 0.9rem 0', fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--ink-mute)' }}>
         <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--forest)', animation: 'pulse-dot 2s ease-in-out infinite' }} />
         {t('liveTicker.label')} · <a href="https://fr.tradingview.com/" target="_blank" rel="noopener nofollow noreferrer" style={{ color: 'inherit' }}>TradingView</a>
       </div>
       <div ref={ref} className="tradingview-widget-container" style={{ minHeight: 46 }} />
-    </section>
+    </div>
   );
 };
 
