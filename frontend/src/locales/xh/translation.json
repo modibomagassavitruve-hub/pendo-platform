@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Ukugubungela kwe-Pan-African"
       },
-      "secure": {
-        "title": "Ukhuseleko Oluphezulu",
-        "description": "Idatha yakho kunye neentengiselwano zikhuselwe ngemigaqo yebhanki"
-      },
       "tools": {
         "title": "Izixhobo Zobuchwepheshe",
         "description": "Uhlalutyo lobugcisa, iitshathi eziphambili, izilumkiso eziqhelekileyo"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Uluntu Olusebenzayo",
         "description": "Inkundla nencoko yokutshintshiselana nabanye abatyali-mali base-Afrika"
-      },
-      "education": {
-        "title": "Uqeqesho Lwasimahla",
-        "description": "Funda utyalo-mali ngezincwadi zethu zokufunda nezihloko ezipheleleyo"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Ulungele ukutyala imali kwikamva lase-Afrika?",
-      "description": "Joyina amawaka abatyali-mali asele ethemba i-PENDO",
       "button": "Yenza i-akhawunti yasimahla"
     }
   },

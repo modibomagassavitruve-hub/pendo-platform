@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Kumbatwa kwe-Afrika Yonkhana"
       },
-      "secure": {
-        "title": "Kuphephela Kwangci",
-        "description": "Idatha yakho nelentengiselano zakho tivikelelwe ngetindlela tebhange"
-      },
       "tools": {
         "title": "Tibonelo Tebuchwepheshe",
         "description": "Kuhlatiwa kwebuchwepheshe, ema-chart labucayi, tiviso letilungiselele wena"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Umphakati Losetjentiswako",
         "description": "Lindzawo lekuxoxisana nekuxoxisana kuze ushintshanise nemibono nalabatsalwa kwetimali base-Afrika"
-      },
-      "education": {
-        "title": "Kutsatfwa Kwemahala",
-        "description": "Fundza kutshalwa kwetimali ngetinsita tetfu letiphelele netinsita tekufundzisa"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Ulungele kutshalwa kwetimali ekusasa kwe-Afrika?",
-      "description": "Hlanganyela emakhulu elabatsalwa kwetimali labasetsemba nge-PENDO",
       "button": "Enta i-akhawunti yemahala"
     }
   },

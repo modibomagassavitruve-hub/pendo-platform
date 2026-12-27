@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Ìbòrí Gbogbo Ilẹ̀ Adúláwọ̀"
       },
-      "secure": {
-        "title": "Ààbò Tó Pọ̀ Jùlọ",
-        "description": "Dátà àti àwọn ìṣòwò rẹ ni a dáàbò bò pẹ̀lú àwọn ìlànà ilé-ìfowópamọ́"
-      },
       "tools": {
         "title": "Àwọn Irinṣẹ́ Àlàfíà",
         "description": "Àwọn ìtúpalẹ̀ ìmọ̀-ẹ̀rọ, àwọn àwòrán ilọsíwájú, àwọn ìfitónilétí tí a ṣètò"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Àwùjọ Tó Ń Ṣiṣẹ́",
         "description": "Ibi ìjíròrò àti ìbánisọ̀rọ̀ láti bá àwọn olùdókòwò Ilẹ̀ Adúláwọ̀ mìíràn sọ̀rọ̀"
-      },
-      "education": {
-        "title": "Ìkọ́ni Ọ̀fẹ́",
-        "description": "Kọ́ bí a ṣe lè dókòwò pẹ̀lú àwọn ìtọ́sọ́nà àti àwọn ẹ̀kọ́ wa tó kún"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Ṣetán láti dókòwò sínú ọjọ́ iwájú Ilẹ̀ Adúláwọ̀?",
-      "description": "Darapọ̀ mọ́ ẹgbẹẹgbẹ̀rún àwọn olùdókòwò tó ti gbẹ́kẹ̀lé PENDO",
       "button": "Ṣẹ̀dá àkáǹtì ọ̀fẹ́"
     }
   },

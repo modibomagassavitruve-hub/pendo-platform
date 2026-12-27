@@ -108,7 +108,8 @@
     "passwordsMismatch": "Les deux mots de passe ne correspondent pas",
     "sendLink": "Envoyer le lien",
     "savePassword": "Enregistrer",
-    "backToLogin": "Retour à la connexion"
+    "backToLogin": "Retour à la connexion",
+    "legalNotice": "En créant un compte, vous acceptez :"
   },
   "user": {
     "profile": "Mon profil",
@@ -599,7 +600,7 @@
   },
   "about": {
     "title": "Qui sommes-nous ?",
-    "subtitle": "La première plateforme panafricaine permettant d'investir facilement dans les marchés boursiers africains, avec tous les outils professionnels.",
+    "subtitle": "La première plateforme panafricaine pour suivre facilement les marchés boursiers africains, avec tous les outils professionnels.",
     "mission": {
       "title": "Notre Mission",
       "description1": "PENDO révolutionne l'accès aux marchés financiers africains en offrant une plateforme moderne, accessible et sécurisée pour tous les investisseurs.",
@@ -616,8 +617,8 @@
         "description": "Devises, or et pétrole en direct. Indices boursiers relevés régulièrement, toujours avec leur date."
       },
       "secure": {
-        "title": "Sécurité Maximale",
-        "description": "Vos données et transactions protégées par les standards bancaires"
+        "title": "Connexion sécurisée",
+        "description": "Connexion chiffrée et mots de passe jamais enregistrés en clair"
       },
       "tools": {
         "title": "Outils Professionnels",
@@ -626,10 +627,6 @@
       "community": {
         "title": "Communauté Active",
         "description": "Forum et chat pour échanger avec d'autres investisseurs africains"
-      },
-      "education": {
-        "title": "Formation Gratuite",
-        "description": "Apprenez à investir avec nos guides et tutoriels complets"
       }
     },
     "markets": {
@@ -645,7 +642,7 @@
     },
     "cta": {
       "title": "Prêt à investir dans l'avenir de l'Afrique ?",
-      "description": "Rejoignez des milliers d'investisseurs qui font déjà confiance à PENDO",
+      "description": "Rejoignez les premiers testeurs de PENDO",
       "button": "Créer un compte gratuit"
     }
   },

@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Pan-Afrika-dekking"
       },
-      "secure": {
-        "title": "Maksimum sekuriteit",
-        "description": "U data en transaksies beskerm deur bankstandaarde"
-      },
       "tools": {
         "title": "Professionele gereedskap",
         "description": "Tegniese analises, gevorderde grafieke, persoonlike waarskuwings"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Aktiewe gemeenskap",
         "description": "Forum en klets om met ander Afrika-beleggers te wissel"
-      },
-      "education": {
-        "title": "Gratis opleiding",
-        "description": "Leer belê met ons volledige gidse en tutoriale"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Gereed om in Afrika se toekoms te belê?",
-      "description": "Sluit aan by duisende beleggers wat reeds PENDO vertrou",
       "button": "Skep 'n gratis rekening"
     }
   },

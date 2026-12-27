@@ -587,10 +587,6 @@
       "panAfrican": {
         "title": "Panafrikanische Abdeckung"
       },
-      "secure": {
-        "title": "Höchste Sicherheit",
-        "description": "Ihre Daten und Transaktionen mit Bankstandards geschützt"
-      },
       "tools": {
         "title": "Professionelle Tools",
         "description": "Technische Analyse, fortgeschrittene Charts, personalisierte Warnungen"
@@ -598,10 +594,6 @@
       "community": {
         "title": "Aktive Gemeinschaft",
         "description": "Forum und Chat zum Austausch mit anderen afrikanischen Anlegern"
-      },
-      "education": {
-        "title": "Kostenlose Schulung",
-        "description": "Lernen Sie zu investieren mit unseren umfassenden Leitfäden und Tutorials"
       }
     },
     "markets": {
@@ -617,7 +609,6 @@
     },
     "cta": {
       "title": "Bereit, in Afrikas Zukunft zu investieren?",
-      "description": "Schließen Sie sich Tausenden von Anlegern an, die PENDO bereits vertrauen",
       "button": "Kostenloses Konto erstellen"
     }
   },

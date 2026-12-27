@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Kuvhara Pan-African"
       },
-      "secure": {
-        "title": "Chengetedzo Yakakwirira",
-        "description": "Data yako nekutengeserana kwako zvakachengetedzwa nemiyero yemabhanga"
-      },
       "tools": {
         "title": "Zviriwo Zvenyanzvi",
         "description": "Ongororo dzeunyanzvi, machati anoenderera, ziviso zvako"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Nharaunda Inoshanda",
         "description": "Musangano nehurukuro yekuchinjana nevamwe vanodyara mari veAfrica"
-      },
-      "education": {
-        "title": "Kudzidziswa Kwemahara",
-        "description": "Dzidza kudyara mari nemagwaro edu ekudzidzisa uye mavhidhiyo akakwana"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Wakagadzirira kudyara mari muramangwana reAfrica?",
-      "description": "Bata zviuru zvevanodyara mari vanotovimba nePENDO",
       "button": "Gadzira account yemahara"
     }
   },

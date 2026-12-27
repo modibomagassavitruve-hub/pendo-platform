@@ -34,7 +34,7 @@ const labelStyle = {
   marginBottom: '0.4rem',
 };
 
-const LoginModal = ({ isOpen, onClose, onForgotPassword }) => {
+const LoginModal = ({ isOpen, onClose, onForgotPassword, initialMode = 'login' }) => {
   const { login, register, error, clearError } = useAuth();
   const { t } = useTranslation();
   const [isLogin, setIsLogin] = useState(true);
@@ -52,11 +52,12 @@ const LoginModal = ({ isOpen, onClose, onForgotPassword }) => {
 
   useEffect(() => {
     if (isOpen) {
+      setIsLogin(initialMode !== 'signup');
       setTimeout(() => setAnimateIn(true), 50);
     } else {
       setAnimateIn(false);
     }
-  }, [isOpen]);
+  }, [isOpen, initialMode]);
 
   const getPasswordStrength = () => {
     if (!password) return { level: 0, text: '', color: '' };
@@ -408,6 +409,15 @@ const LoginModal = ({ isOpen, onClose, onForgotPassword }) => {
                       </div>
                     </div>
                   </>
+                )}
+
+                {!isLogin && (
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', lineHeight: 1.6, color: 'var(--ink-mute)', margin: 0 }}>
+                    {t('auth.legalNotice')}{' '}
+                    <a href="/?page=conditions" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--terracotta)' }}>{t('footer.terms')}</a>
+                    {' · '}
+                    <a href="/?page=confidentialite" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--terracotta)' }}>{t('footer.privacy')}</a>
+                  </p>
                 )}
 
                 {/* Submit */}

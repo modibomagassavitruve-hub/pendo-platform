@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Rufin Afirka baki ɗaya"
       },
-      "secure": {
-        "title": "Tsaro Mafi Girma",
-        "description": "Bayananka da ma'amalolinku an kare su da ƙa'idodin banki"
-      },
       "tools": {
         "title": "Kayan Aikin Ƙwararru",
         "description": "Binciken fasaha, jadawalin ci gaba, faɗakarwa na musamman"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Al'umma Mai Aiki",
         "description": "Dandalin tattaunawa da hira don musayar ra'ayi tare da sauran masu saka hannun jari na Afirka"
-      },
-      "education": {
-        "title": "Horarwa Kyauta",
-        "description": "Koyi saka hannun jari tare da jagororinmu da koyarwarmu"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Kun shirya saka hannun jari a makomar Afirka?",
-      "description": "Ku shiga dubban masu saka hannun jari waɗanda suka riga suka amince da PENDO",
       "button": "Ƙirƙiri asusu kyauta"
     }
   },

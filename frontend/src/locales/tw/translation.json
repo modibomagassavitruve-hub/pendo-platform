@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Afrika Nyinaa Nkabom"
       },
-      "secure": {
-        "title": "Ahobanbɔ Kɛse",
-        "description": "Wo nsɛm ne wo adwuma wɔ ahobanbɔ sɛnea sikakorabea yɛ"
-      },
       "tools": {
         "title": "Nnwinnade A Adwumayɛfo De Di Dwuma",
         "description": "Nhwehwɛmu adwumayɛ, nsusuwii ahorow, nkae a wɔayɛ ama wo"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Nnipa A Wɔreyɛ Adwuma",
         "description": "Nkɔmmɔbea ne nkɔmmɔ a wode di nkitaho ne Afrika sika de ho nneɛma fo"
-      },
-      "education": {
-        "title": "Ntetee A Ɛho Nni Ka",
-        "description": "Sua sɛnea wode wo sika besi hɔ denam yɛn akwankyerɛ ne nkyerɛkyerɛ so"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Woasiesie wo ho sɛ wode wo sika besi Afrika daakye mu?",
-      "description": "Fa wo ho bɔ mpem dodow a wɔde wɔn ho to PENDO so",
       "button": "Bue account a ɛho nni ka"
     }
   },

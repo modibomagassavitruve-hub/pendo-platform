@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Koahelo ya Pan-Afrika"
       },
-      "secure": {
-        "title": "Tshireletso e Phahameng",
-        "description": "Data ya hao le dithransekshene tsa hao di sirelelitswe ka maemo a dipanka"
-      },
       "tools": {
         "title": "Dibetsa tsa Setsebi",
         "description": "Tshekatsheko ya thekiniki, di-charts tse tsoetseng pele, ditsebiso tse iketseditsweng"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Setjhaba se Sebetsang",
         "description": "Forum le puisano ho fapanyetsana le babeeletsi ba bang ba Afrika"
-      },
-      "education": {
-        "title": "Koetliso ya Mahala",
-        "description": "Ithute ho beeletsa ka ditataiso tsa rona tse felletseng le di-tutorials"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "O se o itokiseditse ho beeletsa bokamosong ba Afrika?",
-      "description": "Ikopanye le dikete tsa babeeletsi ba seng ba tshepa PENDO",
       "button": "Etsa account ya mahala"
     }
   },

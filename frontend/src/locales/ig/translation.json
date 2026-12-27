@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Mkpuchi Africa Niile"
       },
-      "secure": {
-        "title": "Nchekwa Kachasị Elu",
-        "description": "Data gị na azụmahịa gị echekwara site na ụkpụrụ ụlọ akụ"
-      },
       "tools": {
         "title": "Ngwa Ọkachamara",
         "description": "Nyocha teknụzụ, eserese dị elu, ọkwa ahaziri ahazi"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Obodo Na-arụsi Ọrụ Ike",
         "description": "Ebe mkparịta ụka na mkparịta ụka iji soro ndị na-etinye ego Africa ndị ọzọ kparịta ụka"
-      },
-      "education": {
-        "title": "Ọzụzụ N'efu",
-        "description": "Mụta ka esi etinye ego na ntuziaka anyị na nkuzi zuru ezu"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Dị Njikere Itinye Ego N'ọdịnihu Africa?",
-      "description": "Sonye ọtụtụ puku ndị na-etinye ego na-atụkwasịrị PENDO obi ugbu a",
       "button": "Mepụta akaụntụ n'efu"
     }
   },

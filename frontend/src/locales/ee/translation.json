@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Afrika Blibo la"
       },
-      "secure": {
-        "title": "Dedinɔnɔ Gãtɔ Kekeake",
-        "description": "Wò nyatakakawo kple wò dɔwɔwɔwo li kpɔ to gadzraɖoƒe ƒe dzidzenuwo"
-      },
       "tools": {
         "title": "Dɔwɔnu Nyuitɔwo",
         "description": "Numekuku ƒe dɔ, kpekpeme blibo, ŋkuléle siwo woɖo ɖe ame sia ame ŋu"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Ameha Si Le Dɔ Wɔm",
         "description": "Ƒoƒome kple dzeɖoɖo be nàtsɔ nunya aɖɔli kple Afrika ƒe gaɖoɖola bubuwo"
-      },
-      "education": {
-        "title": "Hehe Femaxee",
-        "description": "Srɔ̃ be nàɖo ga kple míaƒe mɔfiame blibowo kple nufiafia"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Èɖo be yeaɖo ga ɖe Afrika ƒe etsɔme?",
-      "description": "De gaɖoɖola akpe geɖe siwo xɔ dzideƒo le PENDO me xoxo dzi",
       "button": "Wɔ akɔnta femaxee"
     }
   },

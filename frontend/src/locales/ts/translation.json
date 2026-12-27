@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Ku Avelana ka Afrika Hinkwayo"
       },
-      "secure": {
-        "title": "Vuhlayiseki bya le Henhla",
-        "description": "Datha ya wena na ti-transaction ti sirhelekile hi swipimelo swa banki"
-      },
       "tools": {
         "title": "Switirhisiwa swa Swiprofexinali",
         "description": "Xikambelo xa vutshila, ti-chart to andzisa, switiviso leswi endleriweke wena"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Vaaki vo Tirha",
         "description": "Forum na vulavurisano ku cincana na vatshama mali van'wana va Afrika"
-      },
-      "education": {
-        "title": "Nhlayo wo Mahala",
-        "description": "Dyondza ku tshama mali hi switsundzuxo swa hina na ti-tutorials"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "U lulamerile ku tshama mali eka vumundzuku bya Afrika?",
-      "description": "Joyina vantshwa va vatshama mali lava se va tshemba PENDO",
       "button": "Endla account yo mahala"
     }
   },

@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Mä Tî Pan-Afrika"
       },
-      "secure": {
-        "title": "Sueki Ngbongô",
-        "description": "Dongônda na akua tî-mo âke na sueki tî atî tî bangi"
-      },
       "tools": {
         "title": "Atëne Tî Kusala",
         "description": "Ngbëtï tî technique, agrafîki tî sô, atënë tî nzönï tî mo kêtê"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Gbïä-Wâlï Tî Kua",
         "description": "Wâlï na palâbra sô lo na âzo tî kôbe tî Afrika âwê"
-      },
-      "education": {
-        "title": "Sängö Tî Fadësö",
-        "description": "Kânga tî baka kôbe na mokanda na âtëne tî ë"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Î lingi tî baka kôbe na gbïä tî Afrika?",
-      "description": "Hûnda na âzo dubu-dubu sô âtene PENDO kesê",
       "button": "Ke konto tî fadësö"
     }
   },

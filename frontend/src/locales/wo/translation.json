@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Pan-Afrique"
       },
-      "secure": {
-        "title": "Sécurité bu Mag",
-        "description": "Sa données ak transactions moytoo nañu ci standards yu banque"
-      },
       "tools": {
         "title": "Jumtukaay yu Professionnel",
         "description": "Xët-xët technique, graphiques yu gën, ay gale yu soppi"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Communauté bu Yamal",
         "description": "Forum ak wax ngir wàcc ak investisseurs yeneen yu Afrik"
-      },
-      "education": {
-        "title": "Formation bu Njëkk",
-        "description": "Jàngal jënd ak sunu guides ak tutoriels yu mat"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Paret ngir jënd ci saa bi ñu bëgg yu Afrik?",
-      "description": "Bokk ak junni investisseurs yi dañu dëgg PENDO",
       "button": "Defal compte bu njëkk"
     }
   },

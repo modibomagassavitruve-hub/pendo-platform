@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Aflika Zɔ́n"
       },
-      "secure": {
-        "title": "Xwèdonú Gbè",
-        "description": "Mìtɔn nùkplɔnkplɔn kpo azɔ̃ lɛ́ ɖò xwèdonú banki tɔn lɛ́ jí"
-      },
       "tools": {
         "title": "Wɛ̀n Nùwlanwlan Tɔn",
         "description": "Xwèdide téchnique, kpɔ́nɖò nùwlanwlan, xòsixó mìtɔn"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Gbɛ̀tɔ́ É Wà Wɛ̀n",
         "description": "Xwègbe kpo gbɛ̀zɔ́nhún ɖò gbɛ̀zɔ́n kpɔ́ɖó kúdu ɖò lɛ́ Aflika tɔn"
-      },
-      "education": {
-        "title": "Xómɛ Alɔ Kpikpa",
-        "description": "Ðò xó azɔ̃ kúdu mɛ kpɔ́ɖó mǐtɔn nùkplɔnkplɔn kpo xóxlɛ́ lɛ́"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "À ɖò ɖò azɔ̃ Aflika tɔn kpɔnɖò mɛ à?",
-      "description": "Kplé kúdu ɖò lɛ́ akpa lɛ́ ɖé ɖò xó sín PENDO hwenu",
       "button": "Wɛ̀n nye tɔn alɔ kpikpa"
     }
   },

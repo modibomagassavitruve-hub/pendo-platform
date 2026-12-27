@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Kukimina Afrika Yonso"
       },
-      "secure": {
-        "title": "Nsueki ya Kilu",
-        "description": "Mangungu maku ye misalu miaku mivukiwa mu biyebisi bya banki"
-      },
       "tools": {
         "title": "Matomba ma Bankua",
         "description": "Ntalu ya technique, migraphe mia kitu minene, makebisi ma yo kaka"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Nkangu ya Batu ba Kintwadi",
         "description": "Forum ye kiyuvu ya kuvutukana mambu ye banvundisi bankaka ba Afrika"
-      },
-      "education": {
-        "title": "Malonga ma Mfulu",
-        "description": "Longuka butula mbongo mu malongi meto ma mvimba ye ma longuka"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Wuzolele butula mbongo mu kiaku kia Afrika?",
-      "description": "Kuenda ku banvundisi ba nsangu zingi bana kiezila PENDO",
       "button": "Vanga konto ya mfulu"
     }
   },

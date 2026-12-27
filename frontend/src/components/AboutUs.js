@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TrendingUp, Users, Globe, Shield, Zap, Award } from 'lucide-react';
+import { TrendingUp, Users, Globe, Shield, Zap } from 'lucide-react';
 import PendoLogo from './PendoLogo';
 import { API_URL } from '../config';
+import { useAuth } from '../context/AuthContext';
 import { AFRICAN_EXCHANGES } from '../data/africanExchanges';
 
 const EXCHANGES = Object.values(AFRICAN_EXCHANGES);
@@ -12,7 +13,8 @@ const namesIn = (region) => EXCHANGES
   .filter(e => e.region === region)
   .map(e => (e.fullName.includes('(') ? e.fullName : `${e.fullName} (${e.code})`));
 
-const AboutUs = () => {
+const AboutUs = ({ onSignup }) => {
+  const { isAuthenticated } = useAuth();
   const { t } = useTranslation();
   const [stockCount, setStockCount] = useState(null);
 
@@ -31,7 +33,6 @@ const AboutUs = () => {
     { icon: Shield, title: t('about.features.secure.title'), description: t('about.features.secure.description'), color: 'var(--ink)' },
     { icon: Zap, title: t('about.features.tools.title'), description: t('about.features.tools.description'), color: 'var(--sun)' },
     { icon: Users, title: t('about.features.community.title'), description: t('about.features.community.description'), color: 'var(--forest)' },
-    { icon: Award, title: t('about.features.education.title'), description: t('about.features.education.description'), color: 'var(--terracotta)' },
   ];
 
   const stats = [
@@ -162,13 +163,14 @@ const AboutUs = () => {
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: 'rgba(250,243,232,0.7)', marginBottom: '2rem', lineHeight: 1.65 }}>
             {t('about.cta.description')}
           </p>
-          <button
+          {!isAuthenticated && <button
+            onClick={onSignup}
             onMouseEnter={e => { e.currentTarget.style.background = 'var(--terracotta)'; e.currentTarget.style.transform = 'scale(1.04)'; }}
             onMouseLeave={e => { e.currentTarget.style.background = 'var(--cream)'; e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.color = 'var(--ink)'; }}
             style={{ padding: '0.85rem 2rem', background: 'var(--cream)', color: 'var(--ink)', border: 'none', borderRadius: '12px', fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', transition: 'all 0.3s', boxShadow: '0 4px 24px rgba(0,0,0,0.25)' }}
           >
             {t('about.cta.button')}
-          </button>
+          </button>}
         </div>
       </div>
     </div>

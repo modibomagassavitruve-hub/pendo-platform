@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Ukumboza kwe-Pan-African"
       },
-      "secure": {
-        "title": "Ukuphepha Okuphezulu",
-        "description": "Idatha yakho nokuthengiselana kukhusulwe ngamazinga amabhange"
-      },
       "tools": {
         "title": "Amathuluzi Ochwepheshe",
         "description": "Ukuhlaziya kwezobuchwepheshe, imigqa eminingi, izexwayiso eziqondene nawe"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Umphakathi Osebenzayo",
         "description": "Inkundla nengxoxo yokushintshanisa nabanye abatshalizimali base-Afrika"
-      },
-      "education": {
-        "title": "Ukuqeqeshwa Kwamahhala",
-        "description": "Funda ukutshalwa kwezimali ngezincwadi zethu zokufunda nezifundo eziphelele"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Ukulungele ukutshalwa kwezimali ekusaseni lase-Afrika?",
-      "description": "Joyina izinkulungwane zabatshalizimali abasethemba i-PENDO",
       "button": "Dala i-akhawunti yamahhala"
     }
   },

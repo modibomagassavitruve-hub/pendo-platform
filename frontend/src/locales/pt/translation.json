@@ -556,10 +556,6 @@
       "panAfrican": {
         "title": "Cobertura Pan-Africana"
       },
-      "secure": {
-        "title": "Máxima Segurança",
-        "description": "Os seus dados e transações protegidos com padrões bancários"
-      },
       "tools": {
         "title": "Ferramentas Profissionais",
         "description": "Análise técnica, gráficos avançados, alertas personalizados"
@@ -567,10 +563,6 @@
       "community": {
         "title": "Comunidade Ativa",
         "description": "Fórum e chat para trocar ideias com outros investidores africanos"
-      },
-      "education": {
-        "title": "Formação Gratuita",
-        "description": "Aprenda a investir com os nossos guias e tutoriais completos"
       }
     },
     "markets": {
@@ -586,7 +578,6 @@
     },
     "cta": {
       "title": "Pronto para investir no futuro de África?",
-      "description": "Junte-se a milhares de investidores que já confiam na PENDO",
       "button": "Criar uma conta gratuita"
     }
   },

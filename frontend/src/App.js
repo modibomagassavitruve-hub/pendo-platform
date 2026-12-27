@@ -25,6 +25,7 @@ const NotificationCenter = lazy(() => import('./components/NotificationCenter'))
 const ForumMain = lazy(() => import('./components/Forum/ForumMain'));
 const ChatMain = lazy(() => import('./components/Chat/ChatMain'));
 const AboutUs = lazy(() => import('./components/AboutUs'));
+const LegalPage = lazy(() => import('./components/LegalPage'));
 const AdminPanel = lazy(() => import('./components/AdminPanel'));
 const MarketClosedPage = lazy(() => import('./components/MarketClosedPage'));
 const AlertModal = lazy(() => import('./components/AlertModal'));
@@ -107,16 +108,28 @@ const isAnyMarketOpen = () => {
   return marketHours.some(m => currentTime >= m.open && currentTime <= m.close);
 };
 
+// Pages juridiques, avec une adresse à elles : /?page=confidentialite
+const LEGAL_PAGES = ['mentions', 'confidentialite', 'conditions'];
+const pageFromUrl = () => {
+  try {
+    const p = new URLSearchParams(window.location.search).get('page');
+    return LEGAL_PAGES.includes(p) ? p : null;
+  } catch (e) { return null; }
+};
+
 function AppContent() {
   const { t } = useTranslation();
   const { isAuthenticated } = useAuth();
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useState(() => pageFromUrl() || 'dashboard');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showAdmin, setShowAdmin] = useState(false);
   const [showAlerts, setShowAlerts] = useState(false);
   const [marketOpen, setMarketOpen] = useState(true);
   const [showClosedPage, setShowClosedPage] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+  const [loginMode, setLoginMode] = useState('login');
+  const openSignup = () => { setLoginMode('signup'); setShowLogin(true); };
+  const openPage = (id) => { setActiveTab(id); window.scrollTo(0, 0); };
   // Lien de réinitialisation reçu par e-mail : /?reset_token=...
   const [resetToken] = useState(() => {
     try { return new URLSearchParams(window.location.search).get('reset_token'); } catch (e) { return null; }
@@ -161,6 +174,18 @@ function AppContent() {
     const interval = setInterval(checkMarkets, 60000);
 
     return () => clearInterval(interval);
+  }, []);
+
+  // L'adresse suit les pages juridiques, dans les deux sens (bouton Retour compris)
+  useEffect(() => {
+    const legal = LEGAL_PAGES.includes(activeTab);
+    if (legal && pageFromUrl() !== activeTab) window.history.pushState({}, '', `/?page=${activeTab}`);
+    if (!legal && pageFromUrl()) window.history.pushState({}, '', '/');
+  }, [activeTab]);
+  useEffect(() => {
+    const onBack = () => setActiveTab((tab) => pageFromUrl() || (LEGAL_PAGES.includes(tab) ? 'dashboard' : tab));
+    window.addEventListener('popstate', onBack);
+    return () => window.removeEventListener('popstate', onBack);
   }, []);
 
   // Vue "Slack" plein écran (nouveau format)
@@ -212,7 +237,7 @@ function AppContent() {
         <BetaBanner onFeedbackClick={() => setShowFeedbackModal(true)} />
 
         {/* Login Modal */}
-        <LoginModal isOpen={showLogin} onClose={() => setShowLogin(false)} onForgotPassword={() => { setShowLogin(false); setPasswordMode('forgot'); }} />
+        <LoginModal isOpen={showLogin} initialMode={loginMode} onClose={() => { setShowLogin(false); setLoginMode('login'); }} onForgotPassword={() => { setShowLogin(false); setPasswordMode('forgot'); }} />
         <PasswordModal
           mode={passwordMode}
           resetToken={resetToken}
@@ -340,13 +365,14 @@ function AppContent() {
               )
             )}
 
-            {activeTab === "about" && <AboutUs />}
+            {activeTab === "about" && <AboutUs onSignup={openSignup} />}
+            {LEGAL_PAGES.includes(activeTab) && <LegalPage page={activeTab} />}
           </div>
         </Suspense>
       </main>
 
         {/* Footer */}
-        <Footer apiStatus={apiStatus} />
+        <Footer apiStatus={apiStatus} onNavigate={openPage} />
 
         {/* Bouton Feedback Flottant */}
         <FeedbackButton onClick={() => setShowFeedbackModal(true)} />

@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Ufunikaji wa Afrika Nzima"
       },
-      "secure": {
-        "title": "Usalama wa Juu",
-        "description": "Data na miamala yako inalindwa na viwango vya kibenki"
-      },
       "tools": {
         "title": "Zana za Kitaalamu",
         "description": "Uchambuzi wa kiufundi, grafu za hali ya juu, arifa maalum"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Jamii Hai",
         "description": "Jukwaa na mazungumzo ili kubadilishana na wawekezaji wengine wa Afrika"
-      },
-      "education": {
-        "title": "Mafunzo ya Bure",
-        "description": "Jifunze kuwekeza na miongozo na mafunzo yetu kamili"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Tayari kuwekeza katika siku zijazo za Afrika?",
-      "description": "Jiunge na maelfu ya wawekezaji ambao tayari wanaamini PENDO",
       "button": "Unda akaunti ya bure"
     }
   },

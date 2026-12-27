@@ -2,24 +2,27 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Twitter, Linkedin, Github, Mail } from 'lucide-react';
 import SiteQrCode from './SiteQrCode';
+import { CONTACT_EMAIL } from '../config';
 
-const Footer = ({ apiStatus }) => {
+const Footer = ({ apiStatus, onNavigate }) => {
   const { t } = useTranslation();
+  // Ouvre l'onglet sans recharger la page ; un clic avec Ctrl ou Cmd garde le comportement du navigateur
+  const go = (link) => (link.tab && onNavigate ? (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); onNavigate(link.tab); } : undefined);
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
     { icon: Twitter, href: '#', label: 'Twitter' },
     { icon: Linkedin, href: '#', label: 'LinkedIn' },
     { icon: Github, href: '#', label: 'GitHub' },
-    { icon: Mail, href: 'mailto:contact@pendo.africa', label: 'Email' },
+    { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: 'Email' },
   ];
 
   const cols = [
     {
       title: t('footer.productTitle', 'Produit'),
       links: [
-        { label: t('footer.markets', 'Marchés'), href: '#' },
-        { label: t('footer.analytics', 'Analyses'), href: '#' },
+        { label: t('footer.markets', 'Marchés'), href: '#', tab: 'markets' },
+        { label: t('footer.analytics', 'Analyses'), href: '#', tab: 'analytics' },
         { label: t('footer.pricing', 'Tarifs'), href: '#' },
         { label: t('footer.api', 'API'), href: '#' },
       ],
@@ -27,19 +30,17 @@ const Footer = ({ apiStatus }) => {
     {
       title: t('footer.learnTitle', 'Apprendre'),
       links: [
-        { label: t('footer.guides', 'Guides'), href: '#' },
-        { label: t('footer.glossary', 'Glossaire'), href: '#' },
-        { label: t('footer.community', 'Communauté'), href: '#' },
+        { label: t('footer.community', 'Communauté'), href: '#', tab: 'forum' },
         { label: t('footer.blog', 'Blog'), href: '#' },
       ],
     },
     {
       title: t('footer.pendoColumn', 'PENDO'),
       links: [
-        { label: t('footer.aboutUs', 'À propos'), href: '#' },
+        { label: t('footer.aboutUs', 'À propos'), href: '#', tab: 'about' },
         { label: t('footer.careers', 'Carrières'), href: '#' },
         { label: t('footer.press', 'Presse'), href: '#' },
-        { label: t('footer.contact', 'Contact'), href: '#' },
+        { label: t('footer.contact', 'Contact'), href: `mailto:${CONTACT_EMAIL}` },
       ],
     },
   ];
@@ -273,6 +274,7 @@ const Footer = ({ apiStatus }) => {
                   <li key={link.label} style={{ marginBottom: '0.6rem' }}>
                     <a
                       href={link.href}
+                      onClick={go(link)}
                       style={{
                         color: 'var(--ink-soft)',
                         textDecoration: 'none',
@@ -324,13 +326,14 @@ const Footer = ({ apiStatus }) => {
             }}
           >
             {[
-              { label: t('footer.conditions', 'Conditions'), href: '#' },
-              { label: t('footer.confidentiality', 'Confidentialité'), href: '#' },
-              { label: t('footer.legalNotice', 'Mentions légales'), href: '#' },
+              { label: t('footer.conditions', 'Conditions'), href: '/?page=conditions', tab: 'conditions' },
+              { label: t('footer.confidentiality', 'Confidentialité'), href: '/?page=confidentialite', tab: 'confidentialite' },
+              { label: t('footer.legalNotice', 'Mentions légales'), href: '/?page=mentions', tab: 'mentions' },
             ].map((link) => (
               <a
                 key={link.label}
                 href={link.href}
+                onClick={go(link)}
                 style={{
                   color: 'var(--ink-mute)',
                   textDecoration: 'none',

@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Daɓɓitinal Afrik Fof"
       },
-      "secure": {
-        "title": "Kisal Dañal Mawndo",
-        "description": "Keɓe maa e cilgal maa danndaaɗe e golle bank"
-      },
       "tools": {
         "title": "Carɗe Golle Mawɗe",
         "description": "Ƴeewtaango carɗiiɗo, nattal kesɗitinal, tintinol toɓɓanɗe"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Jamaa Gollaango",
         "description": "Nokku e haaldorde ngam haaldude e jaabɓe Afrik goɗɗe"
-      },
-      "education": {
-        "title": "Janngoɓe Belɗo",
-        "description": "Jango no waawata jaabugol e tottorɗe e jeertine amen timmoonde"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Aɗa Hebiima Jaabugol e Jango Afrik?",
-      "description": "Ɓeydu e ujunere jaabɓe njoñkitiiɓe PENDO hannde",
       "button": "Mbin konte belɗo"
     }
   },

@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Couverture ya Pan-Africaine"
       },
-      "secure": {
-        "title": "Libateli makasi",
-        "description": "Ba données mpe ba transactions na yo ebatelami na ba standards ya banque"
-      },
       "tools": {
         "title": "Bisaleli ya ba professionnels",
         "description": "Ba analyses techniques, ba graphiques ya avancés, ba alertes personnalisées"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Communauté active",
         "description": "Forum mpe chat mpo na kobanzabanzana na ba investisseurs mosusu ya Afríka"
-      },
-      "education": {
-        "title": "Formation ya ofele",
-        "description": "Yekola kotya mbongo na ba guides mpe tutoriels na biso ya mobimba"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "Omisili mpo na kotya mbongo na avenir ya Afríka?",
-      "description": "Sangana na bankoto ya ba investisseurs oyo bazali kotya motema na PENDO",
       "button": "Kosala compte ya ofele"
     }
   },

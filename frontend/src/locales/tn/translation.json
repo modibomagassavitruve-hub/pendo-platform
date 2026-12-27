@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Kakaretso ya Pan-Aforika"
       },
-      "secure": {
-        "title": "Tshireletso e Kgolo",
-        "description": "Data ya gago le ditransaction di sireletsegile ka maemo a banka"
-      },
       "tools": {
         "title": "Didiriswa tsa Seporofešenale",
         "description": "Tshekatsheko ya botekgeniki, ditshate tse di tsweletsweng, dikitsiso tse di rulagantsweng"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Setšhaba se se matla",
         "description": "Forum le puisano go abelana le bapeeletsi ba bangwe ba Aforika"
-      },
-      "education": {
-        "title": "Thuto e e mahala",
-        "description": "Ithute go beeletsa ka ditaelo tsa rona tse di feletseng le dithutuntshi"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "O ipaakanyeditse go beeletsa mo isagong la Aforika?",
-      "description": "Nna le makwatlhokgolo a bapeeletsi ba ba ikanyegang ka PENDO",
       "button": "Bula akhaonto e e mahala"
     }
   },

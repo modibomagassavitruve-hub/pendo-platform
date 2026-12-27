@@ -26,7 +26,13 @@ const FeedbackModal = ({ isOpen, onClose }) => {
       const response = await fetch(`${API_URL}/feedback`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, pageUrl: window.location.href, browserInfo: navigator.userAgent }),
+        body: JSON.stringify({
+          category: formData.type,
+          message: [formData.title, formData.description].filter(Boolean).join('\n\n'),
+          rating: formData.rating || null,
+          email: formData.email || null,
+          page: window.location.href,
+        }),
       });
       if (response.ok) {
         setSubmitSuccess(true);

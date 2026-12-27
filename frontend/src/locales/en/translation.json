@@ -108,7 +108,8 @@
     "passwordsMismatch": "The two passwords do not match",
     "sendLink": "Send link",
     "savePassword": "Save",
-    "backToLogin": "Back to sign in"
+    "backToLogin": "Back to sign in",
+    "legalNotice": "By creating an account, you accept the:"
   },
   "user": {
     "profile": "My profile",
@@ -599,7 +600,7 @@
   },
   "about": {
     "title": "About us",
-    "subtitle": "The first pan-African platform allowing easy investment in African stock markets, with all professional tools.",
+    "subtitle": "The first pan-African platform to easily follow African stock markets, with all professional tools.",
     "mission": {
       "title": "Our Mission",
       "description1": "PENDO revolutionizes access to African financial markets by offering a modern, accessible and secure platform for all investors.",
@@ -616,8 +617,8 @@
         "description": "Live currencies, gold and oil. Stock indices updated regularly, always with their date."
       },
       "secure": {
-        "title": "Maximum Security",
-        "description": "Your data and transactions protected by banking standards"
+        "title": "Secure sign-in",
+        "description": "Encrypted connection, and passwords never stored in plain text"
       },
       "tools": {
         "title": "Professional Tools",
@@ -626,10 +627,6 @@
       "community": {
         "title": "Active Community",
         "description": "Forum and chat to exchange with other African investors"
-      },
-      "education": {
-        "title": "Free Training",
-        "description": "Learn to invest with our comprehensive guides and tutorials"
       }
     },
     "markets": {
@@ -645,7 +642,7 @@
     },
     "cta": {
       "title": "Ready to invest in Africa's future?",
-      "description": "Join thousands of investors who already trust PENDO",
+      "description": "Join PENDO's first testers",
       "button": "Create a free account"
     }
   },

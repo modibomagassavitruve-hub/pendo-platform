@@ -487,10 +487,6 @@
       "panAfrican": {
         "title": "Afiriki bɛɛ Couverture"
       },
-      "secure": {
-        "title": "Lakana Kosɔbɛ",
-        "description": "I ka data ani transactions lakanani banque standard la"
-      },
       "tools": {
         "title": "Baara kɛminɛn Profesionnel",
         "description": "Kɔrɔbɔli technique, graphique kura, alerte sugandilen"
@@ -498,10 +494,6 @@
       "community": {
         "title": "Jɛkuluya kɛlen",
         "description": "Forum ani chat walasa ka baro kɛ Afiriki investisseur wɛrɛw fɛ"
-      },
-      "education": {
-        "title": "Kalan Freeye",
-        "description": "Invest kalan an ka guide ani tutoriel kɔnɔ"
       }
     },
     "markets": {
@@ -517,7 +509,6 @@
     },
     "cta": {
       "title": "I selen don ka invest kɛ Afiriki sini na?",
-      "description": "I fara ba investisseur minw bɛ jigi PENDO kan",
       "button": "Compte freeye dilan"
     }
   },

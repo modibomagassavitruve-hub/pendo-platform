@@ -38,3 +38,6 @@ export default {
   SOCKET_URL,
   ...APP_CONFIG,
 };
+
+// Adresse publique de PENDO (pied de page, pages juridiques)
+export const CONTACT_EMAIL = 'pendo.finance.afrique@gmail.com';
