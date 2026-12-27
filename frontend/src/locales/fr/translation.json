@@ -1389,5 +1389,26 @@
     "Or": "Or",
     "Cacao": "Cacao",
     "Café": "Café"
+  },
+  "rates": {
+    "title": "Taux qui comptent pour l'Afrique",
+    "unavailable": "Taux momentanément indisponibles.",
+    "points": "pt",
+    "since": "{{change}} le {{date}}",
+    "terms": "En utilisant PENDO, vous acceptez les conditions d'utilisation de FRED.",
+    "names": {
+      "ecb": "Taux directeur de la BCE",
+      "fed": "Taux directeur de la Fed",
+      "us10y": "Emprunt américain à 10 ans",
+      "usInflation": "Inflation aux États-Unis",
+      "dollar": "Indice du dollar"
+    },
+    "why": {
+      "ecb": "Le franc CFA est arrimé à l'euro",
+      "fed": "Haut de la fourchette ; influence le coût du crédit en dollars",
+      "us10y": "Référence pour la dette en dollars",
+      "usInflation": "Sur un an, guide les décisions de la Fed",
+      "dollar": "S'il monte, les dettes en dollars pèsent plus"
+    }
   }
 }

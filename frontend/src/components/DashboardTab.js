@@ -14,6 +14,7 @@ import logger from '../utils/logger';
 import AfricanCurrencies from './AfricanCurrencies';
 import Commodities from './Commodities';
 import PreciousMetals from './PreciousMetals';
+import KeyRates from './KeyRates';
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -566,6 +567,11 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
         {/* Métaux précieux */}
         <Card style={{ alignSelf: 'start' }}>
           <PreciousMetals />
+        </Card>
+
+        {/* Taux BCE, Fed, dollar */}
+        <Card style={{ alignSelf: 'start' }}>
+          <KeyRates />
         </Card>
 
         {/* Matières premières (masqué tant qu'Alpha Vantage n'a pas fourni de données) */}

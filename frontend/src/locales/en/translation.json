@@ -1401,5 +1401,26 @@
     "Or": "Gold",
     "Cacao": "Cocoa",
     "Café": "Coffee"
+  },
+  "rates": {
+    "title": "Rates that matter for Africa",
+    "unavailable": "Rates temporarily unavailable.",
+    "points": "pt",
+    "since": "{{change}} on {{date}}",
+    "terms": "By using PENDO, you agree to be bound by the FRED terms of use.",
+    "names": {
+      "ecb": "ECB policy rate",
+      "fed": "Fed policy rate",
+      "us10y": "US 10-year yield",
+      "usInflation": "US inflation",
+      "dollar": "Dollar index"
+    },
+    "why": {
+      "ecb": "The CFA franc is pegged to the euro",
+      "fed": "Top of the range; influences the cost of dollar credit",
+      "us10y": "Benchmark for dollar debt",
+      "usInflation": "Year on year, guides Fed decisions",
+      "dollar": "When it rises, dollar debts weigh more"
+    }
   }
 }
