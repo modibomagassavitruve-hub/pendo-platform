@@ -978,7 +978,7 @@ section {
 }
 
 /* ── Fiche bourse ──────────────────────────────────────────────────────── */
-.pendo-ex-band { position: relative; padding: 1.25rem 1.5rem 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; overflow: hidden; transition: background-color .7s var(--ease-pendo), color .5s ease; }
+.pendo-ex-band { position: relative; padding: 1.25rem 1.5rem 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; overflow: hidden; transition: background-color .12s linear, color .12s linear; }
 .pendo-ex-wax { position: absolute; right: 0; top: 0; bottom: 0; width: 30%; opacity: .8; -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%); mask-image: linear-gradient(90deg, transparent, #000 50%); }
 .pendo-ex-kicker { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin: .5rem 0 0; opacity: .85; }
 .pendo-ex-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 999px; cursor: pointer; color: inherit; background: rgba(250,243,232,.16); border: 1px solid currentColor; backdrop-filter: blur(10px); }
@@ -986,7 +986,7 @@ section {
 .pendo-ex-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(48px, 9vw, 96px); line-height: 1; letter-spacing: -.03em; }
 .pendo-ex-flag { display: block; width: clamp(56px, 9vw, 88px); height: clamp(56px, 9vw, 88px); border-radius: 14px; overflow: hidden; background: rgba(250,243,232,.9); padding: 8px; box-sizing: border-box; }
 .pendo-ex-name { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; margin: .6rem 0 0; opacity: .9; }
-.pendo-ex-figures { display: flex; align-items: center; justify-content: center; gap: .9rem; flex-wrap: wrap; margin-top: .6rem; animation: pendo-rise .7s var(--ease-pendo) .12s both; }
+.pendo-ex-figures { display: flex; align-items: center; justify-content: center; gap: .9rem; flex-wrap: wrap; margin-top: .6rem; }
 .pendo-ex-chip { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--font-mono); font-weight: 700; font-size: .95rem; padding: .3rem .8rem; border-radius: 999px; }
 .pendo-ex-strip { position: relative; display: flex; gap: .35rem; overflow-x: auto; padding: 1rem 0 .9rem; scrollbar-width: none; }
 .pendo-ex-strip::-webkit-scrollbar { display: none; }
@@ -1066,3 +1066,18 @@ section {
 .pendo-ex-band h2, .pendo-ex-band p, .pendo-ex-kicker, .pendo-ex-name, .pendo-ex-motif { color: inherit !important; }
 .pendo-ex-textile { bottom: 56px; }
 .pendo-ex-strip { border-top: 1px solid currentColor; border-color: rgba(250,243,232,.18); }
+
+/* Carte qui défile (référence Rico Supply) */
+.pendo-flicker { display: inline-flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.pendo-flicker-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pendo-flicker-fill { position: absolute; inset: 0; }
+.pendo-curtain-card { width: clamp(120px, 16vw, 220px); height: clamp(150px, 20vw, 280px); border-radius: 10px; background: rgba(250,243,232,.14); padding: 10px; box-sizing: border-box; }
+.pendo-curtain { animation-duration: 1.25s; }
+@keyframes pendo-curtain {
+  0%   { clip-path: inset(100% 0 0 0); }
+  22%  { clip-path: inset(0 0 0 0); }
+  74%  { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+.animate-tab-enter { animation-delay: .45s; }
+.pendo-textile-badge { flex-shrink: 0; border-radius: 12px; margin-right: 1rem; box-shadow: inset 0 0 0 1px rgba(26,20,16,.08); }

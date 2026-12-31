@@ -8,9 +8,12 @@ import StockChart from './StockChart';
 import BrvmQuotes from './BrvmQuotes';
 import CountryEconomy from './CountryEconomy';
 import Flag from './ui/Flag';
-import { SwapReveal, SplitTitle } from './ui/motion';
+import { SwapReveal, SplitTitle, FlickerCard } from './ui/motion';
 
-import { textileFor } from '../data/textilePatterns';
+import { textileFor, EXCHANGE_COLORS } from '../data/textilePatterns';
+
+// Images qui défilent dans la carte centrale quand on change de bourse
+const FLICKER = Object.keys(EXCHANGE_COLORS).map((id) => { const x = textileFor(id); return { bg: x.bg, pattern: x.url, size: x.size }; });
 
 const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigate }) => {
   const { t, i18n } = useTranslation();
@@ -97,14 +100,14 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigat
               <button type="button" className="pendo-ex-btn" onClick={onClose} aria-label={t('common.close')}><X size={18} /></button>
             </div>
           </div>
-          <div key={exchangeId} style={{ position: 'relative', textAlign: 'center', padding: '0.5rem 0 0.25rem' }}>
+          <div style={{ position: 'relative', textAlign: 'center', padding: '0.5rem 0 0.25rem' }}>
             <SplitTitle text={exchange.code} gap={18} className="pendo-ex-title">
-              <span className="pendo-ex-flag"><Flag emoji={exchange.flag} size="100%" /></span>
+              <FlickerCard swapKey={exchangeId} frames={FLICKER} count={8} interval={55} className="pendo-ex-flag" finalNode={<Flag emoji={exchange.flag} size="100%" />} />
             </SplitTitle>
-            <h2 className="pendo-ex-name">{exchange.fullName}</h2>
+            <SwapReveal swapKey={exchangeId} index={idx}><h2 className="pendo-ex-name">{exchange.fullName}</h2></SwapReveal>
             {tex.name && <p className="pendo-ex-motif">{t('exchange.motif', 'Motif')} : {tex.name} · {tex.where}</p>}
             {marketData && (
-              <div className="pendo-ex-figures">
+              <SwapReveal swapKey={exchangeId} index={idx} className="pendo-ex-figures">
                 <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', fontVariantNumeric: 'tabular-nums' }}>
                   {marketData.indexValue ?? marketData.value ?? '—'}
                 </span>
@@ -114,7 +117,7 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigat
                     {marketData.change}
                   </span>
                 )}
-              </div>
+              </SwapReveal>
             )}
           </div>
           {onNavigate && order.length > 1 && (

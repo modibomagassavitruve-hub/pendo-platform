@@ -17,7 +17,7 @@ import { API_URL } from '../config';
 import PublicTenders from './PublicTenders';
 import { useOpportunities } from '../hooks/useOpportunities';
 import { SkeletonStatGrid, SkeletonCardGrid } from './ui/SkeletonLoader';
-import { SwapReveal } from './ui/motion';
+import { SwapReveal, TextileBadge } from './ui/motion';
 
 const decodeHtmlEntities = (str) => {
   if (!str) return '';
@@ -726,6 +726,7 @@ const OpportunityDetailModal = ({ opportunity, onClose, items = [], onNavigate }
       >
         {/* Header */}
         <div style={{ flexShrink: 0, background: 'var(--cream-glow)', borderBottom: '1px solid rgba(26,20,16,0.08)', borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0', padding: '1.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+          <TextileBadge swapKey={idx} index={idx < 0 ? 0 : idx} size={56} />
           <SwapReveal swapKey={idx} index={idx} style={{ flex: 1, minWidth: 0 }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: '1.2rem', color: 'var(--ink)', letterSpacing: '-0.02em', marginBottom: '0.4rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {decodeHtmlEntities(opportunity.title)}

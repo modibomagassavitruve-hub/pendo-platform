@@ -6,7 +6,7 @@ import { SkeletonArticleGrid } from './ui/SkeletonLoader';
 import logger from '../utils/logger';
 
 // Pastille de sentiment (score MarketAux de -1 à +1), affichée seulement si l'article en a un
-import { SwapReveal } from './ui/motion';
+import { SwapReveal, TextileBadge } from './ui/motion';
 
 const SentimentBadge = ({ value, t }) => {
   if (value == null || isNaN(Number(value))) return null;
@@ -430,6 +430,7 @@ const ArticleModal = ({ article, onClose, getCategoryLabel, getCategoryStyle, ge
           display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
           borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0',
         }}>
+          <TextileBadge swapKey={idx} index={idx < 0 ? 0 : idx} size={56} />
           <SwapReveal swapKey={idx} index={idx} style={{ flex: 1, paddingRight: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem', flexWrap: 'wrap' }}>
               {article.category && (
