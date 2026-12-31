@@ -1416,6 +1416,9 @@
     "ctaMarkets": "Voir les marchés",
     "ctaNews": "Le brief du jour",
     "statueAlt": "Statue de la déesse Sekhmet, Égypte antique",
-    "credit": "Statues de Sekhmet, déesse gardienne, Égypte antique (vers 1390–1352 av. J.-C.)"
+    "credit": "Statues de Sekhmet, déesse gardienne, Égypte antique (vers 1390–1352 av. J.-C.)",
+    "marketsKicker": "{{exchanges}} bourses · {{countries}} pays · cours datés et sourcés",
+    "marketsTitleA": "Les bourses",
+    "marketsTitleB": "du continent"
   }
 }

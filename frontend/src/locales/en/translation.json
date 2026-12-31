@@ -1428,6 +1428,9 @@
     "ctaMarkets": "See the markets",
     "ctaNews": "Today's brief",
     "statueAlt": "Statue of the goddess Sekhmet, ancient Egypt",
-    "credit": "Statues of Sekhmet, guardian goddess, ancient Egypt (c. 1390–1352 BC)"
+    "credit": "Statues of Sekhmet, guardian goddess, ancient Egypt (c. 1390–1352 BC)",
+    "marketsKicker": "{{exchanges}} exchanges · {{countries}} countries · dated, sourced prices",
+    "marketsTitleA": "The exchanges",
+    "marketsTitleB": "of the continent"
   }
 }

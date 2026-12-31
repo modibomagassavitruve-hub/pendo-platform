@@ -109,7 +109,7 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigat
                   {marketData.indexValue ?? marketData.value ?? '—'}
                 </span>
                 {marketData.change !== '—' && (
-                  <span className="pendo-ex-chip" style={{ background: positive ? 'var(--forest)' : '#FAF3E8', color: positive ? '#FAF3E8' : 'var(--terracotta)' }}>
+                  <span className="pendo-ex-chip" style={{ background: '#FAF3E8', color: positive ? 'var(--forest)' : 'var(--terracotta)' }}>
                     {positive ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
                     {marketData.change}
                   </span>
