@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Twitter, Linkedin, Github, Mail } from 'lucide-react';
 import SiteQrCode from './SiteQrCode';
+import PendoLogo from './PendoLogo';
 import { CONTACT_EMAIL } from '../config';
 
 const Footer = ({ apiStatus, onNavigate }) => {
@@ -82,16 +83,7 @@ const Footer = ({ apiStatus, onNavigate }) => {
                 marginBottom: '0.75rem',
               }}
             >
-              <span
-                style={{
-                  display: 'inline-block',
-                  width: '10px',
-                  height: '10px',
-                  background: 'var(--terracotta)',
-                  borderRadius: '50%',
-                  animation: 'pulse-dot 3s ease-in-out infinite',
-                }}
-              />
+              <PendoLogo size={28} theme="light" />
               PENDO
             </div>
 

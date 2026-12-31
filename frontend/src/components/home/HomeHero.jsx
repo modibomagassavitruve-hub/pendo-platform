@@ -103,10 +103,10 @@ export default function HomeHero({ markets = [], setActiveTab }) {
         </div>
       </div>
 
-      {brvm && brvm.value != null && (
+      {brvm && typeof brvm.rawValue === "number" && (
         <FloatCard
           label="BRVM Composite"
-          value={fmt(brvm.value, locale)}
+          value={fmt(brvm.rawValue, locale)}
           change={pct(brvm.changePercent, locale)}
           style={{ left: '3%', bottom: 32 }}
         />

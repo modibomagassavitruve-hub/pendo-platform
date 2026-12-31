@@ -334,6 +334,8 @@ const MarketsTab = ({ markets, lastUpdate, apiStatus, openAdmin }) => {
           exchangeId={selectedExchange}
           marketData={selectedMarketData}
           onClose={() => setSelectedExchange(null)}
+          order={markets.map(m => m.id)}
+          onNavigate={setSelectedExchange}
         />
       )}
     </div>

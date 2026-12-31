@@ -905,3 +905,120 @@ section {
   .pendo-hero-credit { white-space: normal; width: 90%; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .pendo-float { animation: none; } }
+
+/* ── Mouvement PENDO : rideaux, mots coupés, volet de rubrique ───────────── */
+:root { --ease-pendo: cubic-bezier(.7, 0, .2, 1); }
+@keyframes pendo-rise   { from { clip-path: inset(100% 0 0 0); transform: translateY(28px); opacity: .2 } to { clip-path: inset(0 0 0 0); transform: none; opacity: 1 } }
+@keyframes pendo-rise-b { from { clip-path: inset(100% 0 0 0); transform: translateY(28px); opacity: .2 } to { clip-path: inset(0 0 0 0); transform: none; opacity: 1 } }
+@keyframes pendo-fall   { from { clip-path: inset(0 0 100% 0); transform: translateY(-28px); opacity: .2 } to { clip-path: inset(0 0 0 0); transform: none; opacity: 1 } }
+@keyframes pendo-fall-b { from { clip-path: inset(0 0 100% 0); transform: translateY(-28px); opacity: .2 } to { clip-path: inset(0 0 0 0); transform: none; opacity: 1 } }
+.pendo-swap-up     { animation: pendo-rise   .7s var(--ease-pendo) both; }
+.pendo-swap-up-b   { animation: pendo-rise-b .7s var(--ease-pendo) both; }
+.pendo-swap-down   { animation: pendo-fall   .7s var(--ease-pendo) both; }
+.pendo-swap-down-b { animation: pendo-fall-b .7s var(--ease-pendo) both; }
+
+/* Entrée d'une rubrique : remplace l'ancien fondu */
+@keyframes tab-enter { from { clip-path: inset(0 0 100% 0); transform: translateY(22px); opacity: 0 } to { clip-path: inset(0 0 -40px 0); transform: none; opacity: 1 } }
+.animate-tab-enter { animation: tab-enter .75s var(--ease-pendo) .18s backwards; }
+
+/* Mot coupé en deux qui s'écarte */
+.pendo-split { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.pendo-split-a, .pendo-split-b { display: inline-block; }
+.pendo-split-a { animation: pendo-split-a .8s var(--ease-pendo) both; }
+.pendo-split-b { animation: pendo-split-b .8s var(--ease-pendo) both; font-style: italic; font-weight: 500; }
+.pendo-split-mid { display: inline-block; animation: pendo-mid .8s var(--ease-pendo) both; }
+@keyframes pendo-split-a { from { transform: translateX(-35%); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes pendo-split-b { from { transform: translateX(35%); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes pendo-mid { from { clip-path: inset(100% 0 0 0 round 10px); transform: scale(1.15) } to { clip-path: inset(0 0 0 0 round 10px); transform: none } }
+
+/* Volet plein écran au changement d'onglet */
+.pendo-curtain { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; pointer-events: none; animation: pendo-curtain .9s var(--ease-pendo) both; overflow: hidden; }
+.pendo-curtain-wax { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; opacity: .9; }
+.pendo-curtain-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(56px, 11vw, 170px); letter-spacing: -.03em; line-height: 1; gap: .12em; }
+@keyframes pendo-curtain {
+  0%   { clip-path: inset(100% 0 0 0); }
+  35%  { clip-path: inset(0 0 0 0); }
+  65%  { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pendo-swap-up, .pendo-swap-up-b, .pendo-swap-down, .pendo-swap-down-b,
+  .pendo-split-a, .pendo-split-b, .pendo-split-mid, .pendo-curtain { animation: none !important; }
+  .pendo-curtain { display: none; }
+}
+
+/* ── Sections de l'accueil ─────────────────────────────────────────────── */
+.pendo-home-wrap { max-width: 1240px; margin: 0 auto; padding: 80px 24px 0; }
+.pendo-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 4.5vw, 56px); line-height: 1.02; margin: 0; color: var(--ink); }
+.pendo-h2 em { font-weight: 500; color: #B03F10; }
+.pendo-link { all: unset; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--terracotta); }
+.pendo-link:hover { text-decoration: underline; }
+.pendo-place-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 32px; }
+.pendo-place { all: unset; box-sizing: border-box; cursor: pointer; border-radius: 28px; padding: 26px; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; animation: pendo-rise .8s var(--ease-pendo) both; transition: transform var(--transition-normal); }
+.pendo-place:hover { transform: translateY(-4px); }
+.pendo-place:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.pendo-band { position: relative; overflow: hidden; }
+.pendo-band-forest { background: var(--forest); color: var(--cream); }
+.pendo-band-ink { background: var(--ink); color: var(--cream); }
+.pendo-band-inner { position: relative; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 88px; padding-bottom: 88px; }
+.pendo-band-glow { position: absolute; inset: 0; background: radial-gradient(50% 70% at 80% 50%, rgba(176,63,16,.55), rgba(176,63,16,0) 70%); }
+.pendo-objects { flex: 1 1 420px; position: relative; min-height: 420px; }
+.pendo-objects img { position: absolute; filter: drop-shadow(0 24px 30px rgba(0,0,0,.45)); }
+.pendo-objects-note { position: absolute; left: 0; bottom: 0; border-radius: 20px; padding: 16px 20px; max-width: 290px; font-size: 14px; line-height: 1.5; margin: 0; }
+.pendo-glass-dark { background: rgba(26,20,16,.36); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(250,243,232,.18); color: var(--cream); }
+.pendo-mp-row { display: flex; align-items: baseline; gap: 14px; padding: 15px 0; border-bottom: 1px solid rgba(250,243,232,.14); font-size: 16px; }
+.pendo-mp-row:last-child { border-bottom: 0; }
+.pendo-chiwara { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); height: 86%; filter: drop-shadow(0 30px 50px rgba(0,0,0,.6)) sepia(.3); pointer-events: none; }
+.pendo-pill-dark { font: inherit; font-size: 15px; font-weight: 500; padding: 11px 20px; border-radius: 999px; cursor: pointer; color: var(--cream); background: rgba(26,20,16,.38); border: 1px solid rgba(250,243,232,.22); backdrop-filter: blur(14px); transition: background var(--transition-fast); }
+.pendo-pill-dark:hover { background: rgba(232,170,11,.25); }
+@media (max-width: 900px) {
+  .pendo-chiwara { opacity: .25; right: -10%; }
+  .pendo-objects { min-height: 320px; }
+}
+
+/* ── Fiche bourse ──────────────────────────────────────────────────────── */
+.pendo-ex-band { position: relative; padding: 1.25rem 1.5rem 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; overflow: hidden; transition: background-color .7s var(--ease-pendo), color .5s ease; }
+.pendo-ex-wax { position: absolute; right: 0; top: 0; bottom: 0; width: 30%; opacity: .8; -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%); mask-image: linear-gradient(90deg, transparent, #000 50%); }
+.pendo-ex-kicker { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin: .5rem 0 0; opacity: .85; }
+.pendo-ex-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 999px; cursor: pointer; color: inherit; background: rgba(250,243,232,.16); border: 1px solid currentColor; backdrop-filter: blur(10px); }
+.pendo-ex-btn:hover { background: rgba(250,243,232,.32); }
+.pendo-ex-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(48px, 9vw, 96px); line-height: 1; letter-spacing: -.03em; }
+.pendo-ex-flag { display: block; width: clamp(56px, 9vw, 88px); height: clamp(56px, 9vw, 88px); border-radius: 14px; overflow: hidden; background: rgba(250,243,232,.9); padding: 8px; box-sizing: border-box; }
+.pendo-ex-name { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; margin: .6rem 0 0; opacity: .9; }
+.pendo-ex-figures { display: flex; align-items: center; justify-content: center; gap: .9rem; flex-wrap: wrap; margin-top: .6rem; animation: pendo-rise .7s var(--ease-pendo) .12s both; }
+.pendo-ex-chip { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--font-mono); font-weight: 700; font-size: .95rem; padding: .3rem .8rem; border-radius: 999px; }
+.pendo-ex-strip { position: relative; display: flex; gap: .35rem; overflow-x: auto; padding: 1rem 0 .9rem; scrollbar-width: none; }
+.pendo-ex-strip::-webkit-scrollbar { display: none; }
+.pendo-ex-tab { flex: 0 0 auto; font-family: var(--font-mono); font-size: .75rem; padding: .35rem .7rem; border-radius: 999px; cursor: pointer; color: inherit; background: transparent; border: 1px solid transparent; opacity: .65; transition: all .3s var(--ease-pendo); }
+.pendo-ex-tab:hover { opacity: 1; }
+.pendo-ex-tab.is-on { opacity: 1; border-color: currentColor; background: rgba(250,243,232,.16); }
+
+/* ── Brief du jour (Actualités) ────────────────────────────────────────── */
+.pendo-h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 3vw, 36px); margin: 48px 0 18px; color: var(--ink); }
+.pendo-pill { flex-shrink: 0; font-family: var(--font-body); font-size: 14px; font-weight: 600; white-space: nowrap; padding: 9px 18px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(26,20,16,.18); background: transparent; color: var(--ink); transition: all .35s var(--ease-pendo); }
+.pendo-pill:hover { border-color: var(--ink); }
+.pendo-pill.is-on { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.pendo-brief-top { display: flex; flex-wrap: wrap; gap: 24px; }
+.pendo-brief-lead, .pendo-brief-card, .pendo-brief-small { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; text-align: left; position: relative; overflow: hidden; }
+.pendo-brief-lead:focus-visible, .pendo-brief-card:focus-visible, .pendo-brief-small:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.pendo-brief-lead { flex: 2 1 560px; min-height: 480px; justify-content: flex-end; gap: 14px; padding: 36px; border-radius: 32px; color: var(--cream); background: radial-gradient(70% 70% at 75% 35%, #2f7a58 0%, #1E4D3A 55%, #13291f 100%); animation: pendo-rise .8s var(--ease-pendo) both; }
+.pendo-brief-obj1 { position: absolute; right: 7%; top: 32px; height: 54%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); transition: transform .8s var(--ease-pendo); }
+.pendo-brief-obj2 { position: absolute; right: 34%; top: 26%; height: 24%; filter: drop-shadow(0 24px 30px rgba(0,0,0,.5)); transition: transform .8s var(--ease-pendo); }
+.pendo-brief-lead:hover .pendo-brief-obj1 { transform: translateY(-8px) rotate(-3deg); }
+.pendo-brief-lead:hover .pendo-brief-obj2 { transform: translateY(-6px) rotate(4deg); }
+.pendo-brief-tag { position: relative; align-self: flex-start; background: var(--sun); color: var(--ink); font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
+.pendo-brief-lead-title { position: relative; font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 3.6vw, 48px); line-height: 1.04; max-width: 680px; }
+.pendo-brief-meta { position: relative; font-size: 13px; opacity: .8; margin-top: auto; }
+.pendo-brief-side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 24px; }
+.pendo-brief-card { flex: 1; gap: 10px; padding: 26px; border-radius: 28px; color: var(--ink); animation: pendo-rise .8s var(--ease-pendo) .08s both; }
+.pendo-brief-card.is-terre { background: #B03F10; color: var(--cream); padding-bottom: 72px; }
+.pendo-brief-wax { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; opacity: .85; }
+.pendo-brief-kicker { position: relative; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.pendo-brief-side-title { position: relative; font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2vw, 26px); line-height: 1.12; }
+.pendo-brief-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.pendo-brief-small { min-height: 200px; gap: 12px; padding: 22px; border-radius: 24px; animation: pendo-rise .7s var(--ease-pendo) both; transition: transform var(--transition-normal); border: 1px solid rgba(26,20,16,.06); }
+.pendo-brief-small:hover { transform: translateY(-4px); }
+.pendo-brief-small-title { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.16; }
+@media (max-width: 640px) { .pendo-brief-lead { min-height: 380px; padding: 24px; } .pendo-brief-obj1 { height: 40%; opacity: .8; } .pendo-brief-obj2 { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pendo-brief-lead, .pendo-brief-card, .pendo-brief-small, .pendo-place { animation: none !important; } }

@@ -307,7 +307,7 @@ const EconomicCalendar = () => {
 
       {/* List View */}
       {viewMode === 'list' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+        <div key={`${filterCategory}|${filterCountry}|${filterImpact}`} className="pendo-swap-up" style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
           {events.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
               <Calendar style={{ width: '40px', height: '40px', color: 'var(--ink-mute)', opacity: 0.3, margin: '0 auto 0.75rem', display: 'block' }} />

@@ -357,7 +357,7 @@ const OpportunitiesTab = () => {
       </div>
 
       {/* Opportunity cards grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div key={`${filters.sector}|${filters.country}|${filters.sort}`} className="grid grid-cols-1 lg:grid-cols-2 gap-5 pendo-swap-up">
         {opportunities.slice(0, visibleCount).map((opp) => {
           const SectorIcon = getSectorIcon(opp.sector);
 

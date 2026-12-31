@@ -6,6 +6,8 @@ import { SkeletonArticleGrid } from './ui/SkeletonLoader';
 import logger from '../utils/logger';
 
 // Pastille de sentiment (score MarketAux de -1 à +1), affichée seulement si l'article en a un
+import { SwapReveal } from './ui/motion';
+
 const SentimentBadge = ({ value, t }) => {
   if (value == null || isNaN(Number(value))) return null;
   const v = Number(value);
@@ -71,6 +73,8 @@ const NewsSection = () => {
   const [news, setNews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all');
+  const [shown, setShown] = useState(15);
+  useEffect(() => { setShown(15); }, [filter]);
   const [refreshing, setRefreshing] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState(null);
 
@@ -239,20 +243,12 @@ const NewsSection = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       {/* Header */}
-      <div style={{
-        background: 'var(--cream-glow)',
-        border: '1.5px solid rgba(26,20,16,0.08)',
-        borderRadius: 'var(--radius-lg)',
-        padding: '1.5rem',
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
+      <div style={{ padding: '0.5rem 0 0' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ padding: '0.5rem', background: 'rgba(194,73,22,0.1)', borderRadius: '10px' }}>
-              <Newspaper style={{ width: '1.25rem', height: '1.25rem', color: 'var(--terracotta)' }} />
-            </div>
             <div>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: '1.25rem', color: 'var(--ink)' }}>
-                {t('news.financialNews')}
+              <h2 className="pendo-h2" style={{ fontSize: 'clamp(40px, 6vw, 80px)' }}>
+                {t('news.briefA', 'Le brief')} <em>{t('news.briefB', 'du jour')}</em>
               </h2>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--ink-mute)', marginTop: '0.1rem' }}>
                 {news.length} {t('market.articles')}
@@ -290,20 +286,7 @@ const NewsSection = () => {
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                style={{
-                  flexShrink: 0,
-                  padding: '0.35rem 0.85rem',
-                  borderRadius: '99px',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
-                  fontWeight: 500,
-                  whiteSpace: 'nowrap',
-                  border: isActive ? '1.5px solid rgba(194,73,22,0.35)' : '1.5px solid rgba(26,20,16,0.08)',
-                  background: isActive ? 'rgba(194,73,22,0.1)' : 'var(--cream-deep)',
-                  color: isActive ? 'var(--terracotta)' : 'var(--ink-mute)',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s',
-                }}
+                className={`pendo-pill${isActive ? ' is-on' : ''}`}
               >
                 {f === 'all' ? t('common.all') : getCategoryLabel(f)}
               </button>
@@ -312,8 +295,8 @@ const NewsSection = () => {
         </div>
       </div>
 
-      {/* News list */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[800px] overflow-y-auto pr-1 scrollbar-hide">
+      {/* Brief : article principal, deux à côté, puis « À lire aussi » (maquette validée le 31/12/2026) */}
+      <SwapReveal swapKey={filter} index={categories.indexOf(filter)}>
         {filteredNews.length === 0 ? (
           <div style={{ gridColumn: '1/-1', background: 'var(--cream-glow)', border: '1.5px solid rgba(26,20,16,0.08)', borderRadius: 'var(--radius-lg)', padding: '3rem 1.5rem', textAlign: 'center' }}>
             <Newspaper style={{ width: '3rem', height: '3rem', color: 'var(--ink-mute)', opacity: 0.3, display: 'block', margin: '0 auto 1rem' }} />
@@ -348,30 +331,23 @@ const NewsSection = () => {
             )}
           </div>
         ) : (
-          filteredNews.map((article, index) => {
-            const sourceUrl = getSourceUrl(article);
-            const sourceDomain = getSourceDomain(article);
-            const [catBg, catColor, catBorder] = getCategoryStyle(article.category);
-
-            return (
-              <ArticleCard
-                key={index}
-                article={article}
-                index={index}
-                sourceUrl={sourceUrl}
-                sourceDomain={sourceDomain}
-                catBg={catBg}
-                catColor={catColor}
-                catBorder={catBorder}
-                getCategoryLabel={getCategoryLabel}
-                formatDate={formatDate}
-                onSelect={setSelectedArticle}
-                t={t}
-              />
-            );
-          })
+          <BriefLayout
+            items={filteredNews.slice(0, shown)}
+            getCategoryLabel={getCategoryLabel}
+            getSourceDomain={getSourceDomain}
+            formatDate={formatDate}
+            onSelect={setSelectedArticle}
+            t={t}
+          />
         )}
-      </div>
+        {filteredNews.length > shown && (
+          <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+            <button type="button" className="pendo-btn pendo-btn-forest" onClick={() => setShown((n) => n + 12)}>
+              {t('news.more', "Plus d'articles")}
+            </button>
+          </div>
+        )}
+      </SwapReveal>
 
       {/* Article detail modal */}
       {selectedArticle && (
@@ -386,134 +362,6 @@ const NewsSection = () => {
           t={t}
         />
       )}
-    </div>
-  );
-};
-
-const ArticleCard = ({ article, index, sourceUrl, sourceDomain, catBg, catColor, catBorder, getCategoryLabel, formatDate, onSelect, t }) => {
-  const [hovered, setHovered] = React.useState(false);
-
-  return (
-    <div
-      style={{
-        background: 'var(--cream-glow)',
-        border: hovered ? '1.5px solid rgba(194,73,22,0.3)' : '1.5px solid rgba(26,20,16,0.08)',
-        borderRadius: 'var(--radius-lg)',
-        padding: '1.25rem',
-        transition: 'all 0.25s',
-        transform: hovered ? 'translateY(-2px)' : 'none',
-        boxShadow: hovered ? 'var(--shadow-warm)' : 'none',
-        animationDelay: `${index * 30}ms`,
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {/* Badges */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
-        {article.category && (
-          <span style={{
-            background: catBg, color: catColor, border: `1px solid ${catBorder}`,
-            padding: '0.2rem 0.6rem', borderRadius: '99px',
-            fontFamily: 'var(--font-mono)', fontSize: '0.65rem', fontWeight: 600,
-          }}>
-            {getCategoryLabel(article.category)}
-          </span>
-        )}
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--ink-mute)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-          <Clock style={{ width: '0.65rem', height: '0.65rem' }} />
-          {formatDate(article.published_at)}
-        </span>
-        {article.market_id && (
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--ink-mute)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-            <TrendingUp style={{ width: '0.65rem', height: '0.65rem' }} />
-            {article.market_id.toUpperCase()}
-          </span>
-        )}
-        {article.related_count > 1 && (
-          <span
-            title={(article.related_sources || []).map(s => s.source).join(', ')}
-            style={{
-              display: 'flex', alignItems: 'center', gap: '0.3rem',
-              padding: '0.15rem 0.5rem', borderRadius: '99px',
-              background: 'rgba(26,20,16,0.06)', color: 'var(--ink-soft)',
-              fontFamily: 'var(--font-mono)', fontSize: '0.65rem', fontWeight: 600,
-            }}
-          >
-            <Layers style={{ width: '0.65rem', height: '0.65rem' }} />
-            {t('news.multipleSources', { count: article.related_count })}
-          </span>
-        )}
-      </div>
-
-      {/* Title */}
-      <button onClick={() => onSelect(article)} style={{ display: 'block', width: '100%', textAlign: 'left', marginBottom: '0.5rem', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
-        <h3 style={{
-          fontFamily: 'var(--font-body)',
-          fontWeight: 600,
-          fontSize: '0.9375rem',
-          lineHeight: 1.4,
-          color: hovered ? 'var(--terracotta)' : 'var(--ink)',
-          transition: 'color 0.2s',
-          display: '-webkit-box',
-          WebkitLineClamp: 2,
-          WebkitBoxOrient: 'vertical',
-          overflow: 'hidden',
-        }}>
-          {decodeHtmlEntities(article.title)}
-        </h3>
-      </button>
-
-      {/* Summary */}
-      {article.summary && (
-        <p style={{
-          fontFamily: 'var(--font-body)',
-          fontSize: '0.825rem',
-          color: 'var(--ink-mute)',
-          lineHeight: 1.6,
-          marginBottom: '1rem',
-          display: '-webkit-box',
-          WebkitLineClamp: 3,
-          WebkitBoxOrient: 'vertical',
-          overflow: 'hidden',
-        }}>
-          {decodeHtmlEntities(article.summary)}
-        </p>
-      )}
-
-      {/* Footer */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.75rem', borderTop: '1px solid rgba(26,20,16,0.06)' }}>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--ink-mute)', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          {article.source || sourceDomain}
-        </span>
-        <SentimentBadge value={article.sentiment} t={t} />
-        <span style={{ flex: 1 }} />
-        {sourceUrl && (
-          <a
-            href={sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              display: 'flex', alignItems: 'center', gap: '0.35rem',
-              padding: '0.3rem 0.65rem',
-              background: 'rgba(194,73,22,0.08)',
-              color: 'var(--terracotta)',
-              border: '1px solid rgba(194,73,22,0.2)',
-              borderRadius: '99px',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.7rem',
-              fontWeight: 500,
-              textDecoration: 'none',
-              transition: 'all 0.2s',
-              flexShrink: 0,
-            }}
-          >
-            <Globe style={{ width: '0.75rem', height: '0.75rem' }} />
-            {t('news.source')}
-            <ExternalLink style={{ width: '0.65rem', height: '0.65rem' }} />
-          </a>
-        )}
-      </div>
     </div>
   );
 };
@@ -683,6 +531,64 @@ const ArticleModal = ({ article, onClose, getCategoryLabel, getCategoryStyle, ge
           </div>
         )}
       </div>
+    </div>
+  );
+};
+
+
+const BRIEF_COLORS = [
+  { bg: '#F2DDB4', fg: '#1A1410', tc: '#7E2B2B' },
+  { bg: '#1A1410', fg: '#FAF3E8', tc: '#E8AA0B' },
+  { bg: '#FFFFFF', fg: '#1A1410', tc: '#1E4D3A' },
+  { bg: '#E8AA0B', fg: '#1A1410', tc: '#1A1410' },
+];
+
+const BriefLayout = ({ items, getCategoryLabel, getSourceDomain, formatDate, onSelect, t }) => {
+  const [lead, ...rest] = items;
+  const side = rest.slice(0, 2);
+  const more = rest.slice(2);
+  const meta = (a) => [getSourceDomain(a) || a.source, a.published_at ? formatDate(a.published_at) : null].filter(Boolean).join(' · ');
+  const label = (a) => (a.category ? getCategoryLabel(a.category) : t('categories.news', 'Actualité'));
+  return (
+    <div>
+      <div className="pendo-brief-top">
+        {lead && (
+          <button type="button" className="pendo-brief-lead" onClick={() => onSelect(lead)}>
+            <img src="/da/poids1.webp" alt="" aria-hidden="true" className="pendo-brief-obj1" />
+            <img src="/da/poids2.webp" alt="" aria-hidden="true" className="pendo-brief-obj2" />
+            <span className="pendo-brief-tag">{label(lead)}</span>
+            <span className="pendo-brief-lead-title">{lead.title}</span>
+            <span className="pendo-brief-meta" style={{ color: '#d8e5dc' }}>{meta(lead)}</span>
+          </button>
+        )}
+        <div className="pendo-brief-side">
+          {side.map((a, i) => (
+            <button key={a.id || a.url || i} type="button" className={`pendo-brief-card ${i === 0 ? 'is-terre' : 'pendo-glass'}`} onClick={() => onSelect(a)}>
+              {i === 0 && <span className="pendo-wax pendo-brief-wax" aria-hidden="true" />}
+              <span className="pendo-brief-kicker" style={{ color: i === 0 ? '#F2DDB4' : 'var(--forest)' }}>{label(a)}</span>
+              <span className="pendo-brief-side-title">{a.title}</span>
+              <span className="pendo-brief-meta">{meta(a)}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {more.length > 0 && (
+        <>
+          <h3 className="pendo-h3">{t('news.readAlso', 'À lire aussi')}</h3>
+          <div className="pendo-brief-grid">
+            {more.map((a, i) => {
+              const c = BRIEF_COLORS[i % BRIEF_COLORS.length];
+              return (
+                <button key={a.id || a.url || i} type="button" className="pendo-brief-small" style={{ background: c.bg, color: c.fg, animationDelay: `${(i % 4) * 0.06}s` }} onClick={() => onSelect(a)}>
+                  <span className="pendo-brief-kicker" style={{ color: c.tc }}>{label(a)}</span>
+                  <span className="pendo-brief-small-title">{a.title}</span>
+                  <span className="pendo-brief-meta">{meta(a)}</span>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
     </div>
   );
 };

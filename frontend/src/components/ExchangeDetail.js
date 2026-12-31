@@ -1,15 +1,20 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { X, Globe, Clock, Building2, ExternalLink, DollarSign, TrendingUp, TrendingDown, BarChart3 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Globe, Clock, Building2, ExternalLink, DollarSign, TrendingUp, TrendingDown, BarChart3 } from 'lucide-react';
 import { getExchange } from '../data/africanExchanges';
 import { translateMarketSector } from '../utils/contentTranslations';
 import StockChart from './StockChart';
 import BrvmQuotes from './BrvmQuotes';
 import CountryEconomy from './CountryEconomy';
 import Flag from './ui/Flag';
+import { SwapReveal, SplitTitle } from './ui/motion';
 
-const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
+const BAND = [
+  ['#B03F10', '#FAF3E8'], ['#1E4D3A', '#FAF3E8'], ['#1A1410', '#F2DDB4'], ['#E8AA0B', '#1A1410'], ['#7E2B2B', '#FAF3E8'],
+];
+
+const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigate }) => {
   const { t, i18n } = useTranslation();
   const exchange = getExchange(exchangeId);
 
@@ -19,8 +24,20 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
   }, []);
 
   // Fermeture au clavier Escape
+  const idx = order.indexOf(exchangeId);
+  const go = (step) => {
+    if (!onNavigate || order.length < 2 || idx < 0) return;
+    onNavigate(order[(idx + step + order.length) % order.length]);
+  };
+  const goRef = React.useRef(go);
+  goRef.current = go;
+
   useEffect(() => {
-    const handleKey = (e) => { if (e.key === 'Escape') onClose(); };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowRight') goRef.current(1);
+      else if (e.key === 'ArrowLeft') goRef.current(-1);
+    };
     document.addEventListener('keydown', handleKey);
     return () => document.removeEventListener('keydown', handleKey);
   }, [onClose]);
@@ -61,99 +78,61 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
           animation: 'scale-in 0.2s ease-out',
         }}
       >
-        {/* Header */}
-        <div style={{
-          padding: '1.5rem',
-          borderBottom: '1px solid rgba(26,20,16,0.08)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '0.75rem 1rem',
-          position: 'sticky',
-          top: 0,
-          background: 'var(--cream-glow)',
-          zIndex: 10,
-          borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0',
-        }}>
-          {/* Gauche : drapeau + nom */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', minWidth: 0, flex: '1 1 260px' }}>
-            <div style={{
-              width: '56px',
-              height: '56px',
-              borderRadius: '50%',
-              background: 'var(--cream-deep)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '1.75rem',
-              flexShrink: 0,
-            }}>
-              <Flag emoji={exchange.flag} size="100%" />
-            </div>
-            <div style={{ minWidth: 0 }}>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.2rem' }}>
-                {exchange.code}
-                <span style={{ marginLeft: '0.5rem', color: 'var(--terracotta)' }}>#{exchange.rankAfrica} {t('exchange.africa')}</span>
-              </p>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: '1.3rem', color: 'var(--ink)', letterSpacing: '-0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {exchange.fullName}
-              </h2>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--ink-mute)', marginTop: '0.1rem' }}>
-                {exchange.city}
-              </p>
+        {/* Bandeau de la bourse : nom coupé en deux autour du drapeau, couleur qui change d'une bourse à l'autre */}
+        <div
+          className="pendo-ex-band"
+          style={{ background: BAND[(idx < 0 ? 0 : idx) % BAND.length][0], color: BAND[(idx < 0 ? 0 : idx) % BAND.length][1] }}
+        >
+          <div className="pendo-wax pendo-ex-wax" aria-hidden="true" />
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem' }}>
+            <p className="pendo-ex-kicker">
+              {exchange.city} · #{exchange.rankAfrica} {t('exchange.africa')}
+            </p>
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              {onNavigate && order.length > 1 && (
+                <>
+                  <button type="button" className="pendo-ex-btn" onClick={() => go(-1)} aria-label={t('common.previous', 'Bourse précédente')}><ChevronLeft size={18} /></button>
+                  <button type="button" className="pendo-ex-btn" onClick={() => go(1)} aria-label={t('common.next', 'Bourse suivante')}><ChevronRight size={18} /></button>
+                </>
+              )}
+              <button type="button" className="pendo-ex-btn" onClick={onClose} aria-label={t('common.close')}><X size={18} /></button>
             </div>
           </div>
-
-          {/* Droite : valeur + variation + bouton fermer */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexShrink: 0, marginLeft: 'auto' }}>
+          <div key={exchangeId} style={{ position: 'relative', textAlign: 'center', padding: '0.5rem 0 0.25rem' }}>
+            <SplitTitle text={exchange.code} gap={18} className="pendo-ex-title">
+              <span className="pendo-ex-flag"><Flag emoji={exchange.flag} size="100%" /></span>
+            </SplitTitle>
+            <h2 className="pendo-ex-name">{exchange.fullName}</h2>
             {marketData && (
-              <div style={{ textAlign: 'right' }}>
-                <p style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, fontSize: '1.5rem', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>
+              <div className="pendo-ex-figures">
+                <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', fontVariantNumeric: 'tabular-nums' }}>
                   {marketData.indexValue ?? marketData.value ?? '—'}
-                </p>
-                <span style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.3rem',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.85rem',
-                  fontWeight: 500,
-                  color: positive ? 'var(--forest)' : 'var(--terracotta)',
-                  fontVariantNumeric: 'tabular-nums',
-                }}>
-                  {marketData.change === '—' ? null : positive ? <TrendingUp style={{ width: '0.875rem', height: '0.875rem' }} /> : <TrendingDown style={{ width: '0.875rem', height: '0.875rem' }} />}
-                  {marketData.change}
                 </span>
+                {marketData.change !== '—' && (
+                  <span className="pendo-ex-chip" style={{ background: positive ? 'var(--forest)' : '#FAF3E8', color: positive ? '#FAF3E8' : 'var(--terracotta)' }}>
+                    {positive ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
+                    {marketData.change}
+                  </span>
+                )}
               </div>
             )}
-            <button
-              onClick={onClose}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '36px',
-                height: '36px',
-                borderRadius: '8px',
-                background: 'var(--cream-deep)',
-                border: '1.5px solid rgba(26,20,16,0.12)',
-                cursor: 'pointer',
-                color: 'var(--ink-soft)',
-                transition: 'all 0.2s',
-                flexShrink: 0,
-              }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'var(--ink)'; e.currentTarget.style.color = 'var(--cream)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'var(--cream-deep)'; e.currentTarget.style.color = 'var(--ink-soft)'; }}
-              aria-label={t('common.close')}
-            >
-              <X style={{ width: '1rem', height: '1rem' }} />
-            </button>
           </div>
+          {onNavigate && order.length > 1 && (
+            <div className="pendo-ex-strip" role="tablist" aria-label={t('navigation.markets', 'Marchés')}>
+              {order.map((id, i) => {
+                const ex = getExchange(id);
+                return (
+                  <button key={id} type="button" role="tab" aria-selected={id === exchangeId} className={`pendo-ex-tab${id === exchangeId ? ' is-on' : ''}`} onClick={() => onNavigate(id)}>
+                    {ex?.code || id}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Corps */}
-        <div style={{ padding: '1.5rem' }}>
+        <SwapReveal swapKey={exchangeId} index={idx} style={{ padding: '1.5rem' }}>
           {/* BRVM : cours réels datés (Supabase). Autres bourses : graphique historique. */}
           {exchangeId === 'brvm' ? (
             <BrvmQuotes />
@@ -293,7 +272,7 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData }) => {
               <ExternalLink style={{ width: '0.875rem', height: '0.875rem' }} />
             </a>
           )}
-        </div>
+        </SwapReveal>
       </div>
     </div>,
     document.body

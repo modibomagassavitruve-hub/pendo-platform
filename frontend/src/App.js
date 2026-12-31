@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { runApiDiagnostic } from './utils/apiDiagnostic';
 
 // ── Lazy-loaded tab components (code splitting) ─────────────────────────
+import { SectionCurtain } from './components/ui/motion';
 const DashboardTab = lazy(() => import('./components/DashboardTab'));
 const MarketsTab = lazy(() => import('./components/MarketsTab'));
 const LiveTicker = lazy(() => import('./components/LiveTicker'));
@@ -31,6 +32,7 @@ const MarketClosedPage = lazy(() => import('./components/MarketClosedPage'));
 const AlertModal = lazy(() => import('./components/AlertModal'));
 const HeroSection = lazy(() => import('./components/HeroSection'));
 const HomeHero = lazy(() => import('./components/home/HomeHero'));
+const HomeSections = lazy(() => import('./components/home/HomeSections'));
 
 // Composants Phase Bêta
 import BetaBanner from './components/BetaBanner';
@@ -280,10 +282,13 @@ function AppContent() {
         {t('common.skipToContent', 'Aller au contenu principal')}
       </a>
 
+      {/* Volet de rubrique au changement d'onglet */}
+      <SectionCurtain sectionId={activeTab} label={LEGAL_PAGES.includes(activeTab) ? '' : t(`navigation.${activeTab}`, activeTab)} />
+
       {/* Main Content — lazy-loaded tabs with Suspense */}
       <main id="main-content" aria-label={t('common.mainContent', 'Contenu principal')}>
         <Suspense fallback={<div className="container mx-auto px-4 py-6" style={{ maxWidth: '1280px' }}><TabLoader /></div>}>
-          {activeTab === 'dashboard' && <HomeHero markets={markets} setActiveTab={setActiveTab} />}
+          {activeTab === 'dashboard' && <><HomeHero markets={markets} setActiveTab={setActiveTab} /><HomeSections markets={markets} setActiveTab={setActiveTab} /></>}
           <div key={activeTab} className={activeTab === 'about' ? 'animate-tab-enter' : 'container mx-auto px-4 py-6 animate-tab-enter'} style={activeTab !== 'about' ? { maxWidth: '1280px' } : undefined}>
             {activeTab === 'dashboard' && (
               <DashboardTab

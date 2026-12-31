@@ -1,37 +1,24 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 /**
- * PendoLogo — P + ∞ géométrique moderne.
- * Deux cercles parfaits tangents + hampe verticale.
- * Dégradé symétrique : fondu aux deux extrémités.
+ * PendoLogo — logo actuel : deux boucles pleines et une tige verticale, en vert laqué
+ * (même dessin que le logo 3D de l'accueil et que l'avatar Instagram).
  *
  * @param {number} size   hauteur en px (défaut 36)
- * @param {string} theme  'dark'  → trait clair  (sur fond sombre)
- *                        'light' → trait foncé  (sur fond clair)
+ * @param {string} theme  'light' → vert PENDO (sur fond clair)
+ *                        'dark'  → crème (sur fond sombre)
  */
-const PendoLogo = ({ size = 36, theme = 'dark' }) => {
-  const color = theme === 'dark' ? '#FAF3E8' : '#1A1410';
-  const idLeft  = `pendo-fade-left-${theme}`;
-  const idRight = `pendo-fade-right-${theme}`;
+const PendoLogo = ({ size = 36, theme = 'light' }) => {
+  const uid = useId().replace(/:/g, '');
+  const gid = `pendo-laque-${uid}`;
 
-  // Géométrie : deux cercles tangents de rayon r
-  const r  = 32;
-  const cy = 48;            // centre cercle — haut du viewbox (≈36%) comme le bol du P
-  const cx1 = 60;           // centre cercle gauche (bol du P)
-  const cx2 = cx1 + r * 2;  // centre cercle droit  (∞ extension) = 124
-  const lx  = cx1 - r;      // extrémité gauche  = 28
-  const mid = cx1 + r;      // point de tangence  = 92
-  const rx  = cx2 + r;      // extrémité droite   = 156
+  // Géométrie de la maquette 3D : boucles de rayon 32 centrées en (60,48) et (124,48), tige en x = 92
+  const vw = 184;
+  const vh = 150;
+  const sw = 11;
 
-  // Tige : commence au sommet des cercles (à fleur), descend bien en dessous
-  const stemTop    = cy - r;         // = 16 — à fleur du haut de l'infini
-  const stemBottom = cy + r + 54;    // = 134 — longue jambe sous les cercles
-
-  // Viewbox
-  const vw = rx + 18;       // 174
-  const vh = stemBottom + 8; // 142
-
-  const sw = 7.5; // épaisseur de trait — fin et précis
+  const dark = theme === 'dark';
+  const stroke = dark ? '#FAF3E8' : `url(#${gid})`;
 
   return (
     <svg
@@ -40,54 +27,24 @@ const PendoLogo = ({ size = 36, theme = 'dark' }) => {
       viewBox={`0 0 ${vw} ${vh}`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
       aria-label="PENDO"
       style={{ display: 'block', flexShrink: 0 }}
     >
-      <defs>
-        {/* Fondu gauche accentué : invisible → opaque */}
-        <linearGradient id={idLeft} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%"   stopColor={color} stopOpacity="0"    />
-          <stop offset="35%"  stopColor={color} stopOpacity="0.08" />
-          <stop offset="65%"  stopColor={color} stopOpacity="0.75" />
-          <stop offset="100%" stopColor={color} stopOpacity="1"    />
-        </linearGradient>
-        {/* Fondu droit accentué : opaque → invisible */}
-        <linearGradient id={idRight} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%"   stopColor={color} stopOpacity="1"    />
-          <stop offset="35%"  stopColor={color} stopOpacity="0.75" />
-          <stop offset="65%"  stopColor={color} stopOpacity="0.08" />
-          <stop offset="100%" stopColor={color} stopOpacity="0"    />
-        </linearGradient>
-      </defs>
-
-      {/* Hampe verticale — centrée sur cy, répartie équitablement */}
-      <line
-        x1={mid} y1={stemTop}
-        x2={mid} y2={stemBottom}
-        stroke={color}
-        strokeWidth={sw + 1}
-        strokeLinecap="round"
-      />
-
-      {/* Bol du P — cercle gauche parfait
-          M mid,cy  → arc supérieur CCW → lx,cy  → arc inférieur CCW → mid,cy */}
-      <path
-        d={`M ${mid},${cy} A ${r},${r} 0 0 0 ${lx},${cy} A ${r},${r} 0 0 0 ${mid},${cy}`}
-        stroke={`url(#${idLeft})`}
-        strokeWidth={sw}
-        strokeLinecap="round"
-        fill="none"
-      />
-
-      {/* Extension ∞ — cercle droit parfait
-          M mid,cy  → arc supérieur CW → rx,cy  → arc inférieur CW → mid,cy */}
-      <path
-        d={`M ${mid},${cy} A ${r},${r} 0 0 1 ${rx},${cy} A ${r},${r} 0 0 1 ${mid},${cy}`}
-        stroke={`url(#${idRight})`}
-        strokeWidth={sw}
-        strokeLinecap="round"
-        fill="none"
-      />
+      {!dark && (
+        <defs>
+          <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="170" y2="140">
+            <stop offset="0%" stopColor="#3FA57C" />
+            <stop offset="45%" stopColor="#1E4D3A" />
+            <stop offset="100%" stopColor="#2C8A66" />
+          </linearGradient>
+        </defs>
+      )}
+      <g stroke={stroke} strokeWidth={sw} strokeLinecap="round">
+        <circle cx="60" cy="48" r="32" />
+        <circle cx="124" cy="48" r="32" />
+        <path d="M92 16 V136" />
+      </g>
     </svg>
   );
 };
