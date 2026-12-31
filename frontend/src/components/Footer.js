@@ -5,6 +5,14 @@ import SiteQrCode from './SiteQrCode';
 import PendoLogo from './PendoLogo';
 import { CONTACT_EMAIL, API_URL } from '../config';
 
+// Logos X et Threads (absents de la bibliothèque d'icônes utilisée)
+const XLogo = ({ style }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={style}><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.9L18.9 2zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3z"/></svg>
+);
+const ThreadsLogo = ({ style }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={style}><path d="M17.3 11.1c-.1 0-.2-.1-.3-.1-.2-3-1.8-4.7-4.6-4.7h-.1c-1.6 0-3 .7-3.8 2l1.5 1c.6-.9 1.6-1.1 2.3-1.1h.1c.9 0 1.6.3 2 .8.3.4.5.9.6 1.6-.8-.1-1.6-.2-2.5-.1-2.5.1-4.1 1.6-4 3.6.1 1 .6 1.9 1.4 2.5.7.5 1.6.7 2.6.7 1.3-.1 2.3-.6 3-1.5.5-.7.9-1.6 1-2.7.6.4 1.1.9 1.3 1.5.4 1 .4 2.6-.9 3.9-1.2 1.2-2.6 1.7-4.6 1.7-2.3 0-4-.7-5.1-2.2-1-1.3-1.6-3.2-1.6-5.6s.5-4.3 1.6-5.6c1.1-1.4 2.8-2.2 5.1-2.2 2.3 0 4 .7 5.2 2.2.6.7 1 1.6 1.3 2.6l1.8-.5c-.4-1.3-.9-2.4-1.7-3.3C17.6 2 15.3 1 12.4 1h-.1C9.3 1 7.1 2 5.6 3.9 4.3 5.6 3.6 7.9 3.6 10.9v.1c0 3 .7 5.3 2 7 1.5 1.9 3.7 2.9 6.7 2.9h.1c2.6 0 4.4-.7 5.9-2.2 2-2 1.9-4.4 1.3-5.9-.5-1.1-1.4-2-2.3-2.7zm-4.6 4.3c-1.1.1-2.2-.4-2.2-1.4 0-.7.5-1.6 2.3-1.7h.6c.7 0 1.3.1 1.9.2-.2 2.4-1.4 2.9-2.6 2.9z"/></svg>
+);
+
 const Footer = ({ apiStatus, onNavigate }) => {
   const { t } = useTranslation();
   // Ouvre l'onglet sans recharger la page ; un clic avec Ctrl ou Cmd garde le comportement du navigateur
@@ -31,6 +39,8 @@ const Footer = ({ apiStatus, onNavigate }) => {
   const socialLinks = [
     { icon: Instagram, href: 'https://www.instagram.com/pendo.marches.africains/', label: 'Instagram' },
     { icon: Facebook, href: 'https://www.facebook.com/profile.php?id=61597591275338', label: 'Facebook' },
+    { icon: XLogo, href: 'https://x.com/PENDOAFRIQUE', label: 'X' },
+    { icon: ThreadsLogo, href: 'https://www.threads.com/@pendo.marches.africains', label: 'Threads' },
     { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: 'Email' },
   ];
 
