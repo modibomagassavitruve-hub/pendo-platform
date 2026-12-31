@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Twitter, Linkedin, Github, Mail } from 'lucide-react';
+import { Instagram, Mail } from 'lucide-react';
 import SiteQrCode from './SiteQrCode';
 import PendoLogo from './PendoLogo';
-import { CONTACT_EMAIL } from '../config';
+import { CONTACT_EMAIL, API_URL } from '../config';
 
 const Footer = ({ apiStatus, onNavigate }) => {
   const { t } = useTranslation();
@@ -11,10 +11,25 @@ const Footer = ({ apiStatus, onNavigate }) => {
   const go = (link) => (link.tab && onNavigate ? (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); onNavigate(link.tab); } : undefined);
   const currentYear = new Date().getFullYear();
 
+  const [nlEmail, setNlEmail] = React.useState('');
+  const [nlState, setNlState] = React.useState('idle'); // idle | sending | ok | error
+  const subscribe = async (e) => {
+    e.preventDefault();
+    if (!nlEmail || nlState === 'sending') return;
+    setNlState('sending');
+    try {
+      const r = await fetch(`${API_URL}/feedback`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: nlEmail, category: 'newsletter', message: 'Inscription à la newsletter', page: 'footer' }),
+      });
+      setNlState(r.ok ? 'ok' : 'error');
+      if (r.ok) setNlEmail('');
+    } catch { setNlState('error'); }
+  };
+
   const socialLinks = [
-    { icon: Twitter, href: '#', label: 'Twitter' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn' },
-    { icon: Github, href: '#', label: 'GitHub' },
+    { icon: Instagram, href: 'https://www.instagram.com/pendo.marches.africains/', label: 'Instagram' },
     { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: 'Email' },
   ];
 
@@ -24,23 +39,21 @@ const Footer = ({ apiStatus, onNavigate }) => {
       links: [
         { label: t('footer.markets', 'Marchés'), href: '#', tab: 'markets' },
         { label: t('footer.analytics', 'Analyses'), href: '#', tab: 'analytics' },
-        { label: t('footer.pricing', 'Tarifs'), href: '#' },
-        { label: t('footer.api', 'API'), href: '#' },
+        { label: t('footer.news', 'Actualités'), href: '#', tab: 'news' },
+        { label: t('footer.opportunities', 'Opportunités'), href: '#', tab: 'opportunities' },
       ],
     },
     {
       title: t('footer.learnTitle', 'Apprendre'),
       links: [
         { label: t('footer.community', 'Communauté'), href: '#', tab: 'forum' },
-        { label: t('footer.blog', 'Blog'), href: '#' },
+        { label: t('footer.calendar', 'Calendrier économique'), href: '#', tab: 'calendar' },
       ],
     },
     {
       title: t('footer.pendoColumn', 'PENDO'),
       links: [
         { label: t('footer.aboutUs', 'À propos'), href: '#', tab: 'about' },
-        { label: t('footer.careers', 'Carrières'), href: '#' },
-        { label: t('footer.press', 'Presse'), href: '#' },
         { label: t('footer.contact', 'Contact'), href: `mailto:${CONTACT_EMAIL}` },
       ],
     },
@@ -143,6 +156,7 @@ const Footer = ({ apiStatus, onNavigate }) => {
                     key={social.label}
                     href={social.href}
                     aria-label={social.label}
+                    {...(social.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -195,11 +209,14 @@ const Footer = ({ apiStatus, onNavigate }) => {
               {t('footer.newsletterDesc', 'Les marchés africains chaque semaine, sans bruit.')}
             </p>
             <form
-              onSubmit={e => e.preventDefault()}
+              onSubmit={subscribe}
               style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}
             >
               <input
                 type="email"
+                required
+                value={nlEmail}
+                onChange={(e) => { setNlEmail(e.target.value); if (nlState !== 'sending') setNlState('idle'); }}
                 placeholder={t('footer.emailPlaceholder', 'votre@email.com')}
                 aria-label={t('footer.newsletter', 'Newsletter')}
                 style={{
@@ -241,9 +258,11 @@ const Footer = ({ apiStatus, onNavigate }) => {
                 onMouseEnter={e => { e.currentTarget.style.background = 'var(--terracotta)'; }}
                 onMouseLeave={e => { e.currentTarget.style.background = 'var(--ink)'; }}
               >
-                {t('footer.subscribe', "S'abonner")}
+                {nlState === 'sending' ? '…' : t('footer.subscribe', "S'abonner")}
               </button>
             </form>
+            {nlState === 'ok' && <p role="status" style={{ marginTop: '0.6rem', fontSize: '0.8rem', color: 'var(--forest)' }}>{t('footer.subscribed', 'Merci, votre adresse est bien enregistrée.')}</p>}
+            {nlState === 'error' && <p role="alert" style={{ marginTop: '0.6rem', fontSize: '0.8rem', color: 'var(--terracotta)' }}>{t('footer.subscribeError', "L'inscription n'a pas abouti, réessayez plus tard.")}</p>}
           </div>
 
           {/* Colonnes de liens */}

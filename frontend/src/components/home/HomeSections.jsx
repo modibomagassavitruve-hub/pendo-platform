@@ -117,7 +117,10 @@ export default function HomeSections({ markets = [], setActiveTab }) {
                   const n = parseFloat(c.changePercent);
                   return (
                     <div key={c.code} className="pendo-mp-row">
-                      <span style={{ flex: 1, fontWeight: 600 }}>{c.name}</span>
+                      <span style={{ flex: 1, fontWeight: 600 }}>
+                        {c.name}
+                        {c.date && <span style={{ display: 'block', fontSize: 11, fontWeight: 400, color: '#d8c8b0', fontFamily: 'var(--font-mono)' }}>{c.interval === 'monthly' ? t('home.monthAvg', 'moyenne de') + ' ' + new Date(c.date).toLocaleDateString(locale, { month: 'long', year: 'numeric' }) : new Date(c.date).toLocaleDateString(locale, { day: '2-digit', month: 'short' })}</span>}
+                      </span>
                       <span style={{ fontFamily: 'var(--font-mono)', fontSize: 17 }}>{num(c.value, locale, c.value >= 1000 ? 0 : 2)}</span>
                       <span style={{ fontSize: 12, color: '#d8c8b0', width: 84 }}>{c.unit}</span>
                       <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, width: 76, textAlign: 'right', color: n > 0 ? '#7fd1a8' : n < 0 ? '#f08a6a' : '#d8c8b0' }}>
@@ -132,7 +135,7 @@ export default function HomeSections({ markets = [], setActiveTab }) {
         </section>
       )}
 
-      <section className="pendo-band pendo-band-ink">
+      <section className="pendo-band pendo-band-ink" style={{ marginBottom: 48 }}>
         <div className="pendo-band-glow" aria-hidden="true" />
         <img className="pendo-chiwara" src="/da/chiwara.webp" alt={t('home.chiwaraAlt', 'Cimier Chi Wara, antilope sculptée des Bamana du Mali')} />
         <div className="pendo-home-wrap" style={{ position: 'relative', padding: '96px 24px' }}>

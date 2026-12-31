@@ -113,7 +113,7 @@ export default function HomeHero({ markets = [], setActiveTab }) {
       )}
       {brent && (
         <FloatCard
-          label={brent.name || 'Brent'}
+          label={`${brent.name || 'Brent'}${brent.date ? ` · ${new Date(brent.date).toLocaleDateString(locale, { day: '2-digit', month: '2-digit' })}` : ''}`}
           value={`${fmt(brent.value, locale)} $`}
           change={pct(brent.changePercent, locale)}
           style={{ right: '3%', top: 40, animationDelay: '-3s' }}

@@ -189,6 +189,9 @@ function AppContent() {
     return () => window.removeEventListener('popstate', onBack);
   }, []);
 
+  // Remonter en haut de page à chaque changement d'onglet
+  useEffect(() => { window.scrollTo(0, 0); }, [activeTab]);
+
   // Si l'utilisateur choisit de voir la page "Marché Fermé"
   if (showClosedPage) {
     return (

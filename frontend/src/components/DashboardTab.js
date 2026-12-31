@@ -401,7 +401,7 @@ const DashboardTab = ({ markets: marketsProp, apiStatus, setActiveTab, onOpenLog
       <LiveTicker />
 
       {/* ── Stat cards row ──────────────────────────────────────────────── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
         {isAuthenticated ? (
           <>
             <StatCard
