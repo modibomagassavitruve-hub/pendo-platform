@@ -429,7 +429,7 @@ const ArticleModal = ({ article, onClose, getCategoryLabel, getCategoryStyle, ge
           padding: '1.25rem 1.5rem',
           display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
           borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0',
-        }}>
+        }} className="pendo-modal-head">
           <TextileBadge swapKey={idx} index={idx < 0 ? 0 : idx} size={56} />
           <SwapReveal swapKey={idx} index={idx} style={{ flex: 1, paddingRight: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem', flexWrap: 'wrap' }}>

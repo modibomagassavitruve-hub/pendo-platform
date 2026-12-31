@@ -243,7 +243,7 @@ const OpportunitiesTab = () => {
 
       {/* Stats rapides */}
       {stats && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.75rem' }}>
+        <div className="pendo-opp-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.75rem' }}>
           {[
             { label: t('opportunities.totalOpportunities'), value: stats.total, color: 'var(--ink)' },
             { label: t('opportunities.totalMarkets'), value: stats.total_markets || stats.by_sector?.length || 0, color: 'var(--forest)' },
@@ -725,7 +725,7 @@ const OpportunityDetailModal = ({ opportunity, onClose, items = [], onNavigate }
         style={{ background: 'var(--cream-glow)', borderRadius: 'var(--radius-xl)', maxWidth: '960px', width: '100%', maxHeight: '90vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1.5px solid rgba(26,20,16,0.08)', boxShadow: 'var(--shadow-deep)', animation: 'scale-in 0.2s ease-out' }}
       >
         {/* Header */}
-        <div style={{ flexShrink: 0, background: 'var(--cream-glow)', borderBottom: '1px solid rgba(26,20,16,0.08)', borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0', padding: '1.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div style={{ flexShrink: 0, background: 'var(--cream-glow)', borderBottom: '1px solid rgba(26,20,16,0.08)', borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0', padding: '1.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }} className="pendo-modal-head">
           <TextileBadge swapKey={idx} index={idx < 0 ? 0 : idx} size={56} />
           <SwapReveal swapKey={idx} index={idx} style={{ flex: 1, minWidth: 0 }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: '1.2rem', color: 'var(--ink)', letterSpacing: '-0.02em', marginBottom: '0.4rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
