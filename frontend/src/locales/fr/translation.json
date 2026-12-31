@@ -1407,5 +1407,15 @@
       "usInflation": "Sur un an, guide les décisions de la Fed",
       "dollar": "S'il monte, les dettes en dollars pèsent plus"
     }
+  },
+  "home": {
+    "kicker": "17 bourses · 54 pays · chaque jour",
+    "titleA": "Les marchés africains,",
+    "titleB": "en clair.",
+    "sub": "Cours des bourses, actualités économiques et opportunités d'investissement du continent, expliqués simplement.",
+    "ctaMarkets": "Voir les marchés",
+    "ctaNews": "Le brief du jour",
+    "statueAlt": "Statue de la déesse Sekhmet, Égypte antique",
+    "credit": "Statues de Sekhmet, déesse gardienne, Égypte antique (vers 1390–1352 av. J.-C.)"
   }
 }

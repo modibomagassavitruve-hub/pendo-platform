@@ -30,6 +30,7 @@ const AdminPanel = lazy(() => import('./components/AdminPanel'));
 const MarketClosedPage = lazy(() => import('./components/MarketClosedPage'));
 const AlertModal = lazy(() => import('./components/AlertModal'));
 const HeroSection = lazy(() => import('./components/HeroSection'));
+const HomeHero = lazy(() => import('./components/home/HomeHero'));
 
 // Composants Phase Bêta
 import BetaBanner from './components/BetaBanner';
@@ -282,6 +283,7 @@ function AppContent() {
       {/* Main Content — lazy-loaded tabs with Suspense */}
       <main id="main-content" aria-label={t('common.mainContent', 'Contenu principal')}>
         <Suspense fallback={<div className="container mx-auto px-4 py-6" style={{ maxWidth: '1280px' }}><TabLoader /></div>}>
+          {activeTab === 'dashboard' && <HomeHero markets={markets} setActiveTab={setActiveTab} />}
           <div key={activeTab} className={activeTab === 'about' ? 'animate-tab-enter' : 'container mx-auto px-4 py-6 animate-tab-enter'} style={activeTab !== 'about' ? { maxWidth: '1280px' } : undefined}>
             {activeTab === 'dashboard' && (
               <DashboardTab

@@ -112,8 +112,8 @@ const Header = ({
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
+        backdropFilter: 'blur(18px) saturate(140%)',
+        WebkitBackdropFilter: 'blur(18px) saturate(140%)',
         backgroundColor: scrolled
           ? 'rgba(250, 243, 232, 0.92)'
           : 'rgba(250, 243, 232, 0.85)',

@@ -1419,5 +1419,15 @@
       "usInflation": "Year on year, guides Fed decisions",
       "dollar": "When it rises, dollar debts weigh more"
     }
+  },
+  "home": {
+    "kicker": "17 exchanges · 54 countries · every day",
+    "titleA": "African markets,",
+    "titleB": "made clear.",
+    "sub": "Stock exchange prices, economic news and investment opportunities across the continent, explained simply.",
+    "ctaMarkets": "See the markets",
+    "ctaNews": "Today's brief",
+    "statueAlt": "Statue of the goddess Sekhmet, ancient Egypt",
+    "credit": "Statues of Sekhmet, guardian goddess, ancient Egypt (c. 1390–1352 BC)"
   }
 }
