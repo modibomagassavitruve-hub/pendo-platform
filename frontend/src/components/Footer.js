@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Instagram, Mail } from 'lucide-react';
+import { Instagram, Facebook, Mail } from 'lucide-react';
 import SiteQrCode from './SiteQrCode';
 import PendoLogo from './PendoLogo';
 import { CONTACT_EMAIL, API_URL } from '../config';
@@ -30,6 +30,7 @@ const Footer = ({ apiStatus, onNavigate }) => {
 
   const socialLinks = [
     { icon: Instagram, href: 'https://www.instagram.com/pendo.marches.africains/', label: 'Instagram' },
+    { icon: Facebook, href: 'https://www.facebook.com/profile.php?id=61597591275338', label: 'Facebook' },
     { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: 'Email' },
   ];
 

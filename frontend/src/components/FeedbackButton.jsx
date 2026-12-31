@@ -7,6 +7,16 @@ const FeedbackButton = ({ onClick }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const [hasShownInitial, setHasShownInitial] = useState(false);
+  // Sur téléphone, le bouton n'apparaît qu'après avoir fait défiler l'écran d'accueil,
+  // pour ne pas recouvrir les boutons du haut de page.
+  const [hiddenOnPhone, setHiddenOnPhone] = useState(true);
+  useEffect(() => {
+    const check = () => setHiddenOnPhone(window.innerWidth < 640 && window.scrollY < window.innerHeight * 0.8);
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, []);
 
   useEffect(() => {
     if (!hasShownInitial) {
@@ -20,7 +30,7 @@ const FeedbackButton = ({ onClick }) => {
   }, [hasShownInitial]);
 
   return (
-    <div style={{ position: 'fixed', bottom: '1.5rem', right: '1.5rem', zIndex: 40 }}>
+    <div style={{ position: 'fixed', bottom: '1.5rem', right: '1.5rem', zIndex: 40, transition: 'opacity .3s, transform .3s', opacity: hiddenOnPhone ? 0 : 1, transform: hiddenOnPhone ? 'translateY(20px)' : 'none', pointerEvents: hiddenOnPhone ? 'none' : 'auto' }} aria-hidden={hiddenOnPhone || undefined}>
       {/* Tooltip */}
       <div
         style={{

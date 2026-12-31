@@ -11,13 +11,13 @@ const SEPARATOR = '\n\u200B\n'; // zero-width space separator that GTX preserves
 
 /** Translate a single text string from `from` to `to`.
  *  Pass from='auto' to let GTX detect the source language automatically. */
-async function translateOne(text, { from = 'fr', to }) {
+async function translateRaw(text, { from = 'fr', to }) {
   if (!text?.trim()) return text;
   // Skip if source is explicitly the same as target (auto-detect always proceeds)
   if (from !== 'auto' && from === to) return text;
 
   const sl = from === 'auto' ? 'auto' : from;
-  const cacheKey = `${CACHE_PREFIX}${sl}_${to}_${btoa(encodeURIComponent(text.slice(0, 80))).replace(/=/g, '')}`;
+  const cacheKey = `${CACHE_PREFIX}${sl}_${to}_${text.length}_${btoa(encodeURIComponent(text.slice(0, 80))).replace(/=/g, '')}`;
   const cached = sessionStorage.getItem(cacheKey);
   if (cached) return cached;
 
@@ -34,6 +34,40 @@ async function translateOne(text, { from = 'fr', to }) {
   } catch {
     return text; // silently fall back to original
   }
+}
+
+const MAX_CHARS = 1400; // au-delà, l'adresse GTX devient trop longue et la requête échoue
+
+// Coupe un texte long en morceaux de phrases complètes
+function splitText(text) {
+  if (text.length <= MAX_CHARS) return [text];
+  const sentences = text.match(/[^.!?\n]+[.!?]*[\s\n]*/g) || [text];
+  const out = [];
+  let cur = '';
+  for (const s of sentences) {
+    if ((cur + s).length > MAX_CHARS && cur) { out.push(cur); cur = ''; }
+    if (s.length > MAX_CHARS) { for (let i = 0; i < s.length; i += MAX_CHARS) out.push(s.slice(i, i + MAX_CHARS)); continue; }
+    cur += s;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+// Limite le nombre de requêtes GTX simultanées (sinon le service répond 429)
+let active = 0;
+const queue = [];
+function limit(fn) {
+  return new Promise((resolve) => {
+    const run = async () => { active += 1; try { resolve(await fn()); } finally { active -= 1; if (queue.length) queue.shift()(); } };
+    if (active < 4) run(); else queue.push(run);
+  });
+}
+
+async function translateOne(text, opts) {
+  if (!text?.trim()) return text;
+  const parts = splitText(text);
+  const done = await Promise.all(parts.map((p) => limit(() => translateRaw(p, opts))));
+  return done.join('');
 }
 
 /**
@@ -53,6 +87,19 @@ async function translateBatch(texts, { from = 'fr', to }) {
   }
 
   const joined = texts.join(SEPARATOR);
+  if (joined.length > MAX_CHARS) {
+    // Trop long pour un seul appel : on traduit par petits groupes
+    const groups = [];
+    let g = [];
+    let len = 0;
+    texts.forEach((txt) => {
+      if (len + (txt?.length || 0) > MAX_CHARS && g.length) { groups.push(g); g = []; len = 0; }
+      g.push(txt); len += (txt?.length || 0) + 3;
+    });
+    if (g.length) groups.push(g);
+    const res = await Promise.all(groups.map((grp) => translateBatch(grp, { from, to })));
+    return res.flat();
+  }
   const translated = await translateOne(joined, { from, to });
   const parts = translated.split(/\n[\u200B\s]*\n/);
   // If split doesn't produce the right number of parts, fall back to individual
