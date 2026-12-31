@@ -213,7 +213,7 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--cream)' }}>
+    <div className={`min-h-screen pendo-app ${activeTab === 'dashboard' ? 'pendo-app-home' : 'pendo-app-page'}`}>
         {/* Banner Phase Bêta */}
         <BetaBanner onFeedbackClick={() => setShowFeedbackModal(true)} />
 
@@ -246,7 +246,7 @@ function AppContent() {
 
       {/* Bannière Marché Fermé */}
       {!marketOpen && (
-        <div style={{ borderBottom: '1px solid rgba(26,20,16,0.08)', background: 'var(--cream-deep)', padding: '0.625rem 1rem' }}>
+        <div style={{ borderBottom: '1px solid rgba(26,20,16,0.06)', background: 'transparent', padding: '0.625rem 1rem' }}>
           <div className="container mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-sm">🌙</span>

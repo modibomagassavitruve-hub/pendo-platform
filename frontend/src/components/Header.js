@@ -112,12 +112,12 @@ const Header = ({
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        backdropFilter: 'blur(18px) saturate(140%)',
-        WebkitBackdropFilter: 'blur(18px) saturate(140%)',
         backgroundColor: scrolled
-          ? 'rgba(250, 243, 232, 0.92)'
-          : 'rgba(250, 243, 232, 0.85)',
-        borderBottom: `1px solid rgba(26, 20, 16, ${scrolled ? '0.1' : '0.06'})`,
+          ? 'rgba(250, 243, 232, 0.78)'
+          : 'rgba(250, 243, 232, 0)',
+        backdropFilter: scrolled ? 'blur(18px) saturate(140%)' : 'none',
+        WebkitBackdropFilter: scrolled ? 'blur(18px) saturate(140%)' : 'none',
+        borderBottom: `1px solid rgba(26, 20, 16, ${scrolled ? '0.1' : '0'})`,
         boxShadow: scrolled ? '0 2px 16px -4px rgba(26,20,16,0.08)' : 'none',
         transition: 'background-color 0.3s, box-shadow 0.3s, border-color 0.3s',
       }}

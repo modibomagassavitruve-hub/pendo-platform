@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { API_URL, SUPABASE_URL, SUPABASE_ANON_KEY } from '../config';
 import React, { useState, useEffect, memo } from 'react';
-import { Newspaper, Clock, TrendingUp, Globe, RefreshCw, X, ExternalLink, Layers } from 'lucide-react';
+import { Newspaper, Clock, TrendingUp, Globe, RefreshCw, X, ExternalLink, Layers, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SkeletonArticleGrid } from './ui/SkeletonLoader';
 import logger from '../utils/logger';
 
@@ -360,15 +360,28 @@ const NewsSection = () => {
           getSourceDomain={getSourceDomain}
           formatDate={formatDate}
           t={t}
+          items={filteredNews}
+          onNavigate={setSelectedArticle}
         />
       )}
     </div>
   );
 };
 
-const ArticleModal = ({ article, onClose, getCategoryLabel, getCategoryStyle, getSourceUrl, getSourceDomain, formatDate, t }) => {
+const ArticleModal = ({ article, onClose, getCategoryLabel, getCategoryStyle, getSourceUrl, getSourceDomain, formatDate, t, items = [], onNavigate }) => {
+  const idx = items.indexOf(article);
+  const go = (step) => {
+    if (!onNavigate || items.length < 2 || idx < 0) return;
+    onNavigate(items[(idx + step + items.length) % items.length]);
+  };
+  const goRef = React.useRef(go);
+  goRef.current = go;
   React.useEffect(() => {
-    const handleKey = (e) => { if (e.key === 'Escape') onClose(); };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowRight') goRef.current(1);
+      else if (e.key === 'ArrowLeft') goRef.current(-1);
+    };
     document.addEventListener('keydown', handleKey);
     document.body.style.overflow = 'hidden';
     return () => {
@@ -417,7 +430,7 @@ const ArticleModal = ({ article, onClose, getCategoryLabel, getCategoryStyle, ge
           display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
           borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0',
         }}>
-          <div style={{ flex: 1, paddingRight: '1rem' }}>
+          <SwapReveal swapKey={idx} index={idx} style={{ flex: 1, paddingRight: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem', flexWrap: 'wrap' }}>
               {article.category && (
                 <span style={{
@@ -440,7 +453,14 @@ const ArticleModal = ({ article, onClose, getCategoryLabel, getCategoryStyle, ge
               {article.source || sourceDomain}
               <SentimentBadge value={article.sentiment} t={t} />
             </p>
-          </div>
+          </SwapReveal>
+          {onNavigate && items.length > 1 && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginRight: '0.5rem', flexShrink: 0 }}>
+              <button type="button" className="pendo-nav-btn" onClick={() => go(-1)} aria-label={t('news.previous', 'Article précédent')}><ChevronLeft size={18} /></button>
+              <span className="pendo-nav-count">{idx + 1}/{items.length}</span>
+              <button type="button" className="pendo-nav-btn" onClick={() => go(1)} aria-label={t('news.next', 'Article suivant')}><ChevronRight size={18} /></button>
+            </div>
+          )}
           <button
             onClick={onClose}
             onMouseEnter={e => { e.currentTarget.style.background = 'var(--ink)'; e.currentTarget.style.color = 'var(--cream)'; }}
@@ -463,7 +483,7 @@ const ArticleModal = ({ article, onClose, getCategoryLabel, getCategoryStyle, ge
         </div>
 
         {/* Modal content - scrollable */}
-        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '1.5rem' }}>
+        <SwapReveal swapKey={idx} index={idx} style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '1.5rem' }}>
           {article.summary && (
             <div style={{
               background: 'rgba(194,73,22,0.05)',
@@ -489,7 +509,7 @@ const ArticleModal = ({ article, onClose, getCategoryLabel, getCategoryStyle, ge
               </p>
             </div>
           )}
-        </div>
+        </SwapReveal>
 
         {/* Modal footer - always visible */}
         {sourceUrl && (

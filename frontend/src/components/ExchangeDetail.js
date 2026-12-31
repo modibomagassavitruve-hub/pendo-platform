@@ -10,9 +10,7 @@ import CountryEconomy from './CountryEconomy';
 import Flag from './ui/Flag';
 import { SwapReveal, SplitTitle } from './ui/motion';
 
-const BAND = [
-  ['#B03F10', '#FAF3E8'], ['#1E4D3A', '#FAF3E8'], ['#1A1410', '#F2DDB4'], ['#E8AA0B', '#1A1410'], ['#7E2B2B', '#FAF3E8'],
-];
+import { textileFor } from '../data/textilePatterns';
 
 const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigate }) => {
   const { t, i18n } = useTranslation();
@@ -45,6 +43,7 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigat
   if (!exchange) return null;
 
   const positive = marketData?.positive ?? true;
+  const tex = textileFor(exchangeId);
 
   return createPortal(
     /* Overlay */
@@ -81,9 +80,9 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigat
         {/* Bandeau de la bourse : nom coupé en deux autour du drapeau, couleur qui change d'une bourse à l'autre */}
         <div
           className="pendo-ex-band"
-          style={{ background: BAND[(idx < 0 ? 0 : idx) % BAND.length][0], color: BAND[(idx < 0 ? 0 : idx) % BAND.length][1] }}
+          style={{ background: tex.bg, color: tex.fg }}
         >
-          <div className="pendo-wax pendo-ex-wax" aria-hidden="true" />
+          {tex.url && <div key={`tex-${exchangeId}`} className="pendo-ex-textile" style={{ backgroundImage: tex.url, backgroundSize: `${tex.size}px ${tex.size}px` }} aria-hidden="true" />}
           <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem' }}>
             <p className="pendo-ex-kicker">
               {exchange.city} · #{exchange.rankAfrica} {t('exchange.africa')}
@@ -103,6 +102,7 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigat
               <span className="pendo-ex-flag"><Flag emoji={exchange.flag} size="100%" /></span>
             </SplitTitle>
             <h2 className="pendo-ex-name">{exchange.fullName}</h2>
+            {tex.name && <p className="pendo-ex-motif">{t('exchange.motif', 'Motif')} : {tex.name} · {tex.where}</p>}
             {marketData && (
               <div className="pendo-ex-figures">
                 <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', fontVariantNumeric: 'tabular-nums' }}>

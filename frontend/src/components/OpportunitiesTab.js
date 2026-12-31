@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import {
   Search, Filter, TrendingDown, Building2, Heart,
   Cpu, Zap, Mountain, ShoppingBag, DollarSign, Globe, AlertCircle,
-  Star, Eye, ArrowRight, ChevronDown, ExternalLink, Clock
+  Star, Eye, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Clock
 } from 'lucide-react';
 import {
   companySizeMap,
@@ -17,6 +17,7 @@ import { API_URL } from '../config';
 import PublicTenders from './PublicTenders';
 import { useOpportunities } from '../hooks/useOpportunities';
 import { SkeletonStatGrid, SkeletonCardGrid } from './ui/SkeletonLoader';
+import { SwapReveal } from './ui/motion';
 
 const decodeHtmlEntities = (str) => {
   if (!str) return '';
@@ -422,6 +423,8 @@ const OpportunitiesTab = () => {
         <OpportunityDetailModal
           opportunity={selectedOpp}
           onClose={() => setSelectedOpp(null)}
+          items={opportunities.slice(0, visibleCount)}
+          onNavigate={setSelectedOpp}
         />
       )}
     </div>
@@ -573,7 +576,7 @@ const OppCard = ({ opp, SectorIcon, getSectorLabel, getCountryNameLabel, formatC
 
 // ─── Modal de détail d'opportunité ───────────────────────────────────────────
 
-const OpportunityDetailModal = ({ opportunity, onClose }) => {
+const OpportunityDetailModal = ({ opportunity, onClose, items = [], onNavigate }) => {
   const { t, i18n } = useTranslation();
   const [fullDetails, setFullDetails] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -583,8 +586,20 @@ const OpportunityDetailModal = ({ opportunity, onClose }) => {
     return () => { document.body.style.overflow = ''; };
   }, []);
 
+  const idx = items.findIndex((o) => (o.id ?? o.slug) === (opportunity.id ?? opportunity.slug));
+  const go = (step) => {
+    if (!onNavigate || items.length < 2 || idx < 0) return;
+    onNavigate(items[(idx + step + items.length) % items.length]);
+  };
+  const goRef = React.useRef(go);
+  goRef.current = go;
+
   useEffect(() => {
-    const handleKey = (e) => { if (e.key === 'Escape') onClose(); };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowRight') goRef.current(1);
+      else if (e.key === 'ArrowLeft') goRef.current(-1);
+    };
     document.addEventListener('keydown', handleKey);
     return () => document.removeEventListener('keydown', handleKey);
   }, [onClose]);
@@ -602,6 +617,7 @@ const OpportunityDetailModal = ({ opportunity, onClose }) => {
     };
 
     const fetchFullDetails = async () => {
+      setFullDetails((prev) => (prev ? localizeFields(opportunity) : prev));
       try {
         const identifier = opportunity.slug || opportunity.id;
         const res = await fetch(`${API_URL}/opportunities/${identifier}?lang=${i18n.language}`);
@@ -710,7 +726,7 @@ const OpportunityDetailModal = ({ opportunity, onClose }) => {
       >
         {/* Header */}
         <div style={{ flexShrink: 0, background: 'var(--cream-glow)', borderBottom: '1px solid rgba(26,20,16,0.08)', borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0', padding: '1.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <div style={{ flex: 1, minWidth: 0 }}>
+          <SwapReveal swapKey={idx} index={idx} style={{ flex: 1, minWidth: 0 }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: '1.2rem', color: 'var(--ink)', letterSpacing: '-0.02em', marginBottom: '0.4rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {decodeHtmlEntities(opportunity.title)}
             </h2>
@@ -732,7 +748,14 @@ const OpportunityDetailModal = ({ opportunity, onClose }) => {
                 </span>
               )}
             </div>
-          </div>
+          </SwapReveal>
+          {onNavigate && items.length > 1 && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginLeft: '0.75rem', flexShrink: 0 }}>
+              <button type="button" className="pendo-nav-btn" onClick={() => go(-1)} aria-label={t('opportunities.previous', 'Opportunité précédente')}><ChevronLeft size={18} /></button>
+              <span className="pendo-nav-count">{idx + 1}/{items.length}</span>
+              <button type="button" className="pendo-nav-btn" onClick={() => go(1)} aria-label={t('opportunities.next', 'Opportunité suivante')}><ChevronRight size={18} /></button>
+            </div>
+          )}
           <button
             onClick={onClose}
             onMouseEnter={e => { e.currentTarget.style.background = 'var(--ink)'; e.currentTarget.style.color = 'var(--cream)'; }}
@@ -744,7 +767,7 @@ const OpportunityDetailModal = ({ opportunity, onClose }) => {
         </div>
 
         {/* Scrollable body */}
-        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
+        <SwapReveal swapKey={idx} index={idx} style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
         {loading ? (
           <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '5rem 0' }}>
             <div style={{ width: '3rem', height: '3rem', borderRadius: '50%', border: '2px solid var(--cream-deep)', borderTopColor: 'var(--terracotta)', animation: 'spin 0.8s linear infinite' }} />
@@ -899,7 +922,7 @@ const OpportunityDetailModal = ({ opportunity, onClose }) => {
             {t('opportunities.unableToLoad')}
           </div>
         )}
-        </div>
+        </SwapReveal>
       </div>
     </div>,
     document.body
