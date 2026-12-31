@@ -1063,3 +1063,6 @@ section {
 .pendo-app-home .pendo-hero { background: transparent; }
 .pendo-app-home .pendo-hero > .pendo-grain { display: none; }
 .pendo-app-home .pendo-hero + div { background: var(--cream); }
+.pendo-ex-band h2, .pendo-ex-band p, .pendo-ex-kicker, .pendo-ex-name, .pendo-ex-motif { color: inherit !important; }
+.pendo-ex-textile { bottom: 56px; }
+.pendo-ex-strip { border-top: 1px solid currentColor; border-color: rgba(250,243,232,.18); }
