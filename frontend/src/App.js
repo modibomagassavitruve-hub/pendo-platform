@@ -30,7 +30,6 @@ const AdminPanel = lazy(() => import('./components/AdminPanel'));
 const MarketClosedPage = lazy(() => import('./components/MarketClosedPage'));
 const AlertModal = lazy(() => import('./components/AlertModal'));
 const HeroSection = lazy(() => import('./components/HeroSection'));
-const SlackView = lazy(() => import('./components/SlackView'));
 
 // Composants Phase Bêta
 import BetaBanner from './components/BetaBanner';
@@ -140,7 +139,6 @@ function AppContent() {
     if (resetToken) window.history.replaceState({}, '', window.location.pathname);
   };
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
-  const [showSlack, setShowSlack] = useState(false);
 
   const {
     markets,
@@ -187,26 +185,6 @@ function AppContent() {
     window.addEventListener('popstate', onBack);
     return () => window.removeEventListener('popstate', onBack);
   }, []);
-
-  // Vue "Slack" plein écran (nouveau format)
-  if (showSlack) {
-    return (
-      <Suspense fallback={<TabLoader />}>
-        <SlackView
-          onExit={() => setShowSlack(false)}
-          markets={markets}
-          lastUpdate={lastUpdate}
-          loading={loading}
-          apiStatus={apiStatus}
-          apiUrl={apiUrl}
-          setApiUrl={setApiUrl}
-          checkApiStatus={checkApiStatus}
-          refreshMarkets={refreshMarkets}
-          loadFallbackData={loadFallbackData}
-        />
-      </Suspense>
-    );
-  }
 
   // Si l'utilisateur choisit de voir la page "Marché Fermé"
   if (showClosedPage) {
@@ -293,7 +271,6 @@ function AppContent() {
           openAlerts={() => setShowAlerts(true)}
           marketOpen={marketOpen}
           onOpenLogin={() => setShowLogin(true)}
-          onOpenSlack={() => setShowSlack(true)}
           userMenuComponent={<UserMenu onOpenLogin={() => setShowLogin(true)} onChangePassword={() => setPasswordMode('change')} />}
         />
 
@@ -376,24 +353,6 @@ function AppContent() {
 
         {/* Bouton Feedback Flottant */}
         <FeedbackButton onClick={() => setShowFeedbackModal(true)} />
-
-        {/* Lanceur Vue Slack (nouveau format) */}
-        <button
-          onClick={() => setShowSlack(true)}
-          title="Ouvrir la vue Slack"
-          aria-label="Ouvrir la vue Slack"
-          className="pendo-slack-fab"
-          style={{
-            position: 'fixed', left: '1rem', bottom: '1rem', zIndex: 50,
-            display: 'flex', alignItems: 'center', gap: '8px',
-            padding: '10px 16px', borderRadius: '9999px', border: 'none', cursor: 'pointer',
-            background: 'linear-gradient(145deg, #C8613A, #A8481F)', color: '#fff',
-            fontWeight: 700, fontSize: '14px', boxShadow: '0 6px 18px rgba(168,72,31,0.35)',
-            fontFamily: 'var(--font-body)'
-          }}
-        >
-          <span style={{ fontSize: '16px' }}>◨</span> <span className="pendo-fab-label">Vue Slack</span>
-        </button>
 
         {/* Modal de Feedback */}
         <FeedbackModal

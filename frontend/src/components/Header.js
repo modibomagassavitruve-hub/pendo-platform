@@ -75,7 +75,6 @@ const Header = ({
   refreshMarkets,
   openAdmin,
   onOpenLogin,
-  onOpenSlack,
   userMenuComponent
 }) => {
   const { t } = useTranslation();
@@ -236,34 +235,6 @@ const Header = ({
               <MessageCircle style={{ width: '0.875rem', height: '0.875rem' }} />
               <span className="hidden md:inline">{t('navigation.chat')}</span>
             </button>
-
-            {/* Bouton Vue Slack */}
-            {onOpenSlack && (
-              <button
-                onClick={onOpenSlack}
-                title="Vue Slack"
-                className="hidden md:flex"
-                style={{
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  padding: '0.45rem 0.85rem',
-                  background: 'linear-gradient(145deg, #C8613A, #A8481F)',
-                  color: '#fff',
-                  fontWeight: 700,
-                  fontSize: '0.8rem',
-                  fontFamily: 'var(--font-body)',
-                  borderRadius: '99px',
-                  border: 'none',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s',
-                }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 8px 24px -8px rgba(168,72,31,0.5)'; }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}
-              >
-                <span style={{ fontSize: '0.95rem' }}>◨</span>
-                <span>Slack</span>
-              </button>
-            )}
 
             {/* Séparateur */}
             <div

@@ -850,9 +850,7 @@ section {
   body::before { display: none; }
 }
 
-/* Mobile : boutons flottants compacts et marge basse pour ne pas masquer le contenu */
+/* Mobile : marge basse pour que le bouton flottant ne masque pas le contenu */
 @media (max-width: 639px) {
-  .pendo-slack-fab { padding: 0 !important; width: 44px; height: 44px; justify-content: center; }
-  .pendo-slack-fab .pendo-fab-label { display: none; }
   main { padding-bottom: 4.5rem; }
 }
