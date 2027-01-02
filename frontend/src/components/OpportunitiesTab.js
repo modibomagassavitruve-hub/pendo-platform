@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import PhotoHead from './ui/PhotoHead';
+import { SECTION_PHOTOS } from '../data/sectionPhotos';
 import {
   Search, Filter, TrendingDown, Building2, Heart,
   Cpu, Zap, Mountain, ShoppingBag, DollarSign, Globe, AlertCircle,
@@ -233,13 +235,9 @@ const OpportunitiesTab = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      {/* Header */}
-      <div>
-        <p className="eyebrow" style={{ marginBottom: '0.4rem' }}>{t('opportunities.title')}</p>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: 'clamp(1.4rem,2.5vw,1.9rem)', color: 'var(--ink)', letterSpacing: '-0.025em', lineHeight: 1.1 }}>
-          {t('opportunities.subtitle')}
-        </h2>
-      </div>
+      <PhotoHead id="opp-title" photo={SECTION_PHOTOS.opportunities} kicker={t('opportunities.title')}
+        titleA={t('home.oppA2027', 'investir en afrique,')} titleB={t('home.oppB2027', 'secteur par secteur')} giant={t('home.oppGiant', 'investir')}
+        sub={t('opportunities.subtitle')} />
 
       {/* Stats rapides */}
       {stats && (

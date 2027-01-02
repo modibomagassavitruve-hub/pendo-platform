@@ -39,10 +39,12 @@ module.exports = {
         down: '#C24916',
       },
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
-        body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Menlo', 'monospace'],
-        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        display: ['Inter Tight', 'system-ui', 'sans-serif'],
+        serif: ['Instrument Serif', 'Georgia', 'serif'],
+        logo: ['Fraunces', 'Georgia', 'serif'],
+        body: ['Inter Tight', 'system-ui', 'sans-serif'],
+        mono: ['Inter Tight', 'system-ui', 'sans-serif'],
+        sans: ['Inter Tight', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         sm: '8px',

@@ -281,7 +281,11 @@
       "negative": "Negative",
       "neutral": "Neutral",
       "title": "Market sentiment (MarketAux)"
-    }
+    },
+    "briefA2027": "the daily",
+    "briefB2027": "brief",
+    "giant": "brief",
+    "sub2027": "Today's African economy, sorted and explained."
   },
   "forum": {
     "title": "PENDO Forum",
@@ -1431,6 +1435,20 @@
     "credit": "Statues of Sekhmet, guardian goddess, ancient Egypt (c. 1390–1352 BC)",
     "marketsKicker": "{{exchanges}} exchanges · {{countries}} countries · dated, sourced prices",
     "marketsTitleA": "The exchanges",
-    "marketsTitleB": "of the continent"
+    "marketsTitleB": "of the continent",
+    "giant": "africa",
+    "titleA2027": "african markets,",
+    "titleB2027": "made clear",
+    "marketsGiant": "markets",
+    "marketsTitleA2027": "the exchanges",
+    "marketsTitleB2027": "of the continent",
+    "placesA2027": "today",
+    "placesB2027": "on the exchanges",
+    "commoditiesA2027": "what the continent",
+    "commoditiesB2027": "sells the world",
+    "commoditiesGiant": "gold",
+    "oppA2027": "investing in africa,",
+    "oppB2027": "sector by sector",
+    "oppGiant": "invest"
   }
 }

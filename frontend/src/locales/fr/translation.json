@@ -281,7 +281,11 @@
       "negative": "Négatif",
       "neutral": "Neutre",
       "title": "Sentiment du marché (MarketAux)"
-    }
+    },
+    "briefA2027": "le brief",
+    "briefB2027": "du jour",
+    "giant": "brief",
+    "sub2027": "L'économie africaine du jour, triée et expliquée."
   },
   "forum": {
     "title": "Forum PENDO",
@@ -1419,6 +1423,20 @@
     "credit": "Statues de Sekhmet, déesse gardienne, Égypte antique (vers 1390–1352 av. J.-C.)",
     "marketsKicker": "{{exchanges}} bourses · {{countries}} pays · cours datés et sourcés",
     "marketsTitleA": "Les bourses",
-    "marketsTitleB": "du continent"
+    "marketsTitleB": "du continent",
+    "giant": "afrique",
+    "titleA2027": "les marchés africains,",
+    "titleB2027": "en clair",
+    "marketsGiant": "bourses",
+    "marketsTitleA2027": "les bourses",
+    "marketsTitleB2027": "du continent",
+    "placesA2027": "aujourd'hui",
+    "placesB2027": "sur les places",
+    "commoditiesA2027": "ce que le continent",
+    "commoditiesB2027": "vend au monde",
+    "commoditiesGiant": "or",
+    "oppA2027": "investir en afrique,",
+    "oppB2027": "secteur par secteur",
+    "oppGiant": "investir"
   }
 }

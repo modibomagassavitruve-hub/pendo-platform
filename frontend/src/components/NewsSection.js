@@ -4,6 +4,8 @@ import React, { useState, useEffect, memo } from 'react';
 import { Newspaper, Clock, TrendingUp, Globe, RefreshCw, X, ExternalLink, Layers, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SkeletonArticleGrid } from './ui/SkeletonLoader';
 import logger from '../utils/logger';
+import PhotoHead from './ui/PhotoHead';
+import { SECTION_PHOTOS } from '../data/sectionPhotos';
 
 // Pastille de sentiment (score MarketAux de -1 à +1), affichée seulement si l'article en a un
 import { SwapReveal, TextileBadge } from './ui/motion';
@@ -242,14 +244,14 @@ const NewsSection = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+      <PhotoHead id="news-title" photo={SECTION_PHOTOS.news} kicker={t('navigation.news', 'Actualités')}
+        titleA={t('news.briefA2027', 'le brief')} titleB={t('news.briefB2027', 'du jour')} giant={t('news.giant', 'brief')}
+        sub={t('news.sub2027', "L'économie africaine du jour, triée et expliquée.")} />
       {/* Header */}
       <div style={{ padding: '0.5rem 0 0' }}>
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <div>
-              <h2 className="pendo-h2" style={{ fontSize: 'clamp(40px, 6vw, 80px)' }}>
-                {t('news.briefA', 'Le brief')} <em>{t('news.briefB', 'du jour')}</em>
-              </h2>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--ink-mute)', marginTop: '0.1rem' }}>
                 {news.length} {t('market.articles')}
               </p>
@@ -557,11 +559,12 @@ const ArticleModal = ({ article, onClose, getCategoryLabel, getCategoryStyle, ge
 };
 
 
+// Design 2027 : cartes crème, la couleur seulement sur la rubrique
 const BRIEF_COLORS = [
-  { bg: '#F2DDB4', fg: '#1A1410', tc: '#7E2B2B' },
-  { bg: '#1A1410', fg: '#FAF3E8', tc: '#E8AA0B' },
-  { bg: '#FFFFFF', fg: '#1A1410', tc: '#1E4D3A' },
-  { bg: '#E8AA0B', fg: '#1A1410', tc: '#1A1410' },
+  { bg: '#FFFBF4', fg: '#1A1410', tc: '#7E2B2B' },
+  { bg: '#FFFBF4', fg: '#1A1410', tc: '#B03F10' },
+  { bg: '#FFFBF4', fg: '#1A1410', tc: '#1E4D3A' },
+  { bg: '#FFFBF4', fg: '#1A1410', tc: '#7E2B2B' },
 ];
 
 const BriefLayout = ({ items, getCategoryLabel, getSourceDomain, formatDate, onSelect, t }) => {
@@ -579,14 +582,13 @@ const BriefLayout = ({ items, getCategoryLabel, getSourceDomain, formatDate, onS
             <img src="/da/poids2.webp" alt="" aria-hidden="true" className="pendo-brief-obj2" />
             <span className="pendo-brief-tag">{label(lead)}</span>
             <span className="pendo-brief-lead-title">{lead.title}</span>
-            <span className="pendo-brief-meta" style={{ color: '#d8e5dc' }}>{meta(lead)}</span>
+            <span className="pendo-brief-meta">{meta(lead)}</span>
           </button>
         )}
         <div className="pendo-brief-side">
           {side.map((a, i) => (
-            <button key={a.id || a.url || i} type="button" className={`pendo-brief-card ${i === 0 ? 'is-terre' : 'pendo-glass'}`} onClick={() => onSelect(a)}>
-              {i === 0 && <span className="pendo-wax pendo-brief-wax" aria-hidden="true" />}
-              <span className="pendo-brief-kicker" style={{ color: i === 0 ? '#F2DDB4' : 'var(--forest)' }}>{label(a)}</span>
+            <button key={a.id || a.url || i} type="button" className="pendo-brief-card" onClick={() => onSelect(a)}>
+              <span className="pendo-brief-kicker" style={{ color: i === 0 ? '#B03F10' : 'var(--forest)' }}>{label(a)}</span>
               <span className="pendo-brief-side-title">{a.title}</span>
               <span className="pendo-brief-meta">{meta(a)}</span>
             </button>

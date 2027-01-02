@@ -47,9 +47,13 @@
   --radius-xl: 32px;
 
   /* Typographie */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Menlo', monospace;
+  /* Design 2027 (posts Instagram du 02/01/2027) : Inter Tight partout,
+     Instrument Serif italique pour le mot souligné, Fraunces pour le nom PENDO seulement */
+  --font-display: 'Inter Tight', system-ui, sans-serif;
+  --font-body: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'Inter Tight', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-logo: 'Fraunces', Georgia, serif;
 
   /* Layout */
   --max-width: 1280px;
@@ -1135,4 +1139,154 @@ section {
   .pendo-page-head { padding: 40px 18px 80px; border-radius: 24px; }
   /* Le bouton flottant ne cache pas le bas du pied de page */
   footer { padding-bottom: 88px !important; }
+}
+
+/* ============================================================
+   DESIGN 2027 — même direction que les posts Instagram du 02/01/2027
+   Moderne et épuré : fond crème, Inter Tight + Instrument Serif italique,
+   titres courts en minuscules, un mot géant avec l'objet ou la statue devant,
+   la couleur seulement en accent. Sans grain ni photo teintée.
+   Les effets 3D, les statues et les tissus de chaque bourse restent.
+   ============================================================ */
+body { font-variant-numeric: tabular-nums; }
+body::before, .pendo-grain { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -0.035em; font-variation-settings: normal; font-variant-numeric: normal; }
+h1 em, h2 em, h3 em, .display-xl em, .display-lg em, .display-md em,
+.pendo-hero-title em, .pendo-h2 em, .pendo-h3 em, .pendo-split-b {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-variation-settings: normal;
+}
+
+/* Fond uni crème partout, jusqu'en haut sous l'en-tête */
+.pendo-app, .pendo-app-home, .pendo-app-page { background: var(--cream) !important; background-image: none !important; }
+.pendo-hero, .pendo-app-home .pendo-hero { background: var(--cream); border-bottom: 1px solid rgba(26,20,16,.1); }
+
+/* Mot géant */
+.pendo-giant { display: block; font-family: var(--font-display); font-weight: 800; line-height: .78; letter-spacing: -.055em; color: #B03F10; white-space: nowrap; pointer-events: none; user-select: none; font-variant-numeric: normal; }
+
+/* Accueil : petit titre en haut, logo 3D, mot géant, statues devant */
+.pendo-hero { container-type: inline-size; justify-content: flex-start; padding-top: 24px; }
+.pendo-hero-top { padding-bottom: 8px; }
+.pendo-hero-top .pendo-kicker { margin-bottom: 10px; }
+.pendo-hero-giant { position: relative; z-index: 1; margin: 18px auto 0; text-align: center; }
+.pendo-hero-bottom { padding-top: 0; padding-bottom: 56px; }
+.pendo-hero-logo { position: relative; z-index: 3; margin-top: max(-9cqw, -150px); }
+.pendo-statue { z-index: 2; filter: drop-shadow(0 28px 40px rgba(26,20,16,.22)); }
+.pendo-hero-title { font-weight: 600; font-size: clamp(30px, 3.6vw, 52px); line-height: .98; letter-spacing: -.045em; }
+.pendo-hero-title em { color: #B03F10; font-size: 1.08em; }
+.pendo-hero-sub { color: var(--ink-soft); }
+.pendo-hero-credit { color: var(--ink-mute); }
+.pendo-kicker { font-family: var(--font-body); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-mute); }
+
+/* Boutons et cartes : encre, filet fin, aucun verre coloré */
+.pendo-btn-ink { background: var(--ink); color: var(--cream); }
+.pendo-btn-ink:hover { background: #B03F10; }
+.pendo-btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.pendo-btn-line:hover { background: var(--ink); color: var(--cream); }
+.pendo-card { background: #FFFBF4; border: 1px solid rgba(26,20,16,.1); box-shadow: 0 12px 32px rgba(26,20,16,.07); }
+.pendo-glass { background: rgba(255,251,244,.88); border: 1px solid rgba(26,20,16,.1); box-shadow: 0 12px 32px rgba(26,20,16,.07); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+/* Titres de section */
+.pendo-h2 { font-weight: 600; font-size: clamp(34px, 4.6vw, 60px); line-height: .98; letter-spacing: -.045em; }
+.pendo-h2 em { color: #B03F10; font-size: 1.06em; }
+.pendo-h3 { font-weight: 600; letter-spacing: -.035em; }
+
+/* Places du jour : cartes crème, la couleur sur la variation seulement */
+.pendo-place { background: #FFFBF4; color: var(--ink); border: 1px solid rgba(26,20,16,.1); border-radius: 24px; }
+.pendo-place:hover { border-color: var(--ink); }
+.pendo-place-value { display: block; font-size: clamp(30px, 3.4vw, 46px); font-weight: 600; letter-spacing: -.035em; }
+
+/* Blocs « mot géant + objet devant » (matières premières, opportunités) */
+.pendo-duo { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
+.pendo-stage { flex: 1 1 420px; position: relative; min-height: 460px; overflow: hidden; container-type: inline-size; border-bottom: 1px solid rgba(26,20,16,.12); }
+.pendo-stage-giant { position: absolute; left: 50%; top: 26%; transform: translateX(-50%); z-index: 0; }
+.pendo-stage-obj { position: absolute; bottom: 0; z-index: 1; filter: drop-shadow(0 24px 30px rgba(26,20,16,.25)); pointer-events: none; }
+.pendo-stage-note { position: absolute; left: 0; top: 0; bottom: auto; z-index: 2; margin: 0; max-width: 260px; font-size: 13px; line-height: 1.5; color: var(--ink-mute); }
+.pendo-mp-row { border-bottom: 1px solid rgba(26,20,16,.1); }
+
+/* En-tête de rubrique : crème, petit titre, mot géant coupé en bas */
+.pendo-page-head { background: transparent; container-type: inline-size; padding: 48px 24px 0; border-radius: 0; border-bottom: 1px solid rgba(26,20,16,.12); }
+.pendo-page-head .pendo-hero-title { font-size: clamp(36px, 5vw, 68px); }
+.pendo-head-giant { position: relative; text-align: center; margin: 32px auto -.16em; }
+
+/* Brief du jour : crème, rubrique en couleur */
+.pendo-brief-lead { background: #F4EADB; color: var(--ink); border: 1px solid rgba(26,20,16,.08); }
+.pendo-brief-tag { background: transparent; color: #B03F10; box-shadow: inset 0 0 0 1px currentColor; }
+.pendo-brief-lead-title, .pendo-brief-side-title, .pendo-brief-small-title { font-weight: 600; letter-spacing: -.03em; }
+.pendo-brief-meta { color: var(--ink-mute); opacity: 1; }
+.pendo-brief-card { background: #FFFBF4; color: var(--ink); border: 1px solid rgba(26,20,16,.1); }
+.pendo-brief-small { border-color: rgba(26,20,16,.1); }
+.pendo-brief-small:hover, .pendo-brief-card:hover { border-color: var(--ink); }
+
+/* Rideau entre rubriques : crème, seconde moitié en italique de couleur */
+.pendo-curtain-title { font-weight: 700; letter-spacing: -.05em; }
+.pendo-curtain-title .pendo-split-b { color: var(--curtain-accent, #B03F10); font-weight: 400; }
+.pendo-curtain-card { background: rgba(26,20,16,.05); }
+
+/* Fiche bourse : couleur et tissu de la bourse gardés, typographie 2027 */
+.pendo-ex-title { font-weight: 700; letter-spacing: -.05em; }
+.pendo-ex-name { font-family: var(--font-body); font-weight: 500; }
+.pendo-ex-kicker, .pendo-ex-motif, .pendo-ex-tab { font-family: var(--font-body); letter-spacing: .02em; text-transform: none; }
+
+@media (max-width: 760px) {
+  .pendo-duo { gap: 28px; }
+  .pendo-stage { min-height: 300px; flex-basis: 100%; }
+  .pendo-stage-note { font-size: 12px; max-width: 200px; }
+  .pendo-hero-giant { margin-top: 24px; }
+}
+@media (max-width: 640px) {
+  .pendo-page-head { padding: 32px 16px 0; }
+  .pendo-head-giant { margin-top: 20px; }
+  .pendo-kicker { font-size: 13px; letter-spacing: 0; }
+  .pendo-statue { height: 34%; opacity: 1; }
+}
+
+.pendo-brief-lead-title { font-size: clamp(26px, 2.8vw, 40px); line-height: 1.06; max-width: 58%; }
+@media (max-width: 760px) { .pendo-brief-lead-title { font-size: 24px; max-width: 100%; } }
+
+/* Fiche bourse, version photo (posts « photo pleine page ») : vraie photo de la ville,
+   code géant derrière les immeubles ; dessous, la couleur et le tissu de la bourse restent. */
+.pendo-ex-band.has-photo { padding-top: 0; }
+.pendo-ex-photo { position: relative; margin: 0 -1.5rem 1rem; height: clamp(240px, 38vw, 380px); overflow: hidden; container-type: inline-size; background: #1A1410; animation: pendo-ex-photo .9s var(--ease-pendo) both; }
+.pendo-ex-photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pendo-ex-photo-giant { position: absolute; left: 50%; transform: translate(-50%, -50%); z-index: 1; color: #FAF3E8; }
+.pendo-ex-photo-front { z-index: 2; }
+.pendo-ex-photo-veil { position: absolute; inset: 0; z-index: 3; background: linear-gradient(rgba(26,20,16,.38), rgba(26,20,16,0) 18%, rgba(26,20,16,0) 70%, rgba(26,20,16,.35)); }
+.pendo-ex-band.has-photo > .pendo-ex-top { position: absolute !important; top: 1.1rem; left: 1.5rem; right: 1.5rem; z-index: 5; color: #FAF3E8; }
+.pendo-ex-band.has-photo .pendo-ex-textile { top: clamp(240px, 38vw, 380px); }
+.pendo-ex-credit { font-size: .62rem; opacity: .6; }
+@keyframes pendo-ex-photo { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@media (max-width: 640px) { .pendo-ex-photo { margin: 0 -1rem .75rem; } .pendo-ex-band.has-photo > .pendo-ex-top { left: 1rem; right: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .pendo-ex-photo { animation: none; } }
+
+/* En-tête de rubrique « photo pleine page » (Marchés, Actualités, Opportunités) */
+.pendo-photohead-wrap { margin: 0 0 28px; }
+.pendo-photohead { position: relative; overflow: hidden; border-radius: 28px; height: clamp(440px, 52vw, 620px); background: #1A1410; color: #FAF3E8; container-type: inline-size; animation: pendo-ex-photo .9s var(--ease-pendo) both; }
+.pendo-photohead-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pendo-photohead-giant { position: absolute; left: 50%; transform: translate(-50%, -50%); z-index: 1; color: #FAF3E8; }
+.pendo-photohead-front { z-index: 2; }
+.pendo-photohead-veil { position: absolute; inset: 0; z-index: 3; background: linear-gradient(rgba(26,20,16,.35), rgba(26,20,16,0) 16%, rgba(26,20,16,0) 48%, rgba(26,20,16,.86)); }
+.pendo-photohead-top { position: absolute; z-index: 4; left: clamp(20px, 4vw, 48px); top: clamp(20px, 3.4vw, 40px); right: 24px; }
+.pendo-photohead-kicker { margin: 0 0 10px; font-size: 14px; font-weight: 500; color: rgba(250,243,232,.85); max-width: none; }
+.pendo-photohead-title { margin: 0; color: #FAF3E8; font-weight: 600; font-size: clamp(28px, 3.4vw, 48px); line-height: .98; letter-spacing: -.045em; }
+.pendo-photohead-title em { color: #FAF3E8; font-size: 1.08em; }
+.pendo-photohead-bottom { position: absolute; z-index: 4; left: clamp(20px, 4vw, 48px); right: clamp(20px, 4vw, 48px); bottom: clamp(20px, 3.4vw, 40px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.pendo-photohead-sub { margin: 10px 0 0; max-width: 560px; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.45; color: rgba(250,243,232,.92); }
+.pendo-photohead-cta { flex: none; width: 64px; height: 64px; border-radius: 50%; border: 0; cursor: pointer; background: #FAF3E8; color: #1A1410; font-size: 26px; font-weight: 600; transition: transform var(--transition-fast); }
+.pendo-photohead-cta:hover { transform: translateY(3px); }
+.pendo-photohead-credit { margin-top: 8px; font-size: 11px; color: var(--ink-mute); text-align: right; }
+@media (max-width: 640px) { .pendo-photohead { border-radius: 22px; height: 480px; } .pendo-photohead-cta { width: 52px; height: 52px; } }
+
+/* Fiche bourse entièrement en photo ; le tissu de la bourse se fond dans le bas de l'image, sa couleur reste en accent */
+.pendo-ex-band.has-photo { background: #1A1410 !important; color: #FAF3E8 !important; min-height: clamp(480px, 50vw, 580px); display: flex; flex-direction: column; justify-content: flex-end; }
+.pendo-ex-band.has-photo .pendo-ex-photo { position: absolute; inset: 0; margin: 0; height: auto; }
+.pendo-ex-band.has-photo .pendo-ex-photo-veil { background: linear-gradient(rgba(26,20,16,.45), rgba(26,20,16,0) 20%, rgba(26,20,16,0) 42%, rgba(26,20,16,.78) 72%, rgba(26,20,16,.92)); }
+.pendo-ex-band.has-photo > *:not(.pendo-ex-photo):not(.pendo-ex-top):not(.pendo-ex-textile) { position: relative; z-index: 5; }
+.pendo-ex-band.has-photo .pendo-ex-textile { top: auto !important; bottom: 0; left: 0; right: 0; width: 100%; height: 46%; z-index: 4; opacity: .55 !important; mix-blend-mode: soft-light; -webkit-mask-image: linear-gradient(transparent, #000 75%); mask-image: linear-gradient(transparent, #000 75%); }
+.pendo-ex-band.has-photo .pendo-ex-strip { border-color: rgba(250,243,232,.18); }
+.pendo-ex-band.has-photo .pendo-ex-tab.is-on { background: var(--ex); border-color: var(--ex); }
+.pendo-ex-band.has-photo .pendo-ex-name { font-size: 1.25rem; font-weight: 600; }
+@media (max-width: 640px) {
+  .pendo-ex-band.has-photo { min-height: 540px; }
+  .pendo-ex-band.has-photo .pendo-ex-photo-img { object-position: 50% 0 !important; }
+  .pendo-ex-band.has-photo .pendo-ex-photo-giant { top: 24% !important; font-size: 30cqw !important; }
 }

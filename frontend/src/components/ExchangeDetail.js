@@ -8,7 +8,8 @@ import StockChart from './StockChart';
 import BrvmQuotes from './BrvmQuotes';
 import CountryEconomy from './CountryEconomy';
 import Flag from './ui/Flag';
-import { SwapReveal, SplitTitle, FlickerCard } from './ui/motion';
+import { SwapReveal, SplitTitle, FlickerCard, giantSize } from './ui/motion';
+import { cityPhotoFor } from '../data/cityPhotos';
 
 import { textileFor, EXCHANGE_COLORS } from '../data/textilePatterns';
 
@@ -47,6 +48,7 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigat
 
   const positive = marketData?.positive ?? true;
   const tex = textileFor(exchangeId);
+  const cph = cityPhotoFor(exchangeId);
 
   return createPortal(
     /* Overlay */
@@ -82,11 +84,19 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigat
       >
         {/* Bandeau de la bourse : nom coupé en deux autour du drapeau, couleur qui change d'une bourse à l'autre */}
         <div
-          className="pendo-ex-band"
-          style={{ background: tex.bg, color: tex.fg }}
+          className={`pendo-ex-band${cph ? ' has-photo' : ''}`}
+          style={{ background: tex.bg, color: tex.fg, '--ex': tex.bg }}
         >
+          {cph && (
+            <div key={`ph-${exchangeId}`} className="pendo-ex-photo" aria-hidden="true">
+              <img className="pendo-ex-photo-img" src={cph.src} alt="" style={{ objectPosition: cph.cadre }} />
+              <span className="pendo-giant pendo-ex-photo-giant" style={{ top: `${cph.mot}%`, fontSize: giantSize(exchange.code, cph.taille || 62, 240) }}>{exchange.code}</span>
+              <img className="pendo-ex-photo-img pendo-ex-photo-front" src={cph.devant} alt="" style={{ objectPosition: cph.cadre }} />
+              <span className="pendo-ex-photo-veil" />
+            </div>
+          )}
           {tex.url && <div key={`tex-${exchangeId}`} className="pendo-ex-textile" style={{ backgroundImage: tex.url, backgroundSize: `${tex.size}px ${tex.size}px` }} aria-hidden="true" />}
-          <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem' }}>
+          <div className="pendo-ex-top" style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem' }}>
             <p className="pendo-ex-kicker">
               {exchange.city} · #{exchange.rankAfrica} {t('exchange.africa')}
             </p>
@@ -101,11 +111,12 @@ const ExchangeDetail = ({ exchangeId, onClose, marketData, order = [], onNavigat
             </div>
           </div>
           <div style={{ position: 'relative', textAlign: 'center', padding: '0.5rem 0 0.25rem' }}>
-            <SplitTitle text={exchange.code} gap={18} className="pendo-ex-title">
+            {!cph && <SplitTitle text={exchange.code} gap={18} className="pendo-ex-title">
               <FlickerCard swapKey={exchangeId} frames={FLICKER} count={8} interval={55} className="pendo-ex-flag" finalNode={<Flag emoji={exchange.flag} size="100%" />} />
-            </SplitTitle>
+            </SplitTitle>}
             <SwapReveal swapKey={exchangeId} index={idx}><h2 className="pendo-ex-name">{exchange.fullName}</h2></SwapReveal>
             {tex.name && <p className="pendo-ex-motif">{t('exchange.motif', 'Motif')} : {tex.name} · {tex.where}</p>}
+            {cph && <p className="pendo-ex-motif pendo-ex-credit">{t('exchange.photo', 'Photo')} : {cph.credit}</p>}
             {marketData && (
               <SwapReveal swapKey={exchangeId} index={idx} className="pendo-ex-figures">
                 <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', fontVariantNumeric: 'tabular-nums' }}>

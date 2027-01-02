@@ -176,10 +176,10 @@ const PortfolioPerformanceChart = () => {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(26,20,16,0.07)" vertical={false} />
-              <XAxis dataKey="displayDate" stroke="rgba(26,20,16,0.2)" tick={{ fill: 'var(--ink-mute)', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }} axisLine={{ stroke: 'rgba(26,20,16,0.1)' }} tickLine={false} />
-              <YAxis stroke="rgba(26,20,16,0.2)" tick={{ fill: 'var(--ink-mute)', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }} axisLine={{ stroke: 'rgba(26,20,16,0.1)' }} tickLine={false} tickFormatter={(value) => `${(value / 1000).toFixed(0)}k`} width={50} />
+              <XAxis dataKey="displayDate" stroke="rgba(26,20,16,0.2)" tick={{ fill: 'var(--ink-mute)', fontSize: 11, fontFamily: 'var(--font-mono)' }} axisLine={{ stroke: 'rgba(26,20,16,0.1)' }} tickLine={false} />
+              <YAxis stroke="rgba(26,20,16,0.2)" tick={{ fill: 'var(--ink-mute)', fontSize: 11, fontFamily: 'var(--font-mono)' }} axisLine={{ stroke: 'rgba(26,20,16,0.1)' }} tickLine={false} tickFormatter={(value) => `${(value / 1000).toFixed(0)}k`} width={50} />
               <Tooltip content={<CustomTooltip />} />
-              <Legend wrapperStyle={{ paddingTop: '16px', fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '12px', color: 'var(--ink-mute)' }} iconType="line" />
+              <Legend wrapperStyle={{ paddingTop: '16px', fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--ink-mute)' }} iconType="line" />
               <Area type="monotone" dataKey="totalValue" name={t('performance.totalValue')} stroke="#C24916" strokeWidth={2} fill="url(#colorValue)" dot={false} activeDot={{ r: 4, fill: '#C24916' }} />
               <Area type="monotone" dataKey="cashBalance" name={t('performance.cash')} stroke="#1E4D3A" strokeWidth={2} fill="url(#colorCash)" dot={false} activeDot={{ r: 4, fill: '#1E4D3A' }} />
             </AreaChart>

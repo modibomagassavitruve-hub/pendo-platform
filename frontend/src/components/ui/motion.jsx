@@ -81,19 +81,11 @@ export function SplitTitle({ text = '', children, gap = 0, className = '', style
   );
 }
 
+/* Design 2027 : volet crème, nom de la rubrique en encre, seconde moitié en italique de couleur. */
 const CURTAIN_COLORS = {
-  dashboard: ['#B03F10', '#FAF3E8'],
-  markets: ['#1E4D3A', '#FAF3E8'],
-  trading: ['#1A1410', '#F2DDB4'],
-  opportunities: ['#E8AA0B', '#1A1410'],
-  news: ['#7E2B2B', '#FAF3E8'],
-  portfolio: ['#1A1410', '#FAF3E8'],
-  analytics: ['#1E4D3A', '#F2DDB4'],
-  calendar: ['#B03F10', '#FAF3E8'],
-  notifications: ['#F2DDB4', '#1A1410'],
-  forum: ['#1E4D3A', '#FAF3E8'],
-  chat: ['#1A1410', '#FAF3E8'],
-  about: ['#B03F10', '#FAF3E8'],
+  dashboard: '#B03F10', markets: '#1E4D3A', trading: '#1A1410', opportunities: '#B03F10',
+  news: '#7E2B2B', portfolio: '#1E4D3A', analytics: '#1E4D3A', calendar: '#B03F10',
+  notifications: '#7E2B2B', forum: '#1E4D3A', chat: '#7E2B2B', about: '#B03F10',
 };
 
 const CURTAIN_IMAGES = {
@@ -113,10 +105,9 @@ export function SectionCurtain({ sectionId, label }) {
     return () => clearTimeout(t);
   }, [sectionId, label]);
   if (!run) return null;
-  const [bg, fg] = CURTAIN_COLORS[run.id] || ['#1A1410', '#FAF3E8'];
+  const accent = CURTAIN_COLORS[run.id] || '#B03F10';
   return (
-    <div key={run.n} className="pendo-curtain" style={{ background: bg, color: fg }} aria-hidden="true">
-      <div className="pendo-wax pendo-curtain-wax" />
+    <div key={run.n} className="pendo-curtain" style={{ background: '#FAF3E8', color: '#1A1410', '--curtain-accent': accent }} aria-hidden="true">
       <SplitTitle text={run.label} className="pendo-curtain-title" gap={24}>
         <FlickerCard swapKey={run.n} playOnMount count={9} interval={60} className="pendo-curtain-card" finalNode={<img src={CURTAIN_IMAGES[run.id] || '/da/sekhmet.webp'} alt="" aria-hidden="true" className="pendo-flicker-img" />} />
       </SplitTitle>
@@ -142,3 +133,8 @@ export function TextileBadge({ swapKey, index = 0, size = 64 }) {
     />
   );
 }
+
+/* Design 2027 : taille du mot géant pour qu'il remplisse la largeur de son bloc
+   (le bloc porte container-type: inline-size). */
+export const giantSize = (word = '', fill = 92, max = 380) =>
+  `min(${(fill / (Math.max(Array.from(word).length, 2) * 0.56)).toFixed(1)}cqw, ${max}px)`;

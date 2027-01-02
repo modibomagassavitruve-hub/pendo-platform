@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { API_URL } from '../../config';
 import PendoLogo from '../PendoLogo';
+import { giantSize } from '../ui/motion';
 
 /* Accueil : deux statues de Sekhmet (Égypte antique) encadrent le logo PENDO en 3D.
    Photos : Metropolitan Museum of Art, domaine public (CC0). */
@@ -50,7 +51,7 @@ function Logo3D() {
 function FloatCard({ label, value, change, style }) {
   const neg = String(change).includes('▼');
   return (
-    <div className="pendo-glass pendo-float" style={{ position: 'absolute', zIndex: 4, borderRadius: 20, padding: '14px 18px', minWidth: 190, ...style }}>
+    <div className="pendo-card pendo-float" style={{ position: 'absolute', zIndex: 4, borderRadius: 20, padding: '14px 18px', minWidth: 190, ...style }}>
       <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>{label}</div>
       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 26, fontWeight: 600, marginTop: 4, color: 'var(--ink)' }}>{value}</div>
       {change && <div style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700, color: neg ? 'var(--terracotta)' : 'var(--forest)' }}>{change}</div>}
@@ -79,25 +80,28 @@ export default function HomeHero({ markets = [], setActiveTab }) {
 
   return (
     <section className="pendo-hero" aria-labelledby="pendo-hero-title">
-      <div className="pendo-grain" aria-hidden="true" />
 
       <img className="pendo-statue pendo-statue-left" src="/da/sekhmet_m.webp" alt={t('home.statueAlt', 'Statue de la déesse Sekhmet, Égypte antique')} />
       <img className="pendo-statue pendo-statue-right" src="/da/sekhmet.webp" alt="" aria-hidden="true" />
 
-      <div className="pendo-hero-center">
-        <Logo3D />
+      {/* Design 2027, comme les posts : petit titre en haut, mot géant, le logo 3D et les statues passent devant */}
+      <div className="pendo-hero-center pendo-hero-top">
         <p className="pendo-kicker">{t('home.kicker', '17 bourses · 54 pays · chaque jour')}</p>
         <h1 id="pendo-hero-title" className="pendo-hero-title">
-          {t('home.titleA', 'Les marchés africains,')} <em>{t('home.titleB', 'en clair.')}</em>
+          {t('home.titleA2027', 'les marchés africains,')} <em>{t('home.titleB2027', 'en clair')}</em>
         </h1>
+      </div>
+      <span className="pendo-giant pendo-hero-giant" style={{ fontSize: giantSize(t('home.giant', 'afrique'), 90, 400) }} aria-hidden="true">{t('home.giant', 'afrique')}</span>
+      <div className="pendo-hero-center pendo-hero-bottom">
+        <div className="pendo-hero-logo"><Logo3D /></div>
         <p className="pendo-hero-sub">
           {t('home.sub', "Cours des bourses, actualités économiques et opportunités d'investissement du continent, expliqués simplement.")}
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginTop: 26 }}>
-          <button type="button" className="pendo-btn pendo-btn-forest" onClick={() => setActiveTab && setActiveTab('markets')}>
+          <button type="button" className="pendo-btn pendo-btn-ink" onClick={() => setActiveTab && setActiveTab('markets')}>
             {t('home.ctaMarkets', 'Voir les marchés')}
           </button>
-          <button type="button" className="pendo-btn pendo-glass" onClick={() => setActiveTab && setActiveTab('news')}>
+          <button type="button" className="pendo-btn pendo-btn-line" onClick={() => setActiveTab && setActiveTab('news')}>
             {t('home.ctaNews', 'Le brief du jour')}
           </button>
         </div>

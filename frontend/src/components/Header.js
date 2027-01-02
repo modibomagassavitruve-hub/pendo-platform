@@ -147,10 +147,10 @@ const Header = ({
 
             {/* Wordmark */}
             <span style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontWeight: 700,
-              fontSize: '1.25rem',
-              letterSpacing: '0.08em',
+              fontFamily: 'var(--font-logo)',
+              fontWeight: 600,
+              fontSize: '1.3rem',
+              letterSpacing: '0.04em',
               color: 'var(--ink)',
               lineHeight: 1,
               textTransform: 'uppercase',

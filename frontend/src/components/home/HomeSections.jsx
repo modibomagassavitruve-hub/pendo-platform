@@ -3,16 +3,15 @@ import { useTranslation } from 'react-i18next';
 import { API_URL } from '../../config';
 import { getExchange } from '../../data/africanExchanges';
 import { getTranslation, countryTranslations } from '../../utils/contentTranslations';
+import { giantSize } from '../ui/motion';
 
 /* Sections de l'accueil validées sur la maquette du 31/12/2026 :
    places du jour, matières premières (poids akan), opportunités (cimier Chi Wara). */
 
-const CARD_STYLES = [
-  { bg: '#B03F10', fg: '#FAF3E8' },
-  { bg: '#F2DDB4', fg: '#1A1410' },
-  { bg: '#1A1410', fg: '#FAF3E8' },
-  { bg: '#E8AA0B', fg: '#1A1410' },
-];
+/* Design 2027 : plus de grands aplats de couleur, la couleur ne sert qu'à souligner un chiffre. */
+const UP = '#1E4D3A';
+const DOWN = '#B03F10';
+const tone = (v) => { const n = parseFloat(v); return n > 0 ? UP : n < 0 ? DOWN : '#766659'; };
 
 const num = (v, locale, d = 2) => {
   const n = parseFloat(v);
@@ -61,7 +60,7 @@ export default function HomeSections({ markets = [], setActiveTab }) {
       {cards.length > 0 && (
         <section className="pendo-home-wrap">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap' }}>
-            <h2 className="pendo-h2">{t('home.placesA', "Aujourd'hui")} <em>{t('home.placesB', 'sur les places')}</em></h2>
+            <h2 className="pendo-h2">{t('home.placesA2027', "aujourd'hui")}<br /><em>{t('home.placesB2027', 'sur les places')}</em></h2>
             <button type="button" className="pendo-link" onClick={() => setActiveTab && setActiveTab('markets')}>
               {t('home.allMarkets', 'Toutes les bourses')} →
             </button>
@@ -69,22 +68,21 @@ export default function HomeSections({ markets = [], setActiveTab }) {
           <div className="pendo-place-grid">
             {cards.map((m, i) => {
               const ex = getExchange(m.id) || {};
-              const s = CARD_STYLES[i % CARD_STYLES.length];
               return (
                 <button
                   type="button"
                   key={m.id}
                   className="pendo-place"
-                  style={{ background: s.bg, color: s.fg, animationDelay: `${i * 0.08}s` }}
+                  style={{ animationDelay: `${i * 0.08}s` }}
                   onClick={() => setActiveTab && setActiveTab('markets')}
                 >
                   <span style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, fontWeight: 600, gap: 8 }}>
                     <span>{ex.country ? getTranslation(ex.country, countryTranslations, i18n.language) : m.name}</span>
-                    <span style={{ fontFamily: 'var(--font-mono)' }}>{ex.code || m.id.toUpperCase()}</span>
+                    <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink-mute)' }}>{ex.code || m.id.toUpperCase()}</span>
                   </span>
                   <span>
-                    <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: 600 }}>{num(m.rawValue, locale)}</span>
-                    <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 15, fontWeight: 700, marginTop: 4 }}>{pct(m.changePercent, locale)}</span>
+                    <span className="pendo-place-value">{num(m.rawValue, locale)}</span>
+                    <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 15, fontWeight: 700, marginTop: 4, color: tone(m.changePercent) }}>{pct(m.changePercent, locale)}</span>
                   </span>
                 </button>
               );
@@ -93,64 +91,62 @@ export default function HomeSections({ markets = [], setActiveTab }) {
         </section>
       )}
 
-      <div className="pendo-wax" style={{ height: 56, marginTop: 48 }} aria-hidden="true" />
-
       {mp.length > 0 && (
-        <section className="pendo-band pendo-band-forest">
-          <div className="pendo-grain" style={{ opacity: 0.45 }} aria-hidden="true" />
-          <div className="pendo-home-wrap pendo-band-inner">
-            <div className="pendo-objects">
-              <img src="/da/poids1.webp" alt={t('home.goldWeightAlt', "Poids akan en laiton pour peser la poudre d'or")} style={{ left: '4%', top: 0, height: '72%' }} />
-              <img src="/da/poids2.webp" alt="" aria-hidden="true" style={{ right: '6%', top: '8%', height: '40%' }} />
-              <img src="/da/poids3.webp" alt="" aria-hidden="true" style={{ right: '18%', bottom: '2%', height: '36%' }} />
-              <p className="pendo-glass-dark pendo-objects-note">
-                {t('home.goldWeightNote', "Poids à peser l'or akan (Ghana, Côte d'Ivoire) : la mesure de la valeur, en Afrique, ne date pas d'hier.")}
-              </p>
-            </div>
-            <div style={{ flex: '1 1 480px' }}>
-              <p className="pendo-kicker" style={{ color: 'var(--sun)' }}>{t('commodities.title', 'Matières premières')}</p>
-              <h2 className="pendo-h2" style={{ color: 'var(--cream)' }}>
-                {t('home.commoditiesA', 'Ce que le continent')} <em style={{ color: '#F2DDB4' }}>{t('home.commoditiesB', 'vend au monde')}</em>
-              </h2>
-              <div className="pendo-glass-dark" style={{ borderRadius: 28, padding: '6px 24px', marginTop: 28 }}>
-                {mp.map((c) => {
-                  const n = parseFloat(c.changePercent);
-                  return (
-                    <div key={c.code} className="pendo-mp-row">
-                      <span style={{ flex: 1, fontWeight: 600 }}>
-                        {c.name}
-                        {c.date && <span style={{ display: 'block', fontSize: 11, fontWeight: 400, color: '#d8c8b0', fontFamily: 'var(--font-mono)' }}>{c.interval === 'monthly' ? t('home.monthAvg', 'moyenne de') + ' ' + new Date(c.date).toLocaleDateString(locale, { month: 'long', year: 'numeric' }) : new Date(c.date).toLocaleDateString(locale, { day: '2-digit', month: 'short' })}</span>}
-                      </span>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 17 }}>{num(c.value, locale, c.value >= 1000 ? 0 : 2)}</span>
-                      <span style={{ fontSize: 12, color: '#d8c8b0', width: 84 }}>{c.unit}</span>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, width: 76, textAlign: 'right', color: n > 0 ? '#7fd1a8' : n < 0 ? '#f08a6a' : '#d8c8b0' }}>
-                        {isNaN(n) ? '' : `${n > 0 ? '+' : ''}${n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
+        <section className="pendo-home-wrap pendo-duo">
+          <div className="pendo-stage">
+            <span className="pendo-giant pendo-stage-giant" style={{ fontSize: giantSize(t('home.commoditiesGiant', 'or'), 90, 340) }} aria-hidden="true">{t('home.commoditiesGiant', 'or')}</span>
+            <img src="/da/poids1.webp" alt={t('home.goldWeightAlt', "Poids akan en laiton pour peser la poudre d'or")} className="pendo-stage-obj" style={{ left: '10%', height: '58%' }} />
+            <img src="/da/poids2.webp" alt="" aria-hidden="true" className="pendo-stage-obj" style={{ right: '12%', height: '38%' }} />
+            <img src="/da/poids3.webp" alt="" aria-hidden="true" className="pendo-stage-obj" style={{ left: '48%', height: '28%' }} />
+            <p className="pendo-stage-note">
+              {t('home.goldWeightNote', "Poids à peser l'or akan (Ghana, Côte d'Ivoire) : la mesure de la valeur, en Afrique, ne date pas d'hier.")}
+            </p>
+          </div>
+          <div style={{ flex: '1 1 440px' }}>
+            <p className="pendo-kicker">{t('commodities.title', 'Matières premières')}</p>
+            <h2 className="pendo-h2">
+              {t('home.commoditiesA2027', 'ce que le continent')}<br /><em>{t('home.commoditiesB2027', 'vend au monde')}</em>
+            </h2>
+            <div style={{ marginTop: 28 }}>
+              {mp.map((c) => {
+                const n = parseFloat(c.changePercent);
+                return (
+                  <div key={c.code} className="pendo-mp-row">
+                    <span style={{ flex: 1, fontWeight: 600 }}>
+                      {c.name}
+                      {c.date && <span style={{ display: 'block', fontSize: 11, fontWeight: 400, color: 'var(--ink-mute)' }}>{c.interval === 'monthly' ? t('home.monthAvg', 'moyenne de') + ' ' + new Date(c.date).toLocaleDateString(locale, { month: 'long', year: 'numeric' }) : new Date(c.date).toLocaleDateString(locale, { day: '2-digit', month: 'short' })}</span>}
+                    </span>
+                    <span style={{ fontSize: 17, fontWeight: 600 }}>{num(c.value, locale, c.value >= 1000 ? 0 : 2)}</span>
+                    <span style={{ fontSize: 12, color: 'var(--ink-mute)', width: 84 }}>{c.unit}</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, width: 76, textAlign: 'right', color: tone(n) }}>
+                      {isNaN(n) ? '' : `${n > 0 ? '+' : ''}${n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
       )}
 
-      <section className="pendo-band pendo-band-ink" style={{ marginBottom: 48 }}>
-        <div className="pendo-band-glow" aria-hidden="true" />
-        <img className="pendo-chiwara" src="/da/chiwara.webp" alt={t('home.chiwaraAlt', 'Cimier Chi Wara, antilope sculptée des Bamana du Mali')} />
-        <div className="pendo-home-wrap" style={{ position: 'relative', padding: '96px 24px' }}>
-          <p className="pendo-kicker" style={{ color: 'var(--sun)' }}>{t('navigation.opportunities', 'Opportunités')}</p>
-          <h2 className="pendo-h2" style={{ color: 'var(--cream)', maxWidth: 680, fontSize: 'clamp(36px, 5vw, 64px)' }}>
-            {t('home.oppA', 'Investir en Afrique,')} <em style={{ color: '#F2DDB4' }}>{t('home.oppB', 'secteur par secteur')}</em>
+      <section className="pendo-home-wrap pendo-duo pendo-duo-rev" style={{ paddingBottom: 96 }}>
+        <div style={{ flex: '1 1 440px' }}>
+          <p className="pendo-kicker">{t('navigation.opportunities', 'Opportunités')}</p>
+          <h2 className="pendo-h2">
+            {t('home.oppA2027', 'investir en afrique,')}<br /><em>{t('home.oppB2027', 'secteur par secteur')}</em>
           </h2>
-          <p style={{ fontSize: 18, lineHeight: 1.6, maxWidth: 560, color: '#e6d8c4', margin: '18px 0 32px' }}>
+          <p style={{ fontSize: 18, lineHeight: 1.6, maxWidth: 540, color: 'var(--ink-soft)', margin: '18px 0 28px' }}>
             {t('home.oppText', "Chi Wara, l'antilope des Bamana, enseigne le travail de la terre et la patience. C'est l'esprit de la rubrique : des projets concrets, des chiffres vérifiés, aucune promesse de gain.")}
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, maxWidth: 640 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, maxWidth: 600 }}>
             {sectors.map((s) => (
-              <button key={s} type="button" className="pendo-pill-dark" onClick={() => setActiveTab && setActiveTab('opportunities')}>{s}</button>
+              <button key={s} type="button" className="pendo-pill" onClick={() => setActiveTab && setActiveTab('opportunities')}>{s}</button>
             ))}
           </div>
+        </div>
+        <div className="pendo-stage">
+          <span className="pendo-giant pendo-stage-giant" style={{ fontSize: giantSize(t('home.oppGiant', 'investir'), 96, 340) }} aria-hidden="true">{t('home.oppGiant', 'investir')}</span>
+          <img src="/da/chiwara.webp" alt={t('home.chiwaraAlt', 'Cimier Chi Wara, antilope sculptée des Bamana du Mali')} className="pendo-stage-obj" style={{ left: '50%', transform: 'translateX(-50%)', height: '74%' }} />
         </div>
       </section>
     </div>
