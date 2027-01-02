@@ -2,7 +2,7 @@
 
 > La première plateforme dédiée aux marchés financiers du continent africain.
 
-**Démo en ligne : https://pendo-frontend.vercel.app**
+**Démo en ligne : https://pendo-afrique.vercel.app**
 
 ![Tableau de bord PENDO](docs/dashboard.jpg)
 
